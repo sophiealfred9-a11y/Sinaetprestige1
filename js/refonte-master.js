@@ -40,14 +40,14 @@ if(params.get('modalite'))$$('input[name="modalite"]').forEach(x=>x.value=params
 $$('[data-calendar-filter]').forEach(btn=>btn.addEventListener('click',()=>{ $$('[data-calendar-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const filter=btn.dataset.calendarFilter;$$('.sp-session').forEach(row=>row.hidden=filter!=='all'&&row.dataset.cat!==filter); }));
 
 const endpoints={
-'CONTACT':'https://formspree.io/f/xeaqlbvg',
-'PREINSCRIPTION FORMATION':'https://formspree.io/f/xeaqlbvg',
-'BESOIN RECRUTEMENT':'https://formspree.io/f/xeaqlbvg',
-'PROJET ENTREPRISE':'https://formspree.io/f/xeaqlbvg',
-'PRESCRIPTEUR':'https://formspree.io/f/xeaqlbvg',
-'ORIENTATION FINANCEMENT':'https://formspree.io/f/xeaqlbvg',
-'AIDE FINANCEMENT':'https://formspree.io/f/xeaqlbvg',
-'NEWSLETTER':'https://formspree.io/f/xeaqlbvg'
+'CONTACT':'https://sinaetprestige-formulaires.netlify.app/formulaire',
+'PREINSCRIPTION FORMATION':'https://sinaetprestige-formulaires.netlify.app/formulaire',
+'BESOIN RECRUTEMENT':'https://sinaetprestige-formulaires.netlify.app/formulaire',
+'PROJET ENTREPRISE':'https://sinaetprestige-formulaires.netlify.app/formulaire',
+'PRESCRIPTEUR':'https://sinaetprestige-formulaires.netlify.app/formulaire',
+'ORIENTATION FINANCEMENT':'https://sinaetprestige-formulaires.netlify.app/formulaire',
+'AIDE FINANCEMENT':'https://sinaetprestige-formulaires.netlify.app/formulaire',
+'NEWSLETTER':'https://sinaetprestige-formulaires.netlify.app/formulaire'
 };
 const PHONE_RE=/^(?:\+|00)?\d{8,15}$/;
 const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

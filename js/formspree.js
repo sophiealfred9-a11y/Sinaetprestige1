@@ -2,11 +2,11 @@
   'use strict';
 
   const ENDPOINTS = Object.freeze({
-    contact: 'https://formspree.io/f/xeaqlbvg',
-    preinscription: 'https://formspree.io/f/xeaqlbvg',
-    recrutement: 'https://formspree.io/f/xeaqlbvg',
-    entreprise: 'https://formspree.io/f/xeaqlbvg',
-    prescripteurFinancement: 'https://formspree.io/f/xeaqlbvg'
+    contact: 'https://sinaetprestige-formulaires.netlify.app/formulaire',
+    preinscription: 'https://sinaetprestige-formulaires.netlify.app/formulaire',
+    recrutement: 'https://sinaetprestige-formulaires.netlify.app/formulaire',
+    entreprise: 'https://sinaetprestige-formulaires.netlify.app/formulaire',
+    prescripteurFinancement: 'https://sinaetprestige-formulaires.netlify.app/formulaire'
   });
 
   window.SinaPrestigeFormspree = { ENDPOINTS };
@@ -53,10 +53,15 @@
       formData.append('form_type', form.dataset.formspreeType || 'CONTACT');
     }
 
-    let targetEndpoint = form.dataset.formspreeEndpoint || ENDPOINTS[form.dataset.formspreeType] || ENDPOINTS.contact;
-    if (targetEndpoint === 'contact.php' && location.protocol === 'file:') {
-      targetEndpoint = ENDPOINTS.preinscription || ENDPOINTS.contact;
+    // Tous les formulaires passent par le relais (Netlify + Resend)
+    const targetEndpoint = ENDPOINTS.contact;
+    if (!formData.has('_subject') && form.dataset.formspreeSubject) {
+      const subject = form.dataset.formspreeSubject.replace(/\[([^\]]+)\]/g, function (_, k) {
+        return String(formData.get(k) || '').trim();
+      });
+      formData.set('_subject', subject.slice(0, 250));
     }
+    if (!formData.has('_replyto') && formData.get('email')) formData.set('_replyto', formData.get('email'));
 
     try {
       let response = await fetch(targetEndpoint, {
@@ -70,19 +75,6 @@
 
       const isSuccess = response.ok && (data.success === true || data.ok === true || (data.success !== false && !data.errors));
       if (!isSuccess) {
-        // Fallback to Formspree if local contact.php failed
-        if (targetEndpoint === 'contact.php') {
-          const fallbackResp = await fetch(ENDPOINTS.contact, {
-            method: 'POST',
-            body: formData,
-            headers: { Accept: 'application/json' }
-          });
-          if (fallbackResp.ok) {
-            showMessage(form, form.dataset.formspreeSuccess || 'Votre demande a bien été envoyée. Nous vous recontacterons prochainement.', true);
-            form.reset();
-            return;
-          }
-        }
         throw new Error(data.message || (data.errors && data.errors[0]?.message) || 'Impossible d’envoyer le formulaire.');
       }
 
