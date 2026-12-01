@@ -342,6 +342,28 @@ main > .sp-section.reveal-visible {
   gap: 14px;
   margin-bottom: 12px;
 }
+.site-cookie-close {
+  margin-left: auto;
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 20px;
+  line-height: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.site-cookie-close:hover {
+  background: #f1f5f9;
+  color: #09235d;
+}
 .site-cookie-badge {
   width: 42px;
   height: 42px;
@@ -376,6 +398,10 @@ main > .sp-section.reveal-visible {
   font-size: 13px;
   color: #475569;
   line-height: 1.5;
+}
+.site-cookie-preferences[hidden],
+.site-cookie-banner [hidden] {
+  display: none !important;
 }
 .site-cookie-preferences {
   background: #f8fafc;
@@ -513,31 +539,36 @@ main > .sp-section.reveal-visible {
     right: 12px;
     bottom: 12px;
     width: auto;
-    padding: 18px 14px 14px;
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 14px 14px 12px;
     border-radius: 14px;
     box-shadow: 0 16px 36px rgba(9, 35, 93, 0.18);
   }
   .site-cookie-header {
     align-items: flex-start;
     gap: 10px;
+    margin-bottom: 8px;
   }
   .site-cookie-badge {
-    width: 36px;
-    height: 36px;
-    font-size: 18px;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
   }
   .site-cookie-title strong {
-    font-size: 15px;
+    font-size: 14.5px;
   }
   .site-cookie-subtitle {
     font-size: 10px;
   }
   .site-cookie-body p {
-    font-size: 12.5px;
-    line-height: 1.45;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 10px;
   }
   .site-cookie-preferences {
     padding: 10px 12px;
+    margin-bottom: 10px;
   }
   .site-cookie-option {
     align-items: flex-start;
@@ -554,15 +585,18 @@ main > .sp-section.reveal-visible {
     align-self: flex-start;
   }
   .site-cookie-btn-group {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
   }
   .site-cookie-btn {
     width: 100%;
-    min-height: 42px;
-    font-size: 12.5px;
+    min-height: 38px;
+    padding: 8px 10px;
+    font-size: 12px;
   }
-  .site-cookie-btn.btn-accept {
-    grid-column: 1;
+  .site-cookie-btn.btn-accept,
+  .site-cookie-btn.btn-save {
+    grid-column: 1 / -1;
   }
   .site-cookie-legal-link {
     margin-top: 4px;

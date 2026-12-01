@@ -64,8 +64,10 @@ body:has(#contact-form) .sp-field label{color:#07183d;font-size:.9rem;font-weigh
 body:has(#contact-form) .sp-field input,body:has(#contact-form) .sp-field select,body:has(#contact-form) .sp-field textarea{border:1px solid #cbd5e1;border-radius:8px;padding:13px 14px;background:#fff;color:#0f172a;font-size:.95rem;transition:all .2s ease}
 body:has(#contact-form) .sp-field select{appearance:auto;cursor:pointer}
 body:has(#contact-form) .sp-field input:focus,body:has(#contact-form) .sp-field select:focus,body:has(#contact-form) .sp-field textarea:focus{outline:3px solid rgba(245,181,27,.3);border-color:#f5b51b;box-shadow:0 0 0 1px #f5b51b}
+body:has(#contact-form) .sp-field.is-invalid input,body:has(#contact-form) .sp-field.is-invalid select,body:has(#contact-form) .sp-field.is-invalid textarea{border-color:#c62828;background:#fffafa}
+body:has(#contact-form) .sp-field.is-invalid input:focus,body:has(#contact-form) .sp-field.is-invalid select:focus,body:has(#contact-form) .sp-field.is-invalid textarea:focus{outline:3px solid rgba(198,40,40,.18);border-color:#c62828;box-shadow:0 0 0 1px #c62828}
 body:has(#contact-form) .sp-form button{width:100%;margin-top:14px;cursor:pointer}
-body:has(#contact-form) .sp-form-message{margin-bottom:18px}
+body:has(#contact-form) .sp-form-message{margin:16px 0 0}
 .sp-form-disclaimer{margin-top:14px;font-size:.8rem;color:#64748b;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
 
 @media(max-width:800px){

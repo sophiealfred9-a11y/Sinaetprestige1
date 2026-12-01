@@ -16,7 +16,7 @@
     if(contactForm && !contactForm.querySelector('[name="profil"]')){
       var profileField=document.createElement('div');
       profileField.className='sp-field';
-      profileField.innerHTML='<label for="contact-form-profil">Profil *</label><select id="contact-form-profil" name="profil" required><option value="">Sélectionnez votre profil</option><option>Demandeur d’emploi</option><option>Cadre</option><option>Salarié</option><option>Indépendant</option><option>Étudiant</option><option>Entreprise</option><option>Autre</option></select>';
+      profileField.innerHTML='<label for="contact-form-profil">Profil *</label><select id="contact-form-profil" name="profil" required><option value="">Sélectionnez votre profil</option><option value="Demandeur d’emploi">Demandeur d’emploi</option><option value="Cadre / Manager">Cadre / Manager</option><option value="Salarié">Salarié</option><option value="Indépendant / Freelance">Indépendant / Freelance</option><option value="Entreprise / RH">Entreprise / DRH</option><option value="Étudiant">Étudiant</option><option value="Autre">Autre</option></select>';
       (contactForm.querySelector('.sp-form-grid')||contactForm).appendChild(profileField);
     }
     if(document.querySelector('.sp-documents')){
@@ -97,13 +97,14 @@
       window.addEventListener('scroll',function(){document.querySelector('.site-widget-top')?.classList.toggle('is-visible',window.scrollY>500);},{passive:true});
       if(!localStorage.getItem('sina-cookie-choice')){
         document.body.insertAdjacentHTML('beforeend',
-          '<aside class="site-cookie-banner" role="dialog" aria-modal="true" aria-label="Gestion des cookies et confidentialité">' +
+          '<aside class="site-cookie-banner" role="region" aria-label="Gestion des cookies et confidentialité">' +
             '<div class="site-cookie-header">' +
               '<div class="site-cookie-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>' +
               '<div class="site-cookie-title">' +
                 '<strong>Respect de votre vie privée</strong>' +
                 '<span class="site-cookie-subtitle"><i class="fa-solid fa-check" aria-hidden="true"></i> Conforme RGPD / CNIL</span>' +
               '</div>' +
+              '<button type="button" class="site-cookie-close" data-cookie="refuse_all" aria-label="Fermer et refuser les cookies non essentiels">&times;</button>' +
             '</div>' +
             '<div class="site-cookie-body">' +
               '<p>Sina &amp; Prestige utilise des cookies strictement nécessaires au fonctionnement du site et à la mesure d’audience anonyme pour vous garantir une navigation sécurisée et optimale.</p>' +
