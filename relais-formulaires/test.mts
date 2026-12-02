@@ -31,6 +31,9 @@ assert.deepEqual(sent[0].to, ["contact@sinaetprestige.fr"]);
 assert.equal(sent[0].reply_to, "eve@example.com");
 assert.ok(!sent[0].subject.includes("\n"));
 assert.ok(!sent[0].html.includes("<script>"));
+// accusé de réception : envoyé au visiteur, sans rien de ce qu'il a saisi
+assert.deepEqual(sent[1].to, ["eve@example.com"]);
+assert.ok(!sent[1].html.includes("script") && !sent[1].html.includes("Eve"));
 
 // origine étrangère refusée
 r = await post(base(), "https://evil.example");
@@ -45,7 +48,7 @@ assert.equal(sent.length, n);
 // pièce jointe PDF transmise, .exe refusé
 const cv = base(); cv.set("cv", new File([new Uint8Array([37, 80, 68, 70])], "cv.pdf"));
 assert.equal((await post(cv)).status, 200);
-assert.equal(sent.at(-1).attachments[0].filename, "cv.pdf");
+assert.equal(sent.at(-2).attachments[0].filename, "cv.pdf");
 const exe = base(); exe.set("cv", new File([new Uint8Array([1])], "virus.exe"));
 assert.equal((await post(exe)).status, 400);
 

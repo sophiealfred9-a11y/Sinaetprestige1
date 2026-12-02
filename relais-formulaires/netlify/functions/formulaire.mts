@@ -126,8 +126,48 @@ export default async (req: Request) => {
       h
     );
   }
+  // Accusé de réception au visiteur : texte fixe, rien de ce qu'il a saisi n'est recopié (anti-spam)
+  if (mail.replyTo) {
+    const ack = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env("CONFIRM_FROM", "Sina & Prestige <contact@sinaetprestige.fr>"),
+        to: [mail.replyTo],
+        subject: "Nous avons bien reçu votre demande – Sina & Prestige",
+        html: ACK_HTML,
+        text: ACK_TEXT,
+      }),
+    });
+    if (!ack.ok) console.error("Accusé de réception non envoyé", ack.status);
+  }
   return json({ ok: true }, 200, h);
 };
+
+const ACK_TEXT = `Bonjour,
+
+Merci d'avoir contacté Sina & Prestige.
+
+Nous avons bien reçu votre demande. Un membre de notre équipe vous répondra sous 24 à 48 heures ouvrées.
+
+Bien cordialement,
+L'équipe Sina & Prestige
+Organisme de formation certifié Qualiopi
+contact@sinaetprestige.fr · https://sinaetprestige.fr
+
+Ce message est envoyé automatiquement suite à votre demande sur notre site.`;
+
+const ACK_HTML =
+  `<div style="font-family:Arial,sans-serif;max-width:600px;color:#1f2937;line-height:1.6">` +
+  `<div style="background:#061936;color:#fff;padding:20px 24px;border-radius:6px 6px 0 0;font-size:18px;font-weight:bold">Sina &amp; Prestige</div>` +
+  `<div style="padding:24px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 6px 6px">` +
+  `<p>Bonjour,</p><p>Merci d'avoir contacté Sina &amp; Prestige.</p>` +
+  `<p>Nous avons bien reçu votre demande. Un membre de notre équipe vous répondra sous <strong>24 à 48 heures ouvrées</strong>.</p>` +
+  `<p>Bien cordialement,<br>L'équipe Sina &amp; Prestige<br>Organisme de formation certifié Qualiopi<br>` +
+  `<a href="mailto:contact@sinaetprestige.fr" style="color:#061936">contact@sinaetprestige.fr</a> · ` +
+  `<a href="https://sinaetprestige.fr" style="color:#061936">https://sinaetprestige.fr</a></p>` +
+  `<p style="font-size:12px;color:#6b7280;font-style:italic">Ce message est envoyé automatiquement suite à votre demande sur notre site.</p>` +
+  `</div></div>`;
 
 export const config = {
   path: "/formulaire",
