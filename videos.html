@@ -7,7 +7,7 @@
   <meta name="description" content="Médiathèque officielle Sina &amp; Prestige : découvrez nos vidéos institutionnelles, nos décryptages de formation et nos replays événementiels.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <link rel="icon" type="image/png" href="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp">
-  <link rel="canonical" href="https://www.sinaetprestige.fr/videos.html">
+  <link rel="canonical" href="https://sinaetprestige.fr/videos.html">
 
   <link rel="stylesheet" href="css/site-redesign.css?v=20260920-v2">
   <link rel="stylesheet" href="css/recrutement-page.css?v=20260920-v2">
@@ -112,26 +112,27 @@
       inset: 0;
       z-index: 2;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding: 24px;
+      gap: 10px;
+      padding: 20px;
       border: 0;
       background: #09235d;
       color: #ffffff;
       cursor: pointer;
       font: inherit;
-      text-align: left;
+      text-align: center;
     }
     .video-cover:hover { background: #0f307e; }
     .video-cover[hidden] { display: none; }
-    .video-cover::before { content: "▶"; position: absolute; top: 50%; left: 50%; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding-left: 3px; border: 2px solid #f5b51b; border-radius: 50%; background: #f5b51b; color: #09235d; font-size: 19px; transform: translate(-50%, -50%); }
+    .video-cover::before { content: "▶"; position: static; transform: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding-left: 3px; border: 2px solid #f5b51b; border-radius: 50%; background: #f5b51b; color: #09235d; font-size: 19px; flex-shrink: 0; }
     .video-cover img { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; }
     .video-cover span { font-size: 18px; font-weight: 800; line-height: 1.25; }
     .yt-thumb-box .video-frame { aspect-ratio: 16 / 9; }
-    .yt-thumb-box .video-cover { padding: 18px; }
+    .yt-thumb-box .video-cover { padding: 14px; gap: 6px; }
     .yt-thumb-box .video-cover span { font-size: 15px; }
-    .yt-thumb-box .video-cover::before { width: 44px; height: 44px; font-size: 16px; }
+    .yt-thumb-box .video-cover::before { width: 42px; height: 42px; font-size: 15px; }
     .yt-cinema-details {
       display: flex;
       flex-direction: column;
@@ -381,10 +382,10 @@
       display: block;
     }
     .yt-mov-frame { position: relative; width: 220px; max-width: 100%; border-radius: 8px; overflow: hidden; background: #09235d; }
-    .yt-mov-frame .video-cover { padding: 12px; }
-    .yt-mov-frame .video-cover::before { width: 38px; height: 38px; font-size: 13px; }
-    .yt-mov-frame .video-cover img { width: 28px; height: 28px; }
-    .yt-mov-frame .video-cover span { font-size: 13px; }
+    .yt-mov-frame .video-cover { padding: 10px; gap: 6px; }
+    .yt-mov-frame .video-cover::before { width: 36px; height: 36px; font-size: 13px; }
+    .yt-mov-frame .video-cover img { width: 24px; height: 24px; }
+    .yt-mov-frame .video-cover span { font-size: 12.5px; }
 
     .m-btn {
       display: inline-flex;
@@ -458,7 +459,7 @@
       {
         "@type": "Organization",
         "name": "Sina & Prestige",
-        "url": "https://www.sinaetprestige.fr",
+        "url": "https://sinaetprestige.fr",
         "email": "contact@sinaetprestige.fr",
         "telephone": "+33 9 72 22 65 26",
         "areaServed": "FR",
@@ -470,7 +471,7 @@
       {
         "@type": "WebSite",
         "name": "Sina & Prestige",
-        "url": "https://www.sinaetprestige.fr",
+        "url": "https://sinaetprestige.fr",
         "publisher": {
           "@type": "Organization",
           "name": "Sina & Prestige"
@@ -485,12 +486,12 @@
   <meta property="og:site_name" content="Sina &amp; Prestige">
   <meta property="og:title" content="Ressources &amp; Vidéos | Sina &amp; Prestige">
   <meta property="og:description" content="Vidéos officielles, parcours de la fondatrice, webinaires, conseils RH et contenus de formation professionnelle Sina &amp; Prestige.">
-  <meta property="og:url" content="https://www.sinaetprestige.fr/videos.html">
-  <meta property="og:image" content="https://www.sinaetprestige.fr/images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp">
+  <meta property="og:url" content="https://sinaetprestige.fr/videos.html">
+  <meta property="og:image" content="https://sinaetprestige.fr/images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ressources &amp; Vidéos | Sina &amp; Prestige">
   <meta name="twitter:description" content="Vidéos officielles, parcours de la fondatrice, webinaires, conseils RH et contenus de formation professionnelle Sina &amp; Prestige.">
-  <meta name="twitter:image" content="https://www.sinaetprestige.fr/images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp">
+  <meta name="twitter:image" content="https://sinaetprestige.fr/images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp">
 </head>
 <body>
 
@@ -498,7 +499,7 @@
   <nav class="site-nav" aria-label="Navigation principale">
     <a class="brand" href="index.html" aria-label="Sina &amp; Prestige - Accueil">
       <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt="Sina &amp; Prestige">
-      <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING</small></span>
+      <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
     </a>
     <button class="sp-toggle-global" type="button" aria-label="Ouvrir le menu" aria-controls="globalMenu" aria-expanded="false">☰</button>
     <div class="nav-links" id="globalMenu">
@@ -702,27 +703,6 @@
           </div>
         </article>
 
-        <!-- CARD 6 -->
-        <article class="yt-card">
-          <div class="yt-thumb-box">
-            <div class="video-frame"><video controls playsinline preload="metadata">
-              <source src="https://sinaetprestige.fr/videos/03_Marche_Dispositifs_Formation_PARTIE_3.mp4" type="video/mp4">
-            </video><button class="video-cover" type="button" aria-label="Lire Marché et Dispositifs partie 3"><img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt=""><span>Marché &amp; Dispositifs · Partie 3</span></button></div>
-            <span class="yt-badge-cat">DISPOSITIFS RH</span>
-            <span class="yt-badge-time">PARTIE 3</span>
-          </div>
-          <div class="yt-card-content">
-            <div class="yt-card-avatar">
-              <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt="Sina &amp; Prestige">
-            </div>
-            <div class="yt-card-meta">
-              <h3>Marché &amp; Dispositifs (Partie 3)</h3>
-              <div class="yt-channel-label">Sina &amp; Prestige <i class="fa-solid fa-circle-check" style="color:#09235d;"></i></div>
-              <p>Troisième partie axée sur les stratégies d'accompagnement et la transformation RH.</p>
-            </div>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
@@ -739,11 +719,12 @@
             <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
             <div class="yt-mov-details">
               <h3>Événement Entrepreneurs</h3>
-              <span>Capture Vidéo Événement • Format Source .MOV</span>
+              <span>Capture Vidéo Événement • Replay HD</span>
             </div>
           </div>
           <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="https://sinaetprestige.fr/videos/evenements/entrepreneurs.mov" type="video/quicktime">
+            <source src="videos/evenements/entrepreneurs.mp4" type="video/mp4">
+            <source src="videos/evenements/entrepreneurs.mov" type="video/quicktime">
             Votre navigateur ne peut pas lire ce replay.
           </video><button class="video-cover" type="button" aria-label="Lire Événement Entrepreneurs"><img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt=""><span>Événement Entrepreneurs</span></button></div>
         </div>
@@ -753,11 +734,12 @@
             <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
             <div class="yt-mov-details">
               <h3>Grande Assemblée RH</h3>
-              <span>Capture Vidéo Événement • Format Source .MOV</span>
+              <span>Capture Vidéo Événement • Replay HD</span>
             </div>
           </div>
           <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="https://sinaetprestige.fr/videos/evenements/grande-assemble-e.mov" type="video/quicktime">
+            <source src="videos/evenements/grande-assemblee.mp4" type="video/mp4">
+            <source src="videos/evenements/grande-assemblee.mov" type="video/quicktime">
             Votre navigateur ne peut pas lire ce replay.
           </video><button class="video-cover" type="button" aria-label="Lire Grande Assemblée RH"><img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt=""><span>Grande Assemblée RH</span></button></div>
         </div>
@@ -767,11 +749,12 @@
             <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
             <div class="yt-mov-details">
               <h3>OpenAI Keynote &amp; IA RH (Partie 2)</h3>
-              <span>Capture Vidéo Événement • Format Source .MOV</span>
+              <span>Capture Vidéo Événement • Replay HD</span>
             </div>
           </div>
           <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="https://sinaetprestige.fr/videos/evenements/open-ai-2.mov" type="video/quicktime">
+            <source src="videos/evenements/openai-2.mp4" type="video/mp4">
+            <source src="videos/evenements/openai-2.mov" type="video/quicktime">
             Votre navigateur ne peut pas lire ce replay.
           </video><button class="video-cover" type="button" aria-label="Lire OpenAI Keynote et IA RH partie 2"><img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt=""><span>OpenAI Keynote · Partie 2</span></button></div>
         </div>
@@ -781,11 +764,12 @@
             <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
             <div class="yt-mov-details">
               <h3>OpenAI Keynote &amp; IA RH (Partie 1)</h3>
-              <span>Capture Vidéo Événement • Format Source .MOV</span>
+              <span>Capture Vidéo Événement • Replay HD</span>
             </div>
           </div>
           <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="https://sinaetprestige.fr/videos/evenements/openai-1.mov" type="video/quicktime">
+            <source src="videos/evenements/openai-1.mp4" type="video/mp4">
+            <source src="videos/evenements/openai-1.mov" type="video/quicktime">
             Votre navigateur ne peut pas lire ce replay.
           </video><button class="video-cover" type="button" aria-label="Lire OpenAI Keynote et IA RH partie 1"><img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt=""><span>OpenAI Keynote · Partie 1</span></button></div>
         </div>
@@ -813,7 +797,7 @@
     <div class="site-footer-brand">
       <a href="index.html">
         <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt="Sina &amp; Prestige">
-        <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING</small></span>
+        <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
       </a>
       <p>Sina &amp; Prestige - Alfred HR Consulting</p>
       <p>Organisme de formation certifié Qualiopi.</p>
