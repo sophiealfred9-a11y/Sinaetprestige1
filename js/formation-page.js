@@ -29,20 +29,8 @@
   const isConventionne = Boolean(formation.conventionne);
   const pdfUrl = "pdfs/" + code.toLowerCase() + ".pdf";
 
-  // Sessions à venir de cette formation (non expirées)
-  const mIndex = { janvier: 0, 'février': 1, mars: 2, avril: 3, mai: 4, juin: 5, juillet: 6, 'août': 7, septembre: 8, octobre: 9, novembre: 10, 'décembre': 11 };
-  const todayStart = new Date();
-  todayStart.setHours(0, 0, 0, 0);
-  const parseEndObj = (str) => {
-    const m = String(str || '').match(/(?:\d+\s+au\s+)?(\d+)\s+([^\s]+)\s+(20\d{2})/i);
-    if (!m) return null;
-    const mi = mIndex[m[2].toLowerCase()];
-    return typeof mi === 'number' ? new Date(Number(m[3]), mi, Number(m[1])) : null;
-  };
-  const sessions = (allSessions[code] || []).filter(s => {
-    const endDt = parseEndObj(s[0]);
-    return !endDt || endDt >= todayStart;
-  });
+  // Sessions de cette formation
+  const sessions = allSessions[code] || [];
 
   function getPublic(fam) {
     if (/management|manager/i.test(fam)) return "Managers, dirigeants, chefs de projet";

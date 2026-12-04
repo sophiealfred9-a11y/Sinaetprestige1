@@ -6,8 +6,8 @@
   <title>Contact | Sina &amp; Prestige</title>
   <meta content="Contactez Sina &amp; Prestige par téléphone, email ou via le formulaire. Réponse sous 24h ouvrées." name="description"/>
   <meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
-  <link href="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.png" rel="icon" type="image/png"/>
-  <link href="css/refonte-master.css?v=20261201-v1" rel="stylesheet"/>
+  <link href="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" rel="icon" type="image/png"/>
+  <link href="css/refonte-master.css?v=20260920-v2" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
   <script type="application/ld+json">
   {
@@ -16,7 +16,7 @@
       {
         "@type": "Organization",
         "name": "Sina & Prestige",
-        "url": "https://sinaetprestige.fr",
+        "url": "https://www.sinaetprestige.fr",
         "email": "contact@sinaetprestige.fr",
         "telephone": "+33 9 72 22 65 26",
         "areaServed": "FR",
@@ -28,7 +28,7 @@
       {
         "@type": "ContactPage",
         "name": "Contact | Sina & Prestige",
-        "url": "https://sinaetprestige.fr/contact.html",
+        "url": "https://www.sinaetprestige.fr/contact.html",
         "description": "Contactez Sina & Prestige par téléphone, email ou via le formulaire. Réponse sous 24h ouvrées.",
         "mainEntity": {
           "@type": "Organization",
@@ -58,7 +58,7 @@
       {
         "@type": "WebSite",
         "name": "Sina & Prestige",
-        "url": "https://sinaetprestige.fr",
+        "url": "https://www.sinaetprestige.fr",
         "publisher": {
           "@type": "Organization",
           "name": "Sina & Prestige"
@@ -67,26 +67,26 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/global-rh-nav.css?v=20261201-v1">
-  <link rel="canonical" href="https://sinaetprestige.fr/contact.html">
+  <link rel="stylesheet" href="css/global-rh-nav.css?v=20260920-v2">
+  <link rel="canonical" href="https://www.sinaetprestige.fr/contact.html">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sina &amp; Prestige">
   <meta property="og:title" content="Contact | Sina &amp; Prestige">
   <meta property="og:description" content="Contactez Sina &amp; Prestige par téléphone, email ou via le formulaire. Réponse sous 24h ouvrées.">
-  <meta property="og:url" content="https://sinaetprestige.fr/contact.html">
-  <meta property="og:image" content="https://sinaetprestige.fr/images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.png">
+  <meta property="og:url" content="https://www.sinaetprestige.fr/contact.html">
+  <meta property="og:image" content="https://www.sinaetprestige.fr/images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact | Sina &amp; Prestige">
   <meta name="twitter:description" content="Contactez Sina &amp; Prestige par téléphone, email ou via le formulaire. Réponse sous 24h ouvrées.">
-  <meta name="twitter:image" content="https://sinaetprestige.fr/images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.png">
+  <meta name="twitter:image" content="https://www.sinaetprestige.fr/images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp">
 </head>
 <body class="contact-page">
 <header class="site-head site-head-global">
   <nav class="site-nav" aria-label="Navigation principale">
     <a class="brand" href="index.html" aria-label="Sina &amp; Prestige - Accueil">
-      <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.png" alt="Sina &amp; Prestige">
-      <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
+      <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt="Sina &amp; Prestige">
+      <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING</small></span>
     </a>
     <button class="sp-toggle-global" type="button" aria-label="Ouvrir le menu" aria-controls="globalMenu" aria-expanded="false">☰</button>
     <div class="nav-links" id="globalMenu">
@@ -190,25 +190,24 @@
           </div>
         </div>
 
-        <form action="https://formspree.io/f/xeaqlbvg" class="sp-form" data-kind="CONTACT" data-sp-form="" id="contact-form" method="POST">
+        <form class="sp-form" data-kind="CONTACT" data-sp-form="" id="contact-form">
           <div class="sp-form-head">
             <h3>Formulaire de contact</h3>
             <p>Remplissez ce formulaire pour recevoir une réponse personnalisée de nos conseillers.</p>
           </div>
-
-          <input aria-hidden="true" autocomplete="off" class="sr-only" name="_gotcha" tabindex="-1" type="text"/>
-          <input name="_language" type="hidden" value="fr"/>
-          <input name="form_type" type="hidden" value="CONTACT"/>
-
+          
+          <div aria-live="polite" class="sp-form-message"></div>
+          <input aria-hidden="true" autocomplete="off" class="sr-only" name="website" tabindex="-1" type="text"/>
+          
           <div class="sp-form-grid">
             <div class="sp-field">
               <label for="contact-form-prenom">Prénom *</label>
-              <input autocomplete="given-name" id="contact-form-prenom" name="prenom" required="" aria-required="true" type="text"/>
+              <input autocomplete="given-name" id="contact-form-prenom" name="prenom" required="" aria-required="true"/>
             </div>
-
+            
             <div class="sp-field">
               <label for="contact-form-nom">Nom *</label>
-              <input autocomplete="family-name" id="contact-form-nom" name="nom" required="" aria-required="true" type="text"/>
+              <input autocomplete="family-name" id="contact-form-nom" name="nom" required="" aria-required="true"/>
             </div>
 
             <div class="sp-field">
@@ -218,7 +217,7 @@
 
             <div class="sp-field">
               <label for="contact-form-tel">Téléphone *</label>
-              <input autocomplete="tel" id="contact-form-tel" name="telephone" pattern="^\+?[0-9\s.\-()]{8,20}$" placeholder="Ex : +33 6 12 34 56 78" required="" aria-required="true" title="Numéro de téléphone valide (8 à 15 chiffres, ex : +33 6 12 34 56 78)" type="tel" inputmode="tel"/>
+              <input autocomplete="tel" id="contact-form-tel" name="telephone" required="" aria-required="true" type="tel" inputmode="tel" placeholder="+33 9 72 22 65 26"/>
             </div>
 
             <div class="sp-field">
@@ -249,12 +248,12 @@
 
             <div class="sp-field full">
               <label for="contact-form-org">Entreprise / Structure (facultatif)</label>
-              <input autocomplete="organization" id="contact-form-org" name="organisation" placeholder="Ex : Nom de votre entreprise ou organisme" type="text"/>
+              <input id="contact-form-org" name="organisation" placeholder="Ex : Nom de votre entreprise ou organisme"/>
             </div>
 
             <div class="sp-field full">
               <label for="contact-form-objectif">Votre message *</label>
-              <textarea id="contact-form-objectif" minlength="10" name="objectif" required="" aria-required="true" placeholder="Décrivez votre besoin : objectifs de formation, nombre de personnes à former, délais..."></textarea>
+              <textarea id="contact-form-objectif" name="objectif" required="" aria-required="true" placeholder="Décrivez votre besoin : objectifs de formation, nombre de personnes à former, délais..."></textarea>
             </div>
 
             <div class="sp-field full">
@@ -263,12 +262,10 @@
             </div>
           </div>
 
-          <div class="sp-check" style="margin-top:20px">
-            <input id="contact-form-rgpd" name="rgpd" required="" aria-required="true" type="checkbox"/>
-            <label for="contact-form-rgpd">J'accepte que mes données soient traitées pour traiter ma demande conformément à la <a href="confidentialite.html" rel="noopener noreferrer" target="_blank">politique de confidentialité</a>. *</label>
-          </div>
-
-          <div aria-live="polite" class="sp-form-message"></div>
+          <label class="sp-check" style="margin-top:20px">
+            <input name="rgpd" required="" aria-required="true" type="checkbox"/>
+            <span>J'accepte que mes données soient traitées pour traiter ma demande conformément à la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>. *</span>
+          </label>
 
           <button class="sp-btn dark" style="margin-top:20px" type="submit">
             <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Envoyer ma demande
@@ -286,8 +283,8 @@
   <div class="site-footer-grid">
     <div class="site-footer-brand">
       <a href="index.html">
-        <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.png" alt="Sina &amp; Prestige">
-        <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
+        <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt="Sina &amp; Prestige">
+        <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING</small></span>
       </a>
       <p>Sina &amp; Prestige - Alfred HR Consulting</p>
       <p>Organisme de formation certifié Qualiopi.</p>
@@ -342,8 +339,8 @@
     <span><a href="accessibilite.html">Accessibilité</a> · <a href="reclamations.html">Réclamations</a></span>
   </div>
 </footer>
-<script src="js/site-data.js?v=20261201-v1"></script>
-<script src="js/refonte-master.js?v=20261201-v1"></script>
-<script src="js/global-rh-nav.js?v=20261201-v1"></script>
+<script src="js/site-data.js?v=20260920-v2"></script>
+<script src="js/refonte-master.js?v=20260920-v2"></script>
+<script src="js/global-rh-nav.js?v=20260920-v2"></script>
 </body>
 </html>

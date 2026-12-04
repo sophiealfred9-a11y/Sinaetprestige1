@@ -47,8 +47,7 @@
         monthName: mi >= 0 ? `${months[mi]} ${yr}` : '',
         monthNum: mi,
         year: yr,
-        dateObj: mi >= 0 ? new Date(yr, mi, sDay) : null,
-        endDateObj: mi >= 0 ? new Date(yr, mi, eDay) : null
+        dateObj: mi >= 0 ? new Date(yr, mi, sDay) : null
       };
     }
     const mSingle = clean.match(/(\d+)\s+([^\s]+)\s+(20\d{2})/i);
@@ -65,8 +64,7 @@
         monthName: mi >= 0 ? `${months[mi]} ${yr}` : '',
         monthNum: mi,
         year: yr,
-        dateObj: mi >= 0 ? new Date(yr, mi, sDay) : null,
-        endDateObj: mi >= 0 ? new Date(yr, mi, sDay) : null
+        dateObj: mi >= 0 ? new Date(yr, mi, sDay) : null
       };
     }
     return null;
@@ -85,13 +83,10 @@
     return info ? info.dateObj : null;
   };
 
-  const todayStart = new Date();
-  todayStart.setHours(0, 0, 0, 0);
-
-  const rawEvents=[];
+  const events=[];
   forms.forEach(f => (sessions[f.code] || []).forEach(pair => {
     const dInfo = parseDateInfo(pair[0]);
-    rawEvents.push({
+    events.push({
       code: f.code,
       title: f.title,
       family: f.family,
@@ -105,7 +100,6 @@
       shortMonth: dInfo ? dInfo.shortMonth : '',
       year: dInfo ? dInfo.year : 2026,
       dateObj: dInfo ? dInfo.dateObj : null,
-      endDateObj: dInfo ? dInfo.endDateObj : null,
       mode: pair[1],
       public: publicFor(f),
       location: pair[1].includes('Distanciel') ? 'France entière' : 'Normandie',
@@ -113,10 +107,6 @@
       monthNum: dInfo ? dInfo.monthNum : monthNumber(pair[0])
     });
   }));
-
-  // Ne conserver comme ouvertes que les sessions non expirées
-  const upcomingEvents = rawEvents.filter(x => !x.endDateObj || x.endDateObj >= todayStart);
-  const events = upcomingEvents.length ? upcomingEvents : rawEvents;
 
   // Tri chronologique strict de toutes les sessions
   events.sort((a, b) => {
@@ -145,9 +135,8 @@
     row.dataset.funding = x.conventionne ? 'Conventionné' : 'À préciser';
     row.dataset.code = x.code;
 
-    const isMultiDay = /35\s*h|5\s*jours/i.test(x.duration);
-    const hoursRange = isMultiDay ? '09h00 – 17h00' : '09h00 – 17h30';
-    const timeMeta = `${x.duration} · ${hoursRange}`;
+    const isLong = /35\s*h|5\s*jours/i.test(x.duration);
+    const timeMeta = isLong ? '5 jours (35 h) · 09h00 – 17h00' : '1 jour (7 h) · 09h00 – 17h30';
     const convBadge = x.conventionne ? '<span class="badge-dokelio-row" style="background:#071b46;color:#ffffff;font-size:9px;font-weight:800;padding:3px 4px;border-radius:4px;margin-top:4px;display:block;text-align:center;line-height:1.2;"></span>' : '';
     const placesMeta = x.conventionne 
       ? '<strong style="color:#0a45a2;font-size:8px">Conventionné Dokelio IDF</strong>' 
@@ -386,23 +375,15 @@
   // =========================================================
   const listView = qs('#session-list'), calView = qs('#calendar-view');
 
-  const CAL_MONTHS = [];
-  const seenCalMonths = new Set();
-  events.forEach(x => {
-    if (x.monthNum >= 0 && x.year) {
-      const key = `${x.year}-${x.monthNum}`;
-      if (!seenCalMonths.has(key)) {
-        seenCalMonths.add(key);
-        const cap = months[x.monthNum].charAt(0).toUpperCase() + months[x.monthNum].slice(1);
-        CAL_MONTHS.push({ year: x.year, monthIdx: x.monthNum, label: `${cap} ${x.year}` });
-      }
-    }
-  });
-  if (!CAL_MONTHS.length) {
-    CAL_MONTHS.push({ year: todayStart.getFullYear(), monthIdx: todayStart.getMonth(), label: `${months[todayStart.getMonth()].charAt(0).toUpperCase() + months[todayStart.getMonth()].slice(1)} ${todayStart.getFullYear()}` });
-  }
+  const CAL_MONTHS = [
+    { year: 2026, monthIdx: 8, label: 'Septembre 2026' },
+    { year: 2026, monthIdx: 9, label: 'Octobre 2026' },
+    { year: 2026, monthIdx: 10, label: 'Novembre 2026' },
+    { year: 2026, monthIdx: 11, label: 'Décembre 2026' },
+    { year: 2027, monthIdx: 0, label: 'Janvier 2027' }
+  ];
 
-  let currentCalMonthIndex = 0; // Premier mois à venir par défaut
+  let currentCalMonthIndex = 1; // Octobre 2026 par défaut
   let selectedCalDay = null; // Aucun jour filtré par défaut (vue mensuelle)
 
   const getPillClass = (family) => {
@@ -590,6 +571,8 @@
                 <p style="margin-top: 6px; color: #64748b;">Sélectionnez une date numérotée dans le calendrier ou cliquez sur « Voir tout le mois » pour consulter les sessions disponibles.</p>
               </div>
             ` : displayedSessions.map(s => {
+              const isLong = /35\s*h|5\s*jours/i.test(s.duration);
+              const durText = isLong ? '5 jours (35 h)' : '1 jour (7 h)';
               const convBadge = s.conventionne ? '<span class="cal-detail-badge-conv">Conventionné Dokelio IDF</span>' : '';
               return `
                 <article class="cal-detail-card">
@@ -599,7 +582,7 @@
                   <h5 class="cal-detail-title">${s.title}</h5>
                   <div class="cal-detail-family">${s.code} · ${s.family}</div>
                   <div class="cal-detail-meta">
-                    <span>Durée : ${s.duration}</span>
+                    <span>Durée : ${durText}</span>
                     <span>·</span>
                     <span>Format : ${s.mode.includes('Distanciel') ? 'Distanciel' : 'Présentiel'}</span>
                     ${convBadge}

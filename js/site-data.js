@@ -189,6 +189,13 @@ window.SINA_DATA = {
       "family": "Commerce, prospection & IA",
       "duration": "35 h - 5 jours",
       "price": "700 € HT / participant"
+    },
+    {
+      "code": "F28",
+      "title": "Prospection commerciale B2B avec l'IA",
+      "family": "Commerce, prospection & IA",
+      "duration": "35 h - 5 jours",
+      "price": "700 € HT / participant"
     }
   ],
   "sessions": {
@@ -435,6 +442,12 @@ window.SINA_DATA = {
     "F27": [
       [
         "5 au 9 octobre 2026",
+        "Distanciel — France entière"
+      ]
+    ],
+    "F28": [
+      [
+        "2 décembre 2026",
         "Distanciel — France entière"
       ]
     ]

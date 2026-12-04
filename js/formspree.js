@@ -54,9 +54,8 @@
     }
 
     let targetEndpoint = form.dataset.formspreeEndpoint || ENDPOINTS[form.dataset.formspreeType] || ENDPOINTS.contact;
-    const isStaticHost = location.protocol === 'file:' || /(^|\.)sinaetprestige\.fr$|github\.io$/i.test(location.hostname);
-    if (targetEndpoint === 'contact.php' && isStaticHost) {
-      targetEndpoint = ENDPOINTS[form.dataset.formspreeType] || ENDPOINTS.preinscription || ENDPOINTS.contact;
+    if (targetEndpoint === 'contact.php' && location.protocol === 'file:') {
+      targetEndpoint = ENDPOINTS.preinscription || ENDPOINTS.contact;
     }
 
     try {
