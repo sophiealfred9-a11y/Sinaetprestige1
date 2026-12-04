@@ -1,0 +1,481 @@
+/* ==========================================================================
+   SINA & PRESTIGE — PRÉSENTOIR 3D ÉVENTAIL DES CATALOGUES (PC + MOBILE)
+   Proposition 1 : Livrets reliés en éventail 3D Coverflow interactif
+   ========================================================================== */
+
+.home-catalogues-fan {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 56%, rgba(223, 234, 250, 0.85) 0%, #f8fafc 60%, #ffffff 100%) !important;
+}
+
+.home-catalogues-fan .domain-title {
+  text-align: center !important;
+  color: #09235d !important;
+  margin-bottom: 10px !important;
+}
+
+.home-catalogues-fan .domain-title::after {
+  margin: 12px auto 0 !important;
+}
+
+.home-catalogues-fan > .section-pad > .sp-home-section > .section-subhead {
+  text-align: center !important;
+  max-width: 620px;
+  margin: 0 auto !important;
+}
+
+/* Scène perspective 3D */
+.cat-fan-stage {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 468px;
+  margin: 34px auto 0;
+  perspective: 1500px;
+  perspective-origin: 50% 44%;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ombre elliptique de présentoir sous les 3 livrets */
+.cat-fan-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: min(740px, 92%);
+  height: 44px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(9, 35, 93, 0.16) 0%, rgba(9, 35, 93, 0.05) 55%, transparent 76%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Livret 3D individuel */
+.cat-fan-book {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 372px;
+  height: 430px;
+  margin-left: -186px;
+  padding-left: 13px !important;
+  background: #ffffff;
+  border: 1px solid #d8e2f0;
+  border-radius: 6px 18px 18px 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  box-shadow: 0 18px 40px rgba(9, 35, 93, 0.14);
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    box-shadow 0.55s ease,
+    filter 0.55s ease;
+}
+
+.cat-fan-book.is-featured {
+  border: 2px solid #f5b51b;
+}
+
+.cat-fan-book.is-hover-tilting {
+  transition:
+    transform 0.11s ease-out,
+    opacity 0.4s ease,
+    box-shadow 0.35s ease,
+    filter 0.4s ease;
+}
+
+/* Tranche verticale gauche façon dos de catalogue relié */
+.cat-fan-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 13px;
+  background: linear-gradient(90deg, #04102b 0%, #09235d 72%, #1d4ed8 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.cat-fan-book.is-featured .cat-fan-spine {
+  background: linear-gradient(90deg, #061842 0%, #09235d 68%, #f5b51b 100%);
+}
+
+/* Reflet spéculaire dynamique qui suit le curseur sur le livret central */
+.cat-fan-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 28%),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(245, 181, 27, 0.08) 28%,
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cat-fan-book[data-pos="0"].is-hover-tilting .cat-fan-glare {
+  opacity: 1;
+}
+
+/* Couverture photo */
+.cat-fan-media {
+  position: relative;
+  height: 158px;
+  background: #09235d;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cat-fan-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.cat-fan-book[data-pos="0"]:hover .cat-fan-media img {
+  transform: scale(1.05);
+}
+
+.cat-fan-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 35, 93, 0.06) 0%, rgba(9, 35, 93, 0.58) 100%);
+  pointer-events: none;
+}
+
+.cat-fan-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(9, 35, 93, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.cat-fan-book.is-featured .cat-fan-tag {
+  background: #f5b51b;
+  border-color: #f5b51b;
+  color: #09235d;
+}
+
+.cat-fan-qualiopi {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 68px;
+  padding: 4px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(2, 8, 23, 0.22);
+}
+
+/* Corps texte du livret */
+.cat-fan-body {
+  padding: 18px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+}
+
+.cat-fan-body h3 {
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  color: #09235d !important;
+  line-height: 1.24 !important;
+  margin: 0 0 8px !important;
+}
+
+.cat-fan-body p {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  color: #475569 !important;
+  margin: 0 0 12px !important;
+}
+
+.cat-fan-body .cat-list {
+  margin: 0 0 14px !important;
+  padding: 10px 0 0 !important;
+  border-top: 1px solid #eef2f7;
+  min-height: 0;
+}
+
+.cat-fan-body .cat-list li {
+  font-size: 12.5px;
+  line-height: 1.48;
+  margin-bottom: 5px;
+  color: #334155;
+}
+
+.cat-fan-body .cat-btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 11px 16px !important;
+  font-size: 13px !important;
+  border-radius: 10px !important;
+  justify-content: center !important;
+  gap: 8px;
+}
+
+/* ── ÉTATS 3D DE L'ÉVENTAIL ── */
+
+/* Avant apparition au scroll : pile fermée */
+.home-catalogues-fan:not(.is-fan-revealed) .cat-fan-book {
+  opacity: 0;
+  transform: translate3d(0, 44px, -60px) scale(0.9) !important;
+}
+
+/* Actif au centre */
+.cat-fan-book[data-pos="0"] {
+  z-index: 30;
+  opacity: 1;
+  transform:
+    translate3d(0, -4px, 68px)
+    rotateY(var(--tilt-y, 0deg))
+    rotateX(var(--tilt-x, 0deg))
+    scale(1);
+  box-shadow: 0 28px 60px rgba(9, 35, 93, 0.22);
+}
+
+/* Livret à gauche dans l'éventail */
+.cat-fan-book[data-pos="-1"] {
+  z-index: 15;
+  opacity: 0.9;
+  cursor: pointer;
+  filter: saturate(0.92);
+  transform: translate3d(-258px, 16px, -85px) rotateY(22deg) rotateZ(-4.5deg) scale(0.86);
+}
+
+.cat-fan-book[data-pos="-1"]:hover {
+  opacity: 0.98;
+  transform: translate3d(-268px, 10px, -65px) rotateY(18deg) rotateZ(-3.5deg) scale(0.88);
+}
+
+/* Livret à droite dans l'éventail */
+.cat-fan-book[data-pos="1"] {
+  z-index: 15;
+  opacity: 0.9;
+  cursor: pointer;
+  filter: saturate(0.92);
+  transform: translate3d(258px, 16px, -85px) rotateY(-22deg) rotateZ(4.5deg) scale(0.86);
+}
+
+.cat-fan-book[data-pos="1"]:hover {
+  opacity: 0.98;
+  transform: translate3d(268px, 10px, -65px) rotateY(-18deg) rotateZ(3.5deg) scale(0.88);
+}
+
+/* Désactiver les clics directs sur les boutons internes quand le livret est en arrière-plan */
+.cat-fan-book:not([data-pos="0"]) a {
+  pointer-events: none;
+}
+
+/* ── CONTRÔLES DU PRÉSENTOIR (PC + MOBILE) ── */
+.cat-fan-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.cat-fan-arrow,
+.cat-fan-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #09235d;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.cat-fan-arrow:hover,
+.cat-fan-play:hover {
+  border-color: #09235d;
+  background: #09235d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.cat-fan-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cat-fan-pill {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid #d8e2f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.cat-fan-pill:hover {
+  border-color: #09235d;
+  color: #09235d;
+}
+
+.cat-fan-pill.is-active {
+  background: #09235d;
+  border-color: #09235d;
+  color: #ffffff;
+}
+
+.cat-fan-pill-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: #f5b51b;
+  transition: width 0.08s linear;
+  opacity: 0;
+}
+
+.cat-fan-pill.is-active .cat-fan-pill-bar {
+  opacity: 1;
+}
+
+.home-catalogues-fan .catalogues-more-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+/* ── TABLET (<= 960px) ── */
+@media (max-width: 960px) {
+  .cat-fan-stage {
+    height: 438px;
+  }
+
+  .cat-fan-book {
+    width: 320px;
+    height: 406px;
+    margin-left: -160px;
+  }
+
+  .cat-fan-book[data-pos="-1"] {
+    transform: translate3d(-172px, 16px, -85px) rotateY(20deg) rotateZ(-4deg) scale(0.83);
+  }
+
+  .cat-fan-book[data-pos="1"] {
+    transform: translate3d(172px, 16px, -85px) rotateY(-20deg) rotateZ(4deg) scale(0.83);
+  }
+}
+
+/* ── MOBILE (<= 640px) ── */
+@media (max-width: 640px) {
+  .cat-fan-stage {
+    height: 398px;
+    margin-top: 22px;
+  }
+
+  .cat-fan-book {
+    width: 274px;
+    height: 374px;
+    margin-left: -137px;
+  }
+
+  .cat-fan-media {
+    height: 130px;
+  }
+
+  .cat-fan-body {
+    padding: 14px 16px 15px;
+  }
+
+  .cat-fan-body h3 {
+    font-size: 17.5px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .cat-fan-body p {
+    font-size: 12.5px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .cat-fan-body .cat-list li {
+    font-size: 11.5px;
+  }
+
+  .cat-fan-book[data-pos="-1"] {
+    opacity: 0.78;
+    transform: translate3d(-72px, 12px, -95px) rotateY(16deg) rotateZ(-4deg) scale(0.82);
+  }
+
+  .cat-fan-book[data-pos="-1"]:hover {
+    transform: translate3d(-72px, 12px, -95px) rotateY(16deg) rotateZ(-4deg) scale(0.82);
+  }
+
+  .cat-fan-book[data-pos="1"] {
+    opacity: 0.78;
+    transform: translate3d(72px, 12px, -95px) rotateY(-16deg) rotateZ(4deg) scale(0.82);
+  }
+
+  .cat-fan-book[data-pos="1"]:hover {
+    transform: translate3d(72px, 12px, -95px) rotateY(-16deg) rotateZ(4deg) scale(0.82);
+  }
+
+  .cat-fan-pill {
+    padding: 6px 11px;
+    font-size: 11.5px;
+  }
+
+  .cat-fan-arrow,
+  .cat-fan-play {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-fan-book,
+  .cat-fan-pill-bar {
+    transition: opacity 0.2s ease !important;
+  }
+}

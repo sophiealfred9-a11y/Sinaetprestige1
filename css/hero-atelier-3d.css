@@ -1,0 +1,727 @@
+/* ==========================================================================
+   SINA & PRESTIGE — ACCUEIL 3D PLEIN ÉCRAN (PC + MOBILE)
+   1) Hero 100svh (sans petites cartes orbitales)
+   2) Transition scroll continue du robot 3D -> Nos expertises 100svh (style amélioré)
+   3) Vidéo plein écran sans cadre derrière, titres simplement en haut
+   ========================================================================== */
+
+.sp-story-3d-wrap {
+  position: relative;
+  overflow-x: clip;
+}
+
+.sp-story-canvas-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.sp-story-sticky-viewport {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.sp-story-sep,
+.sp-story-video-sep {
+  display: none !important;
+}
+
+/* ── ÉCRAN 1 : HERO PLEIN ÉCRAN ── */
+.home-atelier-3d {
+  position: relative;
+  background: radial-gradient(circle at 74% 46%, #0c2b6e 0%, #061b48 45%, #031333 100%);
+  overflow: hidden;
+  min-height: calc(100svh - 76px) !important;
+  min-height: calc(100dvh - 76px) !important;
+  display: flex;
+  align-items: stretch;
+}
+
+.home-atelier-3d .rh-hero-bg {
+  z-index: 1;
+  background-image:
+    radial-gradient(circle at 75% 48%, rgba(245, 181, 27, 0.08) 0%, rgba(12, 43, 110, 0.35) 38%, rgba(3, 19, 51, 0.96) 76%),
+    linear-gradient(90deg, rgba(3, 19, 51, 0.99) 0%, rgba(3, 19, 51, 0.94) 36%, rgba(3, 19, 51, 0.62) 60%, rgba(3, 19, 51, 0.25) 100%),
+    url('../images/formations-hero-generated.webp');
+  background-position: right center;
+  background-size: cover;
+  transition: opacity 0.55s ease;
+}
+
+.home-atelier-3d.is-webgl-ready .rh-hero-bg {
+  opacity: 0;
+}
+
+.home-atelier-3d .rh-hero-inner {
+  position: relative;
+  z-index: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 47%) minmax(0, 53%);
+  align-items: center;
+  gap: 16px;
+  min-height: calc(100svh - 76px);
+  min-height: calc(100dvh - 76px);
+  width: min(1940px, calc(100% - 76px));
+  margin: auto;
+}
+
+.home-atelier-3d .rh-hero-copy {
+  width: 100% !important;
+  max-width: 640px;
+  padding: 36px 0;
+  position: relative;
+  z-index: 4;
+}
+
+.home-atelier-3d .rh-hero-copy .hero-actions {
+  position: relative;
+  z-index: 12;
+}
+
+/* Canvas WebGL plein écran sticky */
+.atelier-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.sp-story-3d-wrap.is-webgl-ready .atelier-3d-canvas {
+  opacity: 1;
+}
+
+/* Repère géométrique de la zone robot dans le Hero */
+.atelier-3d-stage {
+  position: relative;
+  z-index: auto;
+  width: 100%;
+  height: min(620px, calc(100svh - 140px));
+  min-height: 440px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.atelier-3d-stage:active {
+  cursor: grabbing;
+}
+
+/* Suppression des petites cartes orbitales sur le hero */
+.atelier-orbit-layer {
+  display: none !important;
+}
+
+/* ── ÉCRAN 2 : NOS EXPERTISES PLEIN ÉCRAN (CARROUSEL INFINI POUSSÉ PAR SINABOT) ── */
+.home-expertises-3d {
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(180deg, #f8fafc 0%, #eaf0fa 100%) !important;
+  padding: 52px 0 !important;
+  position: relative;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.home-expertises-3d .section-pad,
+.home-expertises-3d .sp-home-section {
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.home-expertises-3d .expertise-section-title {
+  text-align: left !important;
+  font-size: 32px !important;
+  line-height: 1.18 !important;
+  margin: 0 0 10px !important;
+  padding-left: clamp(275px, 26vw, 375px);
+  padding-right: 40px;
+  color: #09235d !important;
+}
+
+.home-expertises-3d .expertise-section-title::after {
+  margin: 10px 0 0 !important;
+}
+
+.home-expertises-3d > .section-pad > .sp-home-section > .section-subhead {
+  text-align: left !important;
+  font-size: 15.5px !important;
+  line-height: 1.5 !important;
+  margin: 0 0 26px !important;
+  padding-left: clamp(275px, 26vw, 375px);
+  padding-right: 40px;
+  max-width: 980px !important;
+  color: #475569 !important;
+}
+
+/* Carrousel infini à partir des mains de SinaBot jusqu'au bord droit */
+.home-expertises-3d .pillar-asymmetric-wrapper {
+  display: block !important;
+  position: relative;
+  margin: 0 0 0 clamp(255px, 24vw, 355px) !important;
+  width: calc(100% - clamp(255px, 24vw, 355px)) !important;
+  padding: 14px 0 22px 10px !important;
+  overflow: hidden !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0px, #000 22px, #000 calc(100% - 72px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0px, #000 22px, #000 calc(100% - 72px), transparent 100%);
+  touch-action: pan-y;
+}
+
+.home-expertises-3d .pillar-secondary-grid {
+  display: contents !important;
+}
+
+.home-expertises-3d .sp-exp-carousel-track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 20px !important;
+  width: max-content !important;
+  will-change: transform;
+}
+
+/* Toutes les 4 cartes côte à côte avec la même hauteur & largeur */
+.home-expertises-3d .pillar-hero-card,
+.home-expertises-3d .pillar-card,
+.home-expertises-3d .pillar-card-full-span {
+  flex: 0 0 296px !important;
+  width: 296px !important;
+  min-height: 332px !important;
+  grid-column: auto !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  padding: 26px 22px !important;
+  border-radius: 18px !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* Carte 1 : FORMER */
+.home-expertises-3d .pillar-hero-card {
+  background: linear-gradient(155deg, #09235d 0%, #0f368d 100%) !important;
+  border: 1px solid rgba(245, 181, 27, 0.42) !important;
+  border-top: 4px solid #f5b51b !important;
+  box-shadow: 0 16px 36px rgba(9, 35, 93, 0.16) !important;
+}
+
+.home-expertises-3d .pillar-hero-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px rgba(9, 35, 93, 0.22) !important;
+}
+
+.home-expertises-3d .pillar-hero-qualiopi {
+  top: 16px !important;
+  right: 16px !important;
+  width: 62px !important;
+  padding: 4px !important;
+  border-radius: 7px !important;
+}
+
+.home-expertises-3d .pillar-hero-card .ico {
+  margin-bottom: 12px;
+}
+
+.home-expertises-3d .pillar-hero-card .ico svg {
+  width: 32px;
+  height: 32px;
+}
+
+.home-expertises-3d .pillar-hero-card h3 {
+  font-size: 19.5px !important;
+  line-height: 1.24 !important;
+  margin: 0 0 8px !important;
+  padding-right: 64px;
+}
+
+.home-expertises-3d .pillar-hero-card p {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  margin: 0 0 14px !important;
+}
+
+.home-expertises-3d .pillar-hero-card ul {
+  margin: 0 0 18px !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+
+.home-expertises-3d .pillar-hero-card .m-btn {
+  width: 100%;
+  border-radius: 10px !important;
+}
+
+/* Cartes 2, 3, 4 : RECRUTER · ACCOMPAGNER · RÉSEAU */
+.home-expertises-3d .pillar-card {
+  background: #ffffff !important;
+  border: 1px solid #dce5f3 !important;
+  border-top: 4px solid #f5b51b !important;
+  box-shadow: 0 12px 30px rgba(9, 35, 93, 0.06) !important;
+}
+
+.home-expertises-3d .sp-exp-carousel-track > .pillar-card[data-card-link*="accompagnement"] {
+  border-top-color: #09235d !important;
+}
+
+.home-expertises-3d .pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(9, 35, 93, 0.11) !important;
+}
+
+.home-expertises-3d .pillar-card > div {
+  display: block !important;
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+.home-expertises-3d .pillar-card .ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f0f5ff;
+  border: 1px solid #dbe5f3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.home-expertises-3d .pillar-card.pillar-card-full-span .ico {
+  background: #fffbeb;
+  border-color: rgba(245, 181, 27, 0.45);
+}
+
+.home-expertises-3d .pillar-card .ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+.home-expertises-3d .pillar-card h3 {
+  font-size: 19.5px !important;
+  line-height: 1.24 !important;
+  margin: 0 0 10px !important;
+  color: #09235d !important;
+  white-space: normal !important;
+}
+
+.home-expertises-3d .pillar-card p {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  margin: 0 0 20px !important;
+  color: #475569 !important;
+  display: block !important;
+}
+
+.home-expertises-3d .pillar-card .m-btn {
+  width: 100% !important;
+  justify-content: center;
+  border-radius: 10px !important;
+  padding: 11px 16px !important;
+}
+
+/* ── ÉCRAN 3 : VIDÉO PLEIN ÉCRAN SANS CADRE DERRIÈRE (PC + MOBILE) ── */
+.home-video-fullscreen {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #020817 !important;
+  height: 100svh;
+  height: 100dvh;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-video-fullscreen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 8, 23, 0.86) 0%,
+    rgba(2, 8, 23, 0.36) 28%,
+    rgba(2, 8, 23, 0.04) 55%,
+    rgba(2, 8, 23, 0.72) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.home-video-fullscreen .section-pad,
+.home-video-fullscreen .sp-home-section,
+.home-video-fullscreen .featured-video-wrap {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: block !important;
+  position: static !important;
+}
+
+.home-video-fullscreen .featured-video-player {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #031333 !important;
+  z-index: 1;
+}
+
+.home-video-fullscreen .featured-video-player video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-video-fullscreen .featured-video-cover {
+  z-index: 3;
+  background: radial-gradient(circle at 50% 48%, rgba(12, 43, 110, 0.4) 0%, rgba(2, 8, 23, 0.65) 100%);
+}
+
+.home-video-fullscreen .featured-video-copy {
+  position: relative;
+  z-index: 4;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  height: 100%;
+  padding: 42px 24px 68px;
+  pointer-events: none;
+}
+
+.home-video-fullscreen .featured-video-copy h2 {
+  font-size: clamp(28px, 3vw, 40px) !important;
+  line-height: 1.15 !important;
+  color: #ffffff !important;
+  margin: 0 0 10px !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.52);
+}
+
+.home-video-fullscreen .featured-video-copy p {
+  font-size: clamp(14px, 1.3vw, 17px) !important;
+  line-height: 1.5 !important;
+  color: #dbe5f4 !important;
+  margin: 0 !important;
+  max-width: 620px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.52);
+}
+
+.home-video-fullscreen .featured-video-copy .m-btn {
+  margin-top: auto !important;
+  width: auto !important;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 999px !important;
+  padding: 11px 24px !important;
+  font-size: 13.5px !important;
+}
+
+.home-video-fullscreen .featured-video-copy .m-btn:hover {
+  background: #f5b51b !important;
+  border-color: #f5b51b !important;
+  color: #09235d !important;
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .home-expertises-3d .expertise-section-title,
+  .home-expertises-3d > .section-pad > .sp-home-section > .section-subhead {
+    padding-left: clamp(235px, 24vw, 310px);
+  }
+  .home-expertises-3d .pillar-asymmetric-wrapper {
+    margin-left: clamp(220px, 22vw, 290px) !important;
+    width: calc(100% - clamp(220px, 22vw, 290px)) !important;
+  }
+  .home-expertises-3d .pillar-hero-card,
+  .home-expertises-3d .pillar-card,
+  .home-expertises-3d .pillar-card-full-span {
+    flex: 0 0 264px !important;
+    width: 264px !important;
+    min-height: 312px !important;
+  }
+}
+
+/* ── ADAPTATION MOBILE (<= 900px) ── */
+@media (max-width: 900px) {
+  .home-atelier-3d {
+    min-height: calc(100svh - 82px) !important;
+    min-height: calc(100dvh - 82px) !important;
+    flex-direction: column;
+  }
+
+  .home-atelier-3d .rh-hero-inner {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    min-height: calc(100svh - 82px);
+    min-height: calc(100dvh - 82px);
+    width: calc(100% - 28px);
+    padding-top: 22px;
+    padding-bottom: 26px;
+  }
+
+  .home-atelier-3d .rh-hero-copy {
+    display: contents;
+  }
+
+  .home-atelier-3d .rh-hero-copy h1 {
+    order: 1;
+    width: 100%;
+    margin: 0 !important;
+    text-align: center;
+  }
+
+  .home-atelier-3d .atelier-3d-stage {
+    order: 2;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 270px;
+    min-height: 210px;
+    max-height: 360px;
+    margin: 0;
+  }
+
+  .home-atelier-3d .rh-hero-copy > p {
+    order: 3;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto !important;
+    text-align: center;
+    font-size: 14.5px !important;
+    line-height: 1.48 !important;
+  }
+
+  .home-atelier-3d .rh-hero-copy .hero-actions {
+    order: 4;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100%;
+    max-width: 340px;
+    margin: 12px auto 0 !important;
+  }
+
+  .home-atelier-3d .rh-hero-copy .hero-actions .btn {
+    width: 100% !important;
+    min-height: 44px;
+    padding: 10px 14px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  /* Expertises mobile : carrousel horizontal à droite, robot pousseur à gauche */
+  .home-expertises-3d {
+    padding: 30px 0 36px !important;
+    min-height: calc(100svh - 82px) !important;
+    min-height: calc(100dvh - 82px) !important;
+    justify-content: center;
+  }
+
+  .home-expertises-3d .expertise-section-title {
+    font-size: 24px !important;
+    text-align: center !important;
+    padding: 0 20px !important;
+    max-width: none !important;
+  }
+
+  .home-expertises-3d .expertise-section-title::after {
+    margin: 10px auto 0 !important;
+  }
+
+  .home-expertises-3d > .section-pad > .sp-home-section > .section-subhead {
+    font-size: 13.5px !important;
+    text-align: center !important;
+    padding: 0 20px !important;
+    max-width: 380px !important;
+    margin: 0 auto 20px !important;
+  }
+
+  .home-expertises-3d .pillar-asymmetric-wrapper {
+    margin-left: 96px !important;
+    width: calc(100% - 96px) !important;
+    padding: 12px 0 18px 8px !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0px, #000 18px, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0px, #000 18px, #000 calc(100% - 34px), transparent 100%);
+  }
+
+  .home-expertises-3d .sp-exp-carousel-track {
+    gap: 14px !important;
+  }
+
+  .home-expertises-3d .pillar-hero-card,
+  .home-expertises-3d .pillar-card,
+  .home-expertises-3d .pillar-card-full-span {
+    flex: 0 0 228px !important;
+    width: 228px !important;
+    min-height: 274px !important;
+    padding: 18px 16px !important;
+  }
+
+  .home-expertises-3d .pillar-hero-qualiopi {
+    top: 12px !important;
+    right: 12px !important;
+    width: 50px !important;
+    padding: 3px !important;
+  }
+
+  .home-expertises-3d .pillar-hero-card .ico svg,
+  .home-expertises-3d .pillar-card .ico svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .home-expertises-3d .pillar-card .ico {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 10px;
+  }
+
+  .home-expertises-3d .pillar-hero-card h3,
+  .home-expertises-3d .pillar-card h3 {
+    font-size: 16.5px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .home-expertises-3d .pillar-hero-card p,
+  .home-expertises-3d .pillar-card p {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .home-expertises-3d .pillar-hero-card ul {
+    display: none !important;
+  }
+
+  .home-expertises-3d .pillar-hero-card .m-btn,
+  .home-expertises-3d .pillar-card .m-btn {
+    padding: 9px 14px !important;
+    font-size: 12px !important;
+    border-radius: 10px !important;
+  }
+
+  .home-video-fullscreen {
+    height: auto !important;
+    min-height: calc(100svh - 82px) !important;
+    min-height: calc(100dvh - 82px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: radial-gradient(circle at 50% 52%, #0a2052 0%, #020817 72%) !important;
+    padding: 36px 0 42px !important;
+  }
+
+  .home-video-fullscreen::after {
+    display: none !important;
+  }
+
+  .home-video-fullscreen .section-pad,
+  .home-video-fullscreen .sp-home-section,
+  .home-video-fullscreen .featured-video-wrap {
+    flex: 1 1 auto;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .home-video-fullscreen .featured-video-copy {
+    display: contents !important;
+    pointer-events: auto;
+  }
+
+  .home-video-fullscreen .featured-video-copy h2,
+  .home-video-fullscreen .featured-video-copy p {
+    box-sizing: border-box;
+    pointer-events: auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .home-video-fullscreen .featured-video-copy h2 {
+    order: 1;
+    width: 100%;
+    margin: 0 0 10px !important;
+    font-size: 26px !important;
+    line-height: 1.18 !important;
+  }
+
+  .home-video-fullscreen .featured-video-copy p {
+    order: 2;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto 20px !important;
+    font-size: 14.5px !important;
+    line-height: 1.5 !important;
+  }
+
+  .home-video-fullscreen .featured-video-player {
+    order: 3;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    margin: auto 0 !important;
+    background: #000000 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .home-video-fullscreen .featured-video-player video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  .home-video-fullscreen .featured-video-cover {
+    background: rgba(2, 8, 23, 0.36);
+  }
+
+  .home-video-fullscreen .featured-video-copy .m-btn {
+    order: 4;
+    margin-top: 22px !important;
+    align-self: center;
+    pointer-events: auto;
+  }
+}

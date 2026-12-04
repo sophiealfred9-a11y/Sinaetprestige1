@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/hero-final.css?v=20260920-v2">
   <link rel="stylesheet" href="css/global-rh-nav.css?v=20260920-v2">
   <link rel="stylesheet" href="css/refonte-master.css?v=20260920-v2">
+  <link rel="stylesheet" href="css/hero-atelier-3d.css?v=20261204-v9">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root {
@@ -1704,6 +1705,7 @@
     }
 
 </style>
+  <link rel="stylesheet" href="css/catalogues-fan-3d.css?v=20261204-v1">
 </head>
 <body class="maquette-page">
 <header class="site-head site-head-global">
@@ -1728,25 +1730,53 @@
 </header>
 
 <main>
-  <!-- HERO -->
-  <section class="rh-hero training-hero">
-    <div class="rh-hero-bg" aria-hidden="true"></div>
-    <div class="rh-hero-inner">
-      <div class="rh-hero-copy">
-        <h1>Former. Recruter. Accompagner.<br><span>Révéler les talents.</span></h1>
-        <p>Organisme de formation certifié Qualiopi, Sina &amp; Prestige accompagne entreprises, écoles, professionnels et talents en formation, recrutement et transformation RH.</p>
-        <div class="hero-actions">
-          <a class="btn gold" href="formations.html">Formations</a>
-          <a class="btn" href="contact.html?objet=projet">Échanger</a>
-        </div>
+  <div class="sp-story-3d-wrap">
+    <div class="sp-story-canvas-track" aria-hidden="true">
+      <div class="sp-story-sticky-viewport">
+        <canvas class="atelier-3d-canvas"></canvas>
       </div>
     </div>
-  </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+    <!-- HERO -->
+    <section class="rh-hero training-hero home-atelier-3d">
+      <div class="rh-hero-bg" aria-hidden="true"></div>
+      <div class="rh-hero-inner">
+        <div class="rh-hero-copy">
+          <h1>Former. Recruter. Accompagner.<br><span>Révéler les talents.</span></h1>
+          <p>Organisme de formation certifié Qualiopi, Sina &amp; Prestige accompagne entreprises, écoles, professionnels et talents en formation, recrutement et transformation RH.</p>
+          <div class="hero-actions">
+            <a class="btn gold" href="formations.html">Formations</a>
+            <a class="btn" href="contact.html?objet=projet">Échanger</a>
+          </div>
+        </div>
 
-  <!-- SECTION 1 : PILIERS ASYMÉTRIQUES -->
-  <section class="panel-white">
+        <div class="atelier-3d-stage" aria-label="Scène interactive 3D Sina &amp; Prestige : robot compagnon et expertises">
+          <div class="atelier-orbit-layer">
+            <a class="atelier-orbit-card" href="formations.html">
+              <span class="atelier-orbit-badge">Qualiopi</span>
+              <span class="atelier-orbit-ico"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+              <span class="atelier-orbit-title">Formations IA &amp; RH</span>
+              <span class="atelier-orbit-sub">Inter, intra &amp; certifiant</span>
+            </a>
+            <a class="atelier-orbit-card" href="recrutement.html">
+              <span class="atelier-orbit-ico"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+              <span class="atelier-orbit-title">Recrutement</span>
+              <span class="atelier-orbit-sub">IT, IA, Data &amp; Commerce</span>
+            </a>
+            <a class="atelier-orbit-card" href="accompagnement-rh.html">
+              <span class="atelier-orbit-ico"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
+              <span class="atelier-orbit-title">Accompagnement RH</span>
+              <span class="atelier-orbit-sub">Conseil &amp; ingénierie</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-separator-20 sp-story-sep" aria-hidden="true"></div>
+
+    <!-- SECTION 1 : PILIERS ASYMÉTRIQUES -->
+    <section class="panel-white home-expertises-3d">
     <div class="section-pad">
       <div class="sp-home-section" style="padding-top:0;">
         <h2 class="center-title expertise-section-title">Nos expertises &amp; domaines d'intervention</h2>
@@ -1801,12 +1831,13 @@
         </div>
       </div>
     </div>
-  </section>
+    </section>
+  </div>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+  <div class="section-separator-20 sp-story-video-sep" aria-hidden="true"></div>
 
   <!-- SECTION 2 : VIDEO MISE EN AVANT -->
-  <section class="panel-white featured-video-section">
+  <section class="panel-white featured-video-section home-video-fullscreen">
     <div class="section-pad">
       <div class="sp-home-section">
         <div class="featured-video-wrap">
@@ -1829,83 +1860,109 @@
 
   <div class="section-separator-20" aria-hidden="true"></div>
 
-  <!-- SECTION 3 : CATALOGUES ASYMÉTRIQUES -->
-  <section class="panel-white sp-bg-soft">
+  <!-- SECTION 3 : CATALOGUES EN PRÉSENTOIR 3D ÉVENTAIL -->
+  <section class="panel-white sp-bg-soft home-catalogues-fan">
     <div class="section-pad">
       <div class="sp-home-section">
         <h2 class="domain-title">Nos catalogues et programmes de formation</h2>
         <p class="section-subhead">Téléchargez nos programmes détaillés et livrets de formation officiels en accès direct.</p>
-        
-        <div class="cat-asymmetric-wrapper">
-          <!-- Carte Vedette : RH & Management -->
-          <article class="cat-card-featured card-linkable" data-card-link="pdfs/Catalogue_Sina_Prestige_RH_Final.pdf" role="link" tabindex="0">
-            <div class="cat-featured-img-wrap">
+
+        <div class="cat-fan-stage" data-cat-fan aria-roledescription="carrousel 3D" aria-label="Catalogues de formation Sina &amp; Prestige">
+          <!-- Livret 1 : RH & Management -->
+          <article class="cat-fan-book is-featured" data-pos="0" data-fan-pdf="pdfs/Catalogue_Sina_Prestige_RH_Final.pdf" tabindex="0">
+            <span class="cat-fan-spine" aria-hidden="true"></span>
+            <span class="cat-fan-glare" aria-hidden="true"></span>
+            <div class="cat-fan-media">
               <img src="images/formation-rh.webp" alt="Catalogue RH Sina &amp; Prestige">
+              <span class="cat-fan-tag">01 · Catalogue Phare</span>
+              <img class="cat-fan-qualiopi" src="images/qualiopi.webp" alt="Certification Qualiopi">
             </div>
-            <div class="cat-featured-body">
+            <div class="cat-fan-body">
               <div>
-                <h3 style="font-size:22px !important;font-weight:800 !important;color:#09235d !important;margin:10px 0 8px !important;">Ressources Humaines &amp; Management</h3>
-                <p style="font-size:14px;color:#475569;line-height:1.55;margin-bottom:16px;">Programmes certifiants complets : droit social, recrutement, conformité, GPEC, compétences &amp; employabilité.</p>
-                <ul class="cat-list" style="margin-bottom:20px;">
+                <h3>Ressources Humaines &amp; Management</h3>
+                <p>Programmes certifiants complets : droit social, recrutement, conformité, GPEC, compétences &amp; employabilité.</p>
+                <ul class="cat-list">
                   <li>Programmes certifiants &amp; modules sur mesure</li>
                   <li>Formats Inter-entreprises &amp; Intra-entreprises</li>
                   <li>Accompagnement opérationnel des équipes RH</li>
                 </ul>
               </div>
-              <a class="cat-btn gold" href="pdfs/Catalogue_Sina_Prestige_RH_Final.pdf" target="_blank" rel="noopener" style="padding:14px 18px;">
-                <span>Télécharger</span>
+              <a class="cat-btn gold" href="pdfs/Catalogue_Sina_Prestige_RH_Final.pdf" target="_blank" rel="noopener">
+                <span>Télécharger le catalogue</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
 
-          <!-- 3 cartes secondaires empilées -->
-          <div class="cat-secondary-stack">
-            <!-- Commerce -->
-            <article class="cat-card card-linkable" data-card-link="pdfs/Catalogue_Thematique_Commerce_Vente_Relation_Client_Sina_Prestige (1).pdf" role="link" tabindex="0">
-              <div class="cat-card-header" style="height:100px;">
-                <img src="images/formation-vente.webp" alt="Catalogue Commerce">
-              </div>
-              <div class="cat-card-body" style="padding:16px;">
-                <h3 style="font-size:22px !important;font-weight:800 !important;color:#09235d !important;margin:0 0 8px !important;line-height:1.28 !important;">Commerce &amp; Vente</h3>
-                <p style="font-size:13px !important;margin-bottom:10px !important;">Former les équipes commerciales à vendre mieux, plus vite et avec plus de confiance.</p>
+          <!-- Livret 2 : Commerce & Vente -->
+          <article class="cat-fan-book" data-pos="1" data-fan-pdf="pdfs/Catalogue_Thematique_Commerce_Vente_Relation_Client_Sina_Prestige (1).pdf" tabindex="0">
+            <span class="cat-fan-spine" aria-hidden="true"></span>
+            <span class="cat-fan-glare" aria-hidden="true"></span>
+            <div class="cat-fan-media">
+              <img src="images/formation-vente.webp" alt="Catalogue Commerce et Vente">
+              <span class="cat-fan-tag">02 · Filière Commerciale</span>
+            </div>
+            <div class="cat-fan-body">
+              <div>
+                <h3>Commerce &amp; Vente</h3>
+                <p>Former les équipes commerciales à vendre mieux, plus vite et avec plus de confiance.</p>
                 <ul class="cat-list">
                   <li>Prospection B2B, négociation &amp; argumentation</li>
                   <li>Relation client, fidélisation &amp; parcours de vente</li>
                 </ul>
-                <a class="cat-btn" href="pdfs/Catalogue_Thematique_Commerce_Vente_Relation_Client_Sina_Prestige (1).pdf" target="_blank" rel="noopener" style="padding:9px 12px;font-size:12px;">
-                  <span>Télécharger</span>
-                </a>
               </div>
-            </article>
+              <a class="cat-btn" href="pdfs/Catalogue_Thematique_Commerce_Vente_Relation_Client_Sina_Prestige (1).pdf" target="_blank" rel="noopener">
+                <span>Télécharger le catalogue</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
 
-            <!-- Tech & IA -->
-            <article class="cat-card card-linkable" data-card-link="pdfs/Catalogue_Thematique_Projets_IA_Data_UX_Cloud_IT_Sina_Prestige_Style_Commerce (1).pdf" role="link" tabindex="0">
-              <div class="cat-card-header" style="height:100px;">
-                <img src="images/formation-Ia.digi.webp" alt="Catalogue Tech &amp; IA">
-              </div>
-              <div class="cat-card-body" style="padding:16px;">
-                <h3 style="font-size:22px !important;font-weight:800 !important;color:#09235d !important;margin:0 0 8px !important;line-height:1.28 !important;">Projets, IA &amp; Data</h3>
-                <p style="font-size:13px !important;margin-bottom:10px !important;">Piloter les transformations digitales, data et IA avec des méthodes concrètes.</p>
+          <!-- Livret 3 : Projets, IA & Data -->
+          <article class="cat-fan-book" data-pos="-1" data-fan-pdf="pdfs/Catalogue_Thematique_Projets_IA_Data_UX_Cloud_IT_Sina_Prestige_Style_Commerce (1).pdf" tabindex="0">
+            <span class="cat-fan-spine" aria-hidden="true"></span>
+            <span class="cat-fan-glare" aria-hidden="true"></span>
+            <div class="cat-fan-media">
+              <img src="images/formation-Ia.digi.webp" alt="Catalogue Projets, IA et Data">
+              <span class="cat-fan-tag">03 · Digital, IA &amp; Data</span>
+            </div>
+            <div class="cat-fan-body">
+              <div>
+                <h3>Projets, IA &amp; Data</h3>
+                <p>Piloter les transformations digitales, data et IA avec des méthodes concrètes.</p>
                 <ul class="cat-list">
                   <li>IA générative, automatisation &amp; productivité</li>
                   <li>Agilité, data, cloud &amp; UX orientée usage</li>
                 </ul>
-                <a class="cat-btn gold" href="pdfs/Catalogue_Thematique_Projets_IA_Data_UX_Cloud_IT_Sina_Prestige_Style_Commerce (1).pdf" target="_blank" rel="noopener" style="padding:9px 12px;font-size:12px;">
-                  <span>Consulter</span>
-                </a>
               </div>
-            </article>
+              <a class="cat-btn gold" href="pdfs/Catalogue_Thematique_Projets_IA_Data_UX_Cloud_IT_Sina_Prestige_Style_Commerce (1).pdf" target="_blank" rel="noopener">
+                <span>Consulter le catalogue</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
 
+        <div class="cat-fan-controls" aria-label="Navigation des catalogues">
+          <button class="cat-fan-arrow is-prev" type="button" aria-label="Catalogue précédent">←</button>
+          <div class="cat-fan-pills">
+            <button class="cat-fan-pill is-active" type="button" aria-pressed="true">
+              <span>RH &amp; Management</span>
+              <span class="cat-fan-pill-bar" aria-hidden="true"></span>
+            </button>
+            <button class="cat-fan-pill" type="button" aria-pressed="false">
+              <span>Commerce &amp; Vente</span>
+              <span class="cat-fan-pill-bar" aria-hidden="true"></span>
+            </button>
+            <button class="cat-fan-pill" type="button" aria-pressed="false">
+              <span>Projets, IA &amp; Data</span>
+              <span class="cat-fan-pill-bar" aria-hidden="true"></span>
+            </button>
           </div>
+          <button class="cat-fan-arrow is-next" type="button" aria-label="Catalogue suivant">→</button>
+          <button class="cat-fan-play" type="button" aria-label="Mettre en pause" aria-pressed="false">Ⅱ</button>
         </div>
-        <div class="catalogue-mobile-controls" aria-label="Navigation des catalogues">
-          <div class="catalogue-dots">
-            <button class="catalogue-dot is-active" type="button" aria-label="Afficher le catalogue RH" aria-current="true"></button>
-            <button class="catalogue-dot" type="button" aria-label="Afficher le catalogue Commerce"></button>
-            <button class="catalogue-dot" type="button" aria-label="Afficher le catalogue Projets IA et Data"></button>
-          </div>
-          <button class="catalogue-play" type="button" aria-label="Mettre en pause" aria-pressed="false">Ⅱ</button>
-        </div>
+
         <div class="catalogues-more-cta">
           <a class="m-btn dark" href="catalogues-plaquettes.html">Voir plus</a>
         </div>
@@ -2247,58 +2304,7 @@
     });
   });
 </script>
-<script>
-  (function() {
-    var track = document.querySelector('.cat-asymmetric-wrapper');
-    var controls = document.querySelector('.catalogue-mobile-controls');
-    if (!track || !controls) return;
-    var slides = Array.from(track.querySelectorAll('.cat-card-featured, .cat-secondary-stack .cat-card'));
-    var dots = Array.from(controls.querySelectorAll('.catalogue-dot'));
-    var playButton = controls.querySelector('.catalogue-play');
-    var timer = null;
-    var isMobile = function() { return window.matchMedia('(max-width: 640px)').matches; };
-    var setActive = function(index) {
-      dots.forEach(function(dot, dotIndex) {
-        var active = dotIndex === index;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-current', active ? 'true' : 'false');
-      });
-    };
-    var currentIndex = function() {
-      var center = track.scrollLeft + track.clientWidth / 2;
-      return slides.reduce(function(best, slide, index) {
-        return Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center) < Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - center) ? index : best;
-      }, 0);
-    };
-    var goTo = function(index) {
-      var nextIndex = (index + slides.length) % slides.length;
-      track.scrollTo({left: slides[nextIndex].offsetLeft - track.offsetLeft, behavior: 'smooth'});
-      setActive(nextIndex);
-    };
-    var stop = function() {
-      window.clearInterval(timer);
-      timer = null;
-      playButton.textContent = '▶';
-      playButton.setAttribute('aria-label', 'Lire automatiquement');
-      playButton.setAttribute('aria-pressed', 'true');
-    };
-    var start = function() {
-      stop();
-      if (!isMobile() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      playButton.textContent = 'Ⅱ';
-      playButton.setAttribute('aria-label', 'Mettre en pause');
-      playButton.setAttribute('aria-pressed', 'false');
-      timer = window.setInterval(function() { goTo(currentIndex() + 1); }, 4500);
-    };
-    dots.forEach(function(dot, index) { dot.addEventListener('click', function() { goTo(index); start(); }); });
-    playButton.addEventListener('click', function() { timer ? stop() : start(); });
-    track.addEventListener('scroll', function() { if (isMobile()) setActive(currentIndex()); }, {passive: true});
-    track.addEventListener('touchstart', stop, {passive: true});
-    track.addEventListener('touchend', function() { if (isMobile() && playButton.getAttribute('aria-pressed') === 'false') start(); }, {passive: true});
-    window.addEventListener('resize', function() { if (isMobile()) start(); else stop(); });
-    start();
-  }());
-</script>
+<script src="js/catalogues-fan-3d.js?v=20261204-v1"></script>
 <script>
   (function () {
     var player = document.querySelector('.featured-video-player');
@@ -2321,5 +2327,7 @@
 <script src="js/refonte-master.js?v=20260920-v2"></script>
 <script src="js/maquette-pages.js?v=20260920-v2"></script>
 <script src="js/global-rh-nav.js?v=20260920-v2"></script>
+<script src="js/vendor/three-studio.min.js?v=20261204-v1"></script>
+<script src="js/hero-atelier-3d.js?v=20261204-v9"></script>
 </body>
 </html>
