@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Ressources &amp; Vidéos | Sina &amp; Prestige</title>
-  <meta name="description" content="Médiathèque officielle Sina &amp; Prestige : découvrez nos vidéos institutionnelles, nos décryptages de formation et nos replays événementiels.">
+  <meta name="description" content="Médiathèque officielle Sina &amp; Prestige : découvrez nos vidéos institutionnelles, nos retours de formation et tous nos replays événementiels.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-  <link rel="icon" type="image/png" href="images/logo.png?v=20261221-v20">
+  <link rel="icon" type="image/png" href="images/logo.png?v=20261221-v21">
   <link rel="canonical" href="https://sinaetprestige.fr/videos.html">
 
-  <link rel="stylesheet" href="css/site-redesign.css?v=20261221-v20">
-  <link rel="stylesheet" href="css/recrutement-page.css?v=20261221-v20">
-  <link rel="stylesheet" href="css/maquette-formations-calendrier.css?v=20261221-v20">
-  <link rel="stylesheet" href="css/hero-final.css?v=20261221-v20">
-  <link rel="stylesheet" href="css/refonte-master.css?v=20261221-v20">
+  <link rel="stylesheet" href="css/site-redesign.css?v=20261221-v21">
+  <link rel="stylesheet" href="css/recrutement-page.css?v=20261221-v21">
+  <link rel="stylesheet" href="css/maquette-formations-calendrier.css?v=20261221-v21">
+  <link rel="stylesheet" href="css/hero-final.css?v=20261221-v21">
+  <link rel="stylesheet" href="css/refonte-master.css?v=20261221-v21">
 
   <style>
     :root {
@@ -31,31 +31,9 @@
       background-color: var(--sp-bg-light);
     }
 
-    @media (min-width: 1025px) {
-      .rh-hero-copy h1 {
-        font-size: 44px !important;
-        line-height: 1.22 !important;
-        margin-bottom: 18px !important;
-      }
-      .rh-hero-copy p {
-        font-size: 17px !important;
-        line-height: 1.65 !important;
-        max-width: 760px !important;
-      }
-      h2.center-title {
-        font-size: 30px !important;
-        line-height: 1.25 !important;
-        margin-bottom: 24px !important;
-      }
-      .section-subhead {
-        font-size: 16px !important;
-        line-height: 1.55 !important;
-      }
-    }
-
     h2.center-title {
       font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif !important;
-      font-size: 26px !important;
+      font-size: clamp(24px, 3vw, 30px) !important;
       font-weight: 800 !important;
       color: var(--sp-blue-dark) !important;
       line-height: 1.25 !important;
@@ -66,14 +44,14 @@
 
     .section-subhead {
       text-align: center;
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--sp-text-muted);
       margin-top: -16px;
       margin-bottom: 32px;
       line-height: 1.5;
     }
 
-    /* YOUTUBE CINEMA SPOTLIGHT */
+    /* SPOTLIGHT PLAYER */
     .yt-cinema-container {
       display: grid;
       grid-template-columns: 1.8fr 1fr;
@@ -91,46 +69,65 @@
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       overflow: hidden;
-      background: #000;
+      background: #020817;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    }
-    .yt-cinema-player video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
     .video-frame {
       position: relative;
       width: 100%;
       height: 100%;
-      background: #09235d;
+      background: #0f172a;
     }
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-frame.is-portrait video {
+      object-fit: contain;
+      background: #0b1324;
+    }
+    /* Vraies miniatures visibles : aucun fond bleu opaque, uniquement un bouton lecture épuré par-dessus le poster */
     .video-cover {
       position: absolute;
       inset: 0;
       z-index: 2;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 20px;
       border: 0;
-      background: #09235d;
-      color: #ffffff;
+      background: linear-gradient(180deg, rgba(2, 8, 23, 0.04) 40%, rgba(2, 8, 23, 0.36) 100%);
       cursor: pointer;
-      font: inherit;
-      text-align: center;
+      transition: background 0.2s ease;
     }
-    .video-cover:hover { background: #0f307e; }
-    .video-cover[hidden] { display: none; }
-    .video-cover::before { content: ""; position: static; transform: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 2px solid #f5b51b; border-radius: 50%; background: #f5b51b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2309235d'%3E%3Cpath d='M8.4 5.5c-.65-.4-1.4.07-1.4.84v11.32c0 .77.75 1.24 1.4.84l9.2-5.66c.62-.38.62-1.3 0-1.68L8.4 5.5z'/%3E%3C/svg%3E") 54% 50% / 22px 22px no-repeat; flex-shrink: 0; }
-    .video-cover img { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; }
-    .video-cover span { font-size: 18px; font-weight: 800; line-height: 1.25; }
-    .yt-thumb-box .video-frame { aspect-ratio: 16 / 9; }
-    .yt-thumb-box .video-cover { padding: 14px; gap: 6px; }
-    .yt-thumb-box .video-cover span { font-size: 15px; }
-    .yt-thumb-box .video-cover::before { width: 42px; height: 42px; font-size: 15px; }
+    .video-cover:hover {
+      background: linear-gradient(180deg, rgba(2, 8, 23, 0.10) 40%, rgba(2, 8, 23, 0.48) 100%);
+    }
+    .video-cover[hidden] {
+      display: none !important;
+    }
+    .video-cover::before {
+      content: "";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      background: rgba(245, 181, 27, 0.96) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2309235d'%3E%3Cpath d='M8.4 5.5c-.65-.4-1.4.07-1.4.84v11.32c0 .77.75 1.24 1.4.84l9.2-5.66c.62-.38.62-1.3 0-1.68L8.4 5.5z'/%3E%3C/svg%3E") 54% 50% / 22px 22px no-repeat;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      transition: transform 0.2s ease;
+    }
+    .video-cover:hover::before {
+      transform: scale(1.08);
+    }
+    .yt-thumb-box .video-cover::before {
+      width: 48px;
+      height: 48px;
+    }
+
     .yt-cinema-details {
       display: flex;
       flex-direction: column;
@@ -186,7 +183,7 @@
       margin-bottom: 20px !important;
     }
 
-    /* YOUTUBE CATEGORY FILTER PILLS */
+    /* FILTRES */
     .yt-filters {
       display: flex;
       gap: 10px;
@@ -213,7 +210,7 @@
       border-color: #09235d;
     }
 
-    /* YOUTUBE STYLE CARD GRID */
+    /* GRILLE CARTES VIDÉOS */
     .yt-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -229,6 +226,9 @@
       display: flex;
       flex-direction: column;
     }
+    .yt-card[hidden] {
+      display: none !important;
+    }
     .yt-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 16px 32px rgba(9, 35, 93, 0.1);
@@ -238,18 +238,14 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #000000;
+      background: #0f172a;
       overflow: hidden;
-    }
-    .yt-thumb-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
     .yt-badge-cat {
       position: absolute;
       top: 10px;
       left: 10px;
+      z-index: 3;
       background: rgba(9, 35, 93, 0.88);
       color: #ffffff;
       font-size: 10px;
@@ -258,18 +254,21 @@
       border-radius: 4px;
       backdrop-filter: blur(4px);
       letter-spacing: 0.04em;
+      pointer-events: none;
     }
     .yt-badge-time {
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(0, 0, 0, 0.85);
+      z-index: 3;
+      background: rgba(0, 0, 0, 0.82);
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 4px;
       letter-spacing: 0.05em;
+      pointer-events: none;
     }
     .yt-card-content {
       padding: 18px 16px;
@@ -298,15 +297,15 @@
       flex-grow: 1;
     }
     .yt-card-meta h3 {
-      font-size: 16px !important;
+      font-size: 15.5px !important;
       font-weight: 800 !important;
       color: #09235d !important;
       line-height: 1.3 !important;
       margin: 0 0 4px !important;
     }
     .yt-card-meta .yt-channel-label {
-      font-size: 12.5px;
-      color: #64718a;
+      font-size: 12px;
+      color: #64748b;
       font-weight: 600;
       margin-bottom: 6px;
       display: flex;
@@ -320,70 +319,31 @@
       margin: 0 !important;
     }
 
-    /* REPLAY MOV CARDS */
-    .yt-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-top: 24px;
-    }
-    .yt-mov-card {
+    .yt-extra-details {
+      margin-top: 28px;
       background: #ffffff;
-      border: 1px solid var(--sp-border);
+      border: 1px solid #dbe5f1;
       border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: 0 4px 12px rgba(9, 35, 93, 0.03);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 18px 22px;
     }
-    .yt-mov-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(9, 35, 93, 0.08);
+    .yt-extra-details summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: #09235d;
+      font-size: 15px;
     }
-    .yt-mov-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    .yt-extra-details[open] summary {
+      margin-bottom: 20px;
     }
-    .yt-mov-play-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #ff0000;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
-      flex-shrink: 0;
+
+    .join-network-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 1px solid var(--sp-border);
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(9, 35, 93, 0.03);
     }
-    .yt-mov-details h3 {
-      font-size: 16px !important;
-      font-weight: 800 !important;
-      color: #09235d !important;
-      margin: 0 0 3px !important;
-    }
-    .yt-mov-details span {
-      font-size: 12.5px;
-      color: #64718a;
-      display: block;
-    }
-    .yt-mov-player {
-      width: 220px;
-      max-width: 100%;
-      border-radius: 8px;
-      background: #071d4b;
-      display: block;
-    }
-    .yt-mov-frame { position: relative; width: 220px; max-width: 100%; border-radius: 8px; overflow: hidden; background: #09235d; }
-    .yt-mov-frame .video-cover { padding: 10px; gap: 6px; }
-    .yt-mov-frame .video-cover::before { width: 36px; height: 36px; font-size: 13px; }
-    .yt-mov-frame .video-cover img { width: 24px; height: 24px; }
-    .yt-mov-frame .video-cover span { font-size: 12.5px; }
 
     .m-btn {
       display: inline-flex;
@@ -397,56 +357,17 @@
       text-decoration: none;
       gap: 8px;
     }
-    .m-btn.gold {
-      background: var(--sp-gold);
-      color: var(--sp-blue-dark);
-    }
-    .m-btn.gold:hover {
-      background: #e5a713;
-      transform: translateY(-2px);
-    }
-    .m-btn.dark {
-      background: var(--sp-blue-dark);
-      color: #ffffff;
-    }
-    .m-btn.dark:hover {
-      background: #0f307e;
-      transform: translateY(-2px);
-    }
-    .m-btn.alt {
-      background: #f1f5f9;
-      color: var(--sp-blue-dark);
-      border: 1px solid #cbd5e1;
-    }
-    .m-btn.alt:hover {
-      background: #e2e8f0;
-      transform: translateY(-2px);
-    }
+    .m-btn.gold { background: var(--sp-gold); color: var(--sp-blue-dark); }
+    .m-btn.gold:hover { background: #e5a713; transform: translateY(-2px); }
+    .m-btn.dark { background: var(--sp-blue-dark); color: #ffffff; }
+    .m-btn.alt { background: #f1f5f9; color: var(--sp-blue-dark); border: 1px solid #cbd5e1; }
 
     @media (max-width: 1024px) {
-      .yt-cinema-container {
-        grid-template-columns: 1fr;
-        padding: 20px;
-      }
-      .yt-grid-3 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .yt-grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .yt-cinema-container { grid-template-columns: 1fr; padding: 20px; }
+      .yt-grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
-
     @media (max-width: 640px) {
-      .yt-grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .yt-mov-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .yt-mov-card .m-btn {
-        width: 100%;
-      }
+      .yt-grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 
@@ -470,28 +391,14 @@
         "@type": "WebSite",
         "name": "Sina & Prestige",
         "url": "https://sinaetprestige.fr",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Sina & Prestige"
-        }
+        "publisher": { "@type": "Organization", "name": "Sina & Prestige" }
       }
     ]
   }
   </script>
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Sina &amp; Prestige">
-  <meta property="og:title" content="Ressources &amp; Vidéos | Sina &amp; Prestige">
-  <meta property="og:description" content="Vidéos officielles, parcours de la fondatrice, webinaires, conseils RH et contenus de formation professionnelle Sina &amp; Prestige.">
-  <meta property="og:url" content="https://sinaetprestige.fr/videos.html">
-  <meta property="og:image" content="https://sinaetprestige.fr/images/logo.png?v=20261221-v20">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ressources &amp; Vidéos | Sina &amp; Prestige">
-  <meta name="twitter:description" content="Vidéos officielles, parcours de la fondatrice, webinaires, conseils RH et contenus de formation professionnelle Sina &amp; Prestige.">
-  <meta name="twitter:image" content="https://sinaetprestige.fr/images/logo.png?v=20261221-v20">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css?v=20261221-v20">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css?v=20261221-v20">
-  <link rel="stylesheet" href="css/global-rh-nav.css?v=20261221-v20">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css?v=20261221-v21">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css?v=20261221-v21">
+  <link rel="stylesheet" href="css/global-rh-nav.css?v=20261221-v21">
 </head>
 <body>
 <div id="spPageLoader" class="sp-page-loader" aria-hidden="true">
@@ -509,7 +416,7 @@
 <header class="site-head site-head-global">
   <nav class="site-nav has-detached-cta has-mobile-search" aria-label="Navigation principale">
     <a class="brand" href="index.html" aria-label="Sina &amp; Prestige - Accueil">
-      <img src="images/logo.png?v=20261221-v20" alt="Sina &amp; Prestige">
+      <img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige">
       <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
     </a>
     <div class="nav-links" id="globalMenu">
@@ -525,6 +432,20 @@
       </div>
       <a href="formations.html">Formations</a>
       <a href="a-propos.html">À propos</a>
+      <div class="resources-menu">
+        <a href="ressources.html" class="resources-link active" aria-haspopup="true" aria-expanded="false">Ressources <span aria-hidden="true">⌄</span></a>
+        <div class="resources-dropdown" role="menu">
+          <a href="ressources.html" role="menuitem">Toutes les ressources</a>
+          <a href="catalogues-plaquettes.html" role="menuitem">Catalogues &amp; plaquettes</a>
+          <a href="actualites.html" role="menuitem">Actualités, articles &amp; tribunes</a>
+          <a href="veille-rh-juridique.html" role="menuitem">Veille RH &amp; juridique</a>
+          <a href="webinaires-masterclass.html" role="menuitem">Webinaires &amp; Masterclass</a>
+          <a href="videos.html" role="menuitem">Vidéos</a>
+          <a href="presse.html" role="menuitem">Presse &amp; médias</a>
+          <a href="financements.html" role="menuitem">Financements</a>
+          <a href="international.html" role="menuitem">International</a>
+        </div>
+      </div>
       <div class="sp-nav-search" role="search">
         <form class="sp-nav-search-form" action="#" novalidate>
           <i class="fa-solid fa-magnifying-glass sp-nav-search-ico" aria-hidden="true"></i>
@@ -571,146 +492,142 @@
 </header>
 
 <main>
-  <!-- HERO -->
   <section class="rh-hero sp-subpage-hero">
-  <div class="rh-hero-inner">
-    <div class="rh-hero-copy">
-      <h1>Vidéos &amp;<br><span>médiathèque RH.</span></h1>
-      <p class="rh-hero-lead">Présentation de l’organisme, interview de la fondatrice, financements et immersions événementielles.</p>
-      <div class="hero-actions">
-        <a class="btn gold" href="#videos-institutionnelles">Vidéos</a>
-        <a class="btn" href="webinaires-masterclass.html">Masterclass</a>
+    <div class="rh-hero-inner">
+      <div class="rh-hero-copy">
+        <h1>Vidéos &amp;<br><span>médiathèque RH.</span></h1>
+        <p class="rh-hero-lead">Toutes nos vidéos : présentation de l’organisme, interview de la fondatrice, retours de formation et immersions événementielles.</p>
+        <div class="hero-actions">
+          <a class="btn gold" href="#videos-institutionnelles">Vidéos</a>
+          <a class="btn" href="webinaires-masterclass.html">Masterclass</a>
+        </div>
+      </div>
+      <div class="sp-hero-bot">
+        <img src="images/hero-bot-medias.webp?v=20261221-v21" alt="SinaBot Conférencier présentant actualités, webinaires et vidéos" loading="eager" decoding="async">
       </div>
     </div>
-    <div class="sp-hero-bot">
-      <img src="images/hero-bot-medias.webp?v=20261221-v20" alt="SinaBot Conférencier présentant actualités, webinaires et vidéos" loading="eager" decoding="async">
-    </div>
-  </div>
-</section>
+  </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
-
-  <!-- SECTION 1 : YOUTUBE CINEMA & GALLERY -->
+  <!-- SECTION 1 : SPOTLIGHT & VIDÉOS INSTITUTIONNELLES / FORMATIONS -->
   <section class="sp-home-section" id="videos-institutionnelles">
     <div style="width:min(1240px,calc(100% - 48px));margin:0 auto;">
 
-      <!-- YOUTUBE CINEMA SPOTLIGHT PLAYER -->
       <div class="yt-cinema-container">
         <div class="yt-cinema-player">
           <div class="video-frame">
-          <video controls playsinline preload="metadata" poster="images/video-onboarding-poster.webp?v=20261221-v20">
-            <source src="videos/01_Bienvenue_Onboarding.mp4" type="video/mp4">
-          </video>
-          <button class="video-cover" type="button" aria-label="Lire Bienvenue et Présentation Officielle"><img src="images/logo.png?v=20261221-v20" alt=""><span>Bienvenue &amp; Présentation Officielle</span></button>
+            <video controls playsinline preload="metadata" poster="images/video-thumbs/01_Bienvenue_Onboarding.jpg">
+              <source src="videos/01_Bienvenue_Onboarding.mp4" type="video/mp4">
+            </video>
+            <button class="video-cover" type="button" aria-label="Lire Bienvenue et Présentation Officielle"></button>
           </div>
         </div>
         <div class="yt-cinema-details">
           <div class="yt-channel-header">
             <div class="yt-channel-avatar">
-              <img src="images/logo.png?v=20261221-v20" alt="Sina &amp; Prestige">
+              <img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige">
             </div>
             <div class="yt-channel-info">
               <h4>Sina &amp; Prestige <i class="fa-solid fa-circle-check" style="color:#38bdf8;"></i></h4>
-              <span>Chaîne Officielle • Certifié Qualiopi</span>
+              <span>Médiathèque Officielle • Certifié Qualiopi</span>
             </div>
           </div>
           <h2 class="yt-cinema-title">Bienvenue &amp; Présentation Officielle</h2>
-          <p class="yt-cinema-desc">Découvrez l'écosystème Sina &amp; Prestige : un organisme de formation certifié Qualiopi au service du développement des compétences, du recrutement IT/RH et de l'accompagnement exécutif.</p>
+          <p class="yt-cinema-desc">Découvrez l’écosystème Sina &amp; Prestige : un organisme de formation certifié Qualiopi au service du développement des compétences, du recrutement et de l’accompagnement RH.</p>
           <div>
             <a class="m-btn gold" href="contact.html"><i class="fa-solid fa-paper-plane"></i> Échanger avec un conseiller</a>
           </div>
         </div>
       </div>
 
-      <!-- FILTRES PAR CATÉGORIES (YOUTUBE STYLE) -->
       <div class="yt-filters" role="group" aria-label="Filtrer les vidéos par catégorie">
-        <button class="yt-filter-pill active" type="button" data-filter="all">Toutes les vidéos</button>
+        <button class="yt-filter-pill active" type="button" data-filter="all">Toutes les vidéos (30)</button>
         <button class="yt-filter-pill" type="button" data-filter="institutionnel">Institutionnel</button>
-        <button class="yt-filter-pill" type="button" data-filter="formations">Formations</button>
+        <button class="yt-filter-pill" type="button" data-filter="formations">Formations &amp; Retours</button>
         <button class="yt-filter-pill" type="button" data-filter="fondatrice">Fondatrice &amp; Vision</button>
         <button class="yt-filter-pill" type="button" data-filter="dispositifs">Dispositifs RH</button>
-        <button class="yt-filter-pill" type="button" data-filter="evenements">Événements</button>
+        <button class="yt-filter-pill" type="button" data-filter="evenements">Événements &amp; Masterclass</button>
       </div>
 
-      <!-- YOUTUBE VIDEO CARD GRID -->
-      <div class="yt-grid-3" id="ytGridMain">
+      <h2 class="center-title" id="ytMainHeading">Formations, Institutionnel &amp; Retours Terrain</h2>
+      <p class="section-subhead" id="ytMainSubhead">Présentation de nos programmes, ingénierie Qualiopi et retours vidéo de nos sessions.</p>
 
-        <!-- CARD 1 -->
+      <div class="yt-grid-3" id="ytGridMain">
         <article class="yt-card" data-cat="institutionnel">
           <div class="yt-thumb-box">
-            <div class="video-frame"><video controls playsinline preload="metadata">
-              <source src="videos/01_Bienvenue_Onboarding.mp4" type="video/mp4">
-            </video><button class="video-cover" type="button" aria-label="Lire Bienvenue et Présentation"><img src="images/logo.png?v=20261221-v20" alt=""><span>Bienvenue &amp; Présentation</span></button></div>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/01_Bienvenue_Onboarding.jpg">
+                <source src="videos/01_Bienvenue_Onboarding.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Bienvenue et Présentation"></button>
+            </div>
             <span class="yt-badge-cat">INSTITUTIONNEL</span>
-            <span class="yt-badge-time">HD 1080p</span>
+            <span class="yt-badge-time">02:43</span>
           </div>
           <div class="yt-card-content">
-            <div class="yt-card-avatar">
-              <img src="images/logo.png?v=20261221-v20" alt="Sina &amp; Prestige">
-            </div>
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
             <div class="yt-card-meta">
               <h3>Bienvenue &amp; Présentation</h3>
               <div class="yt-channel-label">Sina &amp; Prestige <i class="fa-solid fa-circle-check" style="color:#09235d;"></i></div>
-              <p>Vidéo officielle de bienvenue et d'introduction à nos expertises RH &amp; formation.</p>
+              <p>Vidéo officielle de bienvenue et d’introduction à nos expertises RH &amp; formation.</p>
             </div>
           </div>
         </article>
 
-        <!-- CARD 2 -->
         <article class="yt-card" data-cat="formations">
           <div class="yt-thumb-box">
-            <div class="video-frame"><video controls playsinline preload="metadata">
-              <source src="videos/02_Formation_Sina_Prestige.mp4" type="video/mp4">
-            </video><button class="video-cover" type="button" aria-label="Lire Formations et Pédagogie"><img src="images/logo.png?v=20261221-v20" alt=""><span>Formations &amp; Pédagogie</span></button></div>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/02_Formation_Sina_Prestige.jpg">
+                <source src="videos/02_Formation_Sina_Prestige.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Formations et Pédagogie"></button>
+            </div>
             <span class="yt-badge-cat">FORMATIONS</span>
-            <span class="yt-badge-time">HD 1080p</span>
+            <span class="yt-badge-time">01:02</span>
           </div>
           <div class="yt-card-content">
-            <div class="yt-card-avatar">
-              <img src="images/logo.png?v=20261221-v20" alt="Sina &amp; Prestige">
-            </div>
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
             <div class="yt-card-meta">
               <h3>Formations &amp; Pédagogie</h3>
               <div class="yt-channel-label">Sina &amp; Prestige <i class="fa-solid fa-circle-check" style="color:#09235d;"></i></div>
-              <p>Présentation complète de notre offre de formation certifiée et nos méthodes.</p>
+              <p>Présentation complète de notre offre de formation certifiée et nos méthodes terrain.</p>
             </div>
           </div>
         </article>
 
-        <!-- CARD 3 -->
         <article class="yt-card" data-cat="fondatrice">
           <div class="yt-thumb-box">
-            <div class="video-frame"><video controls playsinline preload="metadata">
-              <source src="videos/04_Parcours_Vision_Impact.mp4" type="video/mp4">
-            </video><button class="video-cover" type="button" aria-label="Lire Parcours, Vision et Impact"><img src="images/logo.png?v=20261221-v20" alt=""><span>Parcours, Vision &amp; Impact</span></button></div>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/04_Parcours_Vision_Impact.jpg">
+                <source src="videos/04_Parcours_Vision_Impact.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Parcours, Vision et Impact"></button>
+            </div>
             <span class="yt-badge-cat">FONDATRICE &amp; VISION</span>
-            <span class="yt-badge-time">HD 1080p</span>
+            <span class="yt-badge-time">02:45</span>
           </div>
           <div class="yt-card-content">
-            <div class="yt-card-avatar">
-              <img src="images/logo.png?v=20261221-v20" alt="Sina &amp; Prestige">
-            </div>
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
             <div class="yt-card-meta">
               <h3>Parcours, Vision &amp; Impact</h3>
-              <div class="yt-channel-label">Varvara ALFRED • Fondatrice <i class="fa-solid fa-circle-check" style="color:#09235d;"></i></div>
-              <p>La vision et l'impact de Sina &amp; Prestige sur la révélation et le coaching des talents.</p>
+              <div class="yt-channel-label">Varvara Alfred • Fondatrice <i class="fa-solid fa-circle-check" style="color:#09235d;"></i></div>
+              <p>La vision de Sina &amp; Prestige sur la révélation des talents et la transition numérique.</p>
             </div>
           </div>
         </article>
 
-        <!-- CARD 4 -->
         <article class="yt-card" data-cat="dispositifs">
           <div class="yt-thumb-box">
-            <div class="video-frame"><video controls playsinline preload="metadata">
-              <source src="videos/03_Marche_Dispositifs_Formation_PARTIE_1.mp4" type="video/mp4">
-            </video><button class="video-cover" type="button" aria-label="Lire Marché et Dispositifs partie 1"><img src="images/logo.png?v=20261221-v20" alt=""><span>Marché &amp; Dispositifs · Partie 1</span></button></div>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/03_Marche_Dispositifs_Formation_PARTIE_1.jpg">
+                <source src="videos/03_Marche_Dispositifs_Formation_PARTIE_1.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Marché et Dispositifs partie 1"></button>
+            </div>
             <span class="yt-badge-cat">DISPOSITIFS RH</span>
             <span class="yt-badge-time">PARTIE 1</span>
           </div>
           <div class="yt-card-content">
-            <div class="yt-card-avatar">
-              <img src="images/logo.png?v=20261221-v20" alt="Sina &amp; Prestige">
-            </div>
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
             <div class="yt-card-meta">
               <h3>Marché &amp; Dispositifs (Partie 1)</h3>
               <div class="yt-channel-label">Sina &amp; Prestige <i class="fa-solid fa-circle-check" style="color:#09235d;"></i></div>
@@ -719,175 +636,515 @@
           </div>
         </article>
 
-        <!-- CARD 5 -->
         <article class="yt-card" data-cat="dispositifs">
           <div class="yt-thumb-box">
-            <div class="video-frame"><video controls playsinline preload="metadata">
-              <source src="videos/03_Marche_Dispositifs_Formation_PARTIE_2.mp4" type="video/mp4">
-            </video><button class="video-cover" type="button" aria-label="Lire Marché et Dispositifs partie 2"><img src="images/logo.png?v=20261221-v20" alt=""><span>Marché &amp; Dispositifs · Partie 2</span></button></div>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/03_Marche_Dispositifs_Formation_PARTIE_2.jpg">
+                <source src="videos/03_Marche_Dispositifs_Formation_PARTIE_2.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Marché et Dispositifs partie 2"></button>
+            </div>
             <span class="yt-badge-cat">DISPOSITIFS RH</span>
             <span class="yt-badge-time">PARTIE 2</span>
           </div>
           <div class="yt-card-content">
-            <div class="yt-card-avatar">
-              <img src="images/logo.png?v=20261221-v20" alt="Sina &amp; Prestige">
-            </div>
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
             <div class="yt-card-meta">
               <h3>Marché &amp; Dispositifs (Partie 2)</h3>
               <div class="yt-channel-label">Sina &amp; Prestige <i class="fa-solid fa-circle-check" style="color:#09235d;"></i></div>
-              <p>Deuxième partie consacrée aux financements OPCO, CPF et plans de développement.</p>
+              <p>Deuxième partie consacrée aux financements OPCO, France Travail et plans de développement.</p>
             </div>
           </div>
         </article>
 
+        <article class="yt-card" id="video-mission-locale-normandie" data-cat="formations">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/Masterclass_IA_responsable_Mission_Locale_Normandie.jpg">
+                <source src="videos/editorial/Masterclass_IA_responsable_Mission_Locale_Normandie.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Mission Locale Normandie"></button>
+            </div>
+            <span class="yt-badge-cat">FORMATIONS</span>
+            <span class="yt-badge-time">00:39</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Mission Locale Normandie · IA responsable</h3>
+              <div class="yt-channel-label">14 déc. 2026 · Sensibilisation terrain</div>
+              <p>Retour vidéo sur la sensibilisation à l’IA responsable avec la Mission Locale Normandie.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" id="video-cfa-greta-sud" data-cat="formations">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/GRETA_Sina_Prestige_Montage_charte.jpg">
+                <source src="videos/editorial/GRETA_Sina_Prestige_Montage_charte.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire CFA Greta Sud"></button>
+            </div>
+            <span class="yt-badge-cat">FORMATIONS</span>
+            <span class="yt-badge-time">00:28</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>CFA Greta Sud · CV &amp; logiciels ATS</h3>
+              <div class="yt-channel-label">Formation en ligne · Anonymisée</div>
+              <p>Extrait de la session dédiée au CV et au fonctionnement des logiciels de recrutement.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" id="video-performance-commerciale" data-cat="formations">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/Performance_commerciale_Sina_Prestige_Montage_charte.jpg">
+                <source src="videos/editorial/Performance_commerciale_Sina_Prestige_Montage_charte.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Performance commerciale B2B"></button>
+            </div>
+            <span class="yt-badge-cat">FORMATIONS</span>
+            <span class="yt-badge-time">00:28</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Performance commerciale B2B &amp; IA</h3>
+              <div class="yt-channel-label">3 jours · Accompagnement France Travail</div>
+              <p>Montage présentant la formation intensive de prospection et performance commerciale B2B.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" id="retour-formation-ia" data-cat="formations">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/Formateur_IA_casque_anonymise.jpg">
+                <source src="videos/Formateur_IA_casque_anonymise.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Retour Formateur IA"></button>
+            </div>
+            <span class="yt-badge-cat">TÉMOIGNAGE IA</span>
+            <span class="yt-badge-time">ANONYMISÉ</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Retour Formateur Formation IA</h3>
+              <div class="yt-channel-label">Témoignage terrain anonymisé</div>
+              <p>Retour d’expérience du formateur sur l’appropriation concrète des usages de l’IA.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="formations">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/Stagiaire_IA_recadre_anonymise.jpg">
+                <source src="videos/editorial/Stagiaire_IA_recadre_anonymise.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Témoignage Stagiaire IA"></button>
+            </div>
+            <span class="yt-badge-cat">TÉMOIGNAGE IA</span>
+            <span class="yt-badge-time">ANONYMISÉ</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Retour Stagiaire Formation IA</h3>
+              <div class="yt-channel-label">Témoignage apprenant anonymisé</div>
+              <p>Partage de vécu d’un participant sur l’usage immédiat des méthodes acquises en formation.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="formations">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/Formation_IA_support_anonymise.jpg">
+                <source src="videos/editorial/Formation_IA_support_anonymise.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Support Formation IA"></button>
+            </div>
+            <span class="yt-badge-cat">FORMATIONS</span>
+            <span class="yt-badge-time">00:19</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Support pédagogique Formation IA</h3>
+              <div class="yt-channel-label">Aperçu atelier anonymisé</div>
+              <p>Démonstration de cas pratiques et supports utilisés durant nos ateliers Intelligence Artificielle.</p>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2 : REPLAYS ÉVÉNEMENTIELS & KEYNOTES -->
+  <!-- SECTION 2 : TOUS LES REPLAYS ÉVÉNEMENTS, MASTERCLASS & TEMPS FORTS -->
   <section class="sp-home-section sp-bg-soft" id="replays-section">
     <div style="width:min(1240px,calc(100% - 48px));margin:0 auto;">
-      <h2 class="center-title">Replays Événements &amp; Keynotes RH</h2>
-      <p class="section-subhead">Captures audiovisuelles, interventions publiques et immersions en direct.</p>
+      <h2 class="center-title">Événements, Masterclass &amp; Temps Forts</h2>
+      <p class="section-subhead">Toutes nos captures d’événements : Les Mureaux (France Travail), Les Talentes, Adopt AI, Grande Assemblée, OpenAI et Île-de-France.</p>
 
-      <div class="yt-grid-2" id="ytGridEvents">
-        <div class="yt-mov-card" data-cat="evenements">
-          <div class="yt-mov-left">
-            <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
-            <div class="yt-mov-details">
+      <div class="yt-grid-3" id="ytGridEvents">
+        <article class="yt-card" id="video-les-mureaux" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/mureaux-masterclass-version-longue.jpg">
+                <source src="videos/editorial/mureaux-masterclass-version-longue.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Les Mureaux version longue"></button>
+            </div>
+            <span class="yt-badge-cat">LES MUREAUX · FRANCE TRAVAIL</span>
+            <span class="yt-badge-time">01:25</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Masterclass Les Mureaux · Version longue</h3>
+              <div class="yt-channel-label">1er oct. 2026 · 105 inscrits</div>
+              <p>Montage officiel de la masterclass IA &amp; recherche d’emploi animée avec France Travail.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame is-portrait">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/mureaux-intervention.jpg">
+                <source src="videos/editorial/mureaux-intervention.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Les Mureaux intervention"></button>
+            </div>
+            <span class="yt-badge-cat">LES MUREAUX</span>
+            <span class="yt-badge-time">00:49</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Les Mureaux · Extrait sur scène</h3>
+              <div class="yt-channel-label">Intervention de Varvara Alfred</div>
+              <p>Présentation en plénière des outils d’IA et des réflexes utiles pour candidater.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame is-portrait">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/talentes-photocall.jpg">
+                <source src="videos/editorial/talentes-photocall.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Les Talentes photocall"></button>
+            </div>
+            <span class="yt-badge-cat">LES TALENTES 2026</span>
+            <span class="yt-badge-time">00:20</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Les Talentes · Photocall Salons Hoche</h3>
+              <div class="yt-channel-label">8 déc. 2026 · Finaliste L’Influtalente</div>
+              <p>Varvara Alfred au photocall officiel des Trophées Les Talentes (Fédération Cinov).</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame is-portrait">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/talentes-ambiance.jpg">
+                <source src="videos/editorial/talentes-ambiance.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Les Talentes ambiance"></button>
+            </div>
+            <span class="yt-badge-cat">LES TALENTES 2026</span>
+            <span class="yt-badge-time">00:07</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Les Talentes · Ambiance de soirée</h3>
+              <div class="yt-channel-label">Cérémonie · Paris</div>
+              <p>Moments de cérémonie et échanges avec les lauréates et jurys aux Salons Hoche.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame is-portrait">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/talentes-salons.jpg">
+                <source src="videos/editorial/talentes-salons.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Les Talentes Salons Hoche"></button>
+            </div>
+            <span class="yt-badge-cat">LES TALENTES 2026</span>
+            <span class="yt-badge-time">00:04</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Les Talentes · Dans les Salons Hoche</h3>
+              <div class="yt-channel-label">Coulisses · Paris</div>
+              <p>Aperçu immersif de la salle de réception lors de la soirée des Trophées Les Talentes.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/adoptai-scene.jpg">
+                <source src="videos/editorial/adoptai-scene.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Adopt AI scène"></button>
+            </div>
+            <span class="yt-badge-cat">ADOPT AI · GRAND PALAIS</span>
+            <span class="yt-badge-time">00:17</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Adopt AI · Scène Hackathons</h3>
+              <div class="yt-channel-label">3–4 déc. 2026 · Grand Palais</div>
+              <p>Séquence tournée devant la scène des hackathons IA au sommet Adopt AI à Paris.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/adoptai-nef.jpg">
+                <source src="videos/editorial/adoptai-nef.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Adopt AI nef"></button>
+            </div>
+            <span class="yt-badge-cat">ADOPT AI · GRAND PALAIS</span>
+            <span class="yt-badge-time">00:05</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Adopt AI · Nef du Grand Palais</h3>
+              <div class="yt-channel-label">Sommet IA · Paris</div>
+              <p>Vue panoramique sous la verrière du Grand Palais pendant l’événement Adopt AI.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame is-portrait">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/adoptai-portrait.jpg">
+                <source src="videos/editorial/adoptai-portrait.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Adopt AI Varvara Alfred"></button>
+            </div>
+            <span class="yt-badge-cat">ADOPT AI · GRAND PALAIS</span>
+            <span class="yt-badge-time">00:01</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Adopt AI · Varvara Alfred au sommet</h3>
+              <div class="yt-channel-label">Grand Palais · Paris</div>
+              <p>Présence de Sina &amp; Prestige au rendez-vous national de l’adoption IA en entreprise.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/entrepreneurs.jpg">
+                <source src="videos/evenements/entrepreneurs.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Événement Entrepreneurs"></button>
+            </div>
+            <span class="yt-badge-cat">PARC DES PRINCES</span>
+            <span class="yt-badge-time">REPLAY</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
               <h3>Événement Entrepreneurs</h3>
-              <span>Capture Vidéo Événement • Replay HD</span>
+              <div class="yt-channel-label">25 juin 2026 · CPME Paris</div>
+              <p>Temps d’échanges et prises de parole lors de la Grande Assemblée des Entrepreneurs.</p>
             </div>
           </div>
-          <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="videos/evenements/entrepreneurs.mp4" type="video/mp4">
-            Votre navigateur ne peut pas lire ce replay.
-          </video><button class="video-cover" type="button" aria-label="Lire Événement Entrepreneurs"><img src="images/logo.png?v=20261221-v20" alt=""><span>Événement Entrepreneurs</span></button></div>
-        </div>
+        </article>
 
-        <div class="yt-mov-card" data-cat="evenements">
-          <div class="yt-mov-left">
-            <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
-            <div class="yt-mov-details">
-              <h3>Grande Assemblée RH</h3>
-              <span>Capture Vidéo Événement • Replay HD</span>
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/grande-assemblee.jpg">
+                <source src="videos/evenements/grande-assemblee.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Grande Assemblée"></button>
+            </div>
+            <span class="yt-badge-cat">PARC DES PRINCES</span>
+            <span class="yt-badge-time">REPLAY</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>La Grande Assemblée des Entrepreneurs</h3>
+              <div class="yt-channel-label">25 juin 2026 · Parc des Princes</div>
+              <p>Vue des tribunes et conférences dédiées à la transformation des compétences.</p>
             </div>
           </div>
-          <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="videos/evenements/grande-assemblee.mp4" type="video/mp4">
-            Votre navigateur ne peut pas lire ce replay.
-          </video><button class="video-cover" type="button" aria-label="Lire Grande Assemblée RH"><img src="images/logo.png?v=20261221-v20" alt=""><span>Grande Assemblée RH</span></button></div>
-        </div>
+        </article>
 
-        <div class="yt-mov-card" data-cat="evenements">
-          <div class="yt-mov-left">
-            <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
-            <div class="yt-mov-details">
-              <h3>OpenAI Keynote &amp; IA RH (Partie 2)</h3>
-              <span>Capture Vidéo Événement • Replay HD</span>
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/openai-1.jpg">
+                <source src="videos/evenements/openai-1.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire OpenAI Keynote Partie 1"></button>
+            </div>
+            <span class="yt-badge-cat">OPENAI · CCI PARIS</span>
+            <span class="yt-badge-time">PARTIE 1</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>OpenAI · SME AI Accelerator (Partie 1)</h3>
+              <div class="yt-channel-label">8 juin 2026 · CCI Paris</div>
+              <p>Immersion lors de l’atelier OpenAI x CCI Paris dédié à l’adoption concrète de l’IA.</p>
             </div>
           </div>
-          <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="videos/evenements/openai-2.mp4" type="video/mp4">
-            Votre navigateur ne peut pas lire ce replay.
-          </video><button class="video-cover" type="button" aria-label="Lire OpenAI Keynote et IA RH partie 2"><img src="images/logo.png?v=20261221-v20" alt=""><span>OpenAI Keynote · Partie 2</span></button></div>
-        </div>
+        </article>
 
-        <div class="yt-mov-card" data-cat="evenements">
-          <div class="yt-mov-left">
-            <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
-            <div class="yt-mov-details">
-              <h3>OpenAI Keynote &amp; IA RH (Partie 1)</h3>
-              <span>Capture Vidéo Événement • Replay HD</span>
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/openai-2.jpg">
+                <source src="videos/evenements/openai-2.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire OpenAI Keynote Partie 2"></button>
+            </div>
+            <span class="yt-badge-cat">OPENAI · CCI PARIS</span>
+            <span class="yt-badge-time">PARTIE 2</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>OpenAI · SME AI Accelerator (Partie 2)</h3>
+              <div class="yt-channel-label">8 juin 2026 · CCI Paris</div>
+              <p>Seconde séquence de l’atelier consacrée aux usages métiers et à l’efficacité opérationnelle.</p>
             </div>
           </div>
-          <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="videos/evenements/openai-1.mp4" type="video/mp4">
-            Votre navigateur ne peut pas lire ce replay.
-          </video><button class="video-cover" type="button" aria-label="Lire OpenAI Keynote et IA RH partie 1"><img src="images/logo.png?v=20261221-v20" alt=""><span>OpenAI Keynote · Partie 1</span></button></div>
-        </div>
+        </article>
 
-        <div class="yt-mov-card" id="retour-formation-ia" data-cat="formations">
-          <div class="yt-mov-left">
-            <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
-            <div class="yt-mov-details">
-              <h3>Retour d’expérience Formation IA</h3>
-              <span>Témoignage Terrain Anonymisé • Replay HD</span>
+        <article class="yt-card" data-cat="evenements">
+          <div class="yt-thumb-box">
+            <div class="video-frame is-portrait">
+              <video controls playsinline preload="metadata" poster="images/video-thumbs/handicap-rencontre.jpg">
+                <source src="videos/editorial/handicap-rencontre.mp4" type="video/mp4">
+              </video>
+              <button class="video-cover" type="button" aria-label="Lire Handicap Inclusion Île-de-France"></button>
+            </div>
+            <span class="yt-badge-cat">INCLUSION · IDF</span>
+            <span class="yt-badge-time">REPLAY</span>
+          </div>
+          <div class="yt-card-content">
+            <div class="yt-card-avatar"><img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige"></div>
+            <div class="yt-card-meta">
+              <h3>Handicap &amp; Inclusion · Éco-Campus IDF</h3>
+              <div class="yt-channel-label">Rencontre territoriale Île-de-France</div>
+              <p>Extrait de présentation autour de l’accessibilité et de l’insertion en Île-de-France.</p>
             </div>
           </div>
-          <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="videos/Formateur_IA_casque_anonymise.mp4" type="video/mp4">
-            Votre navigateur ne peut pas lire ce replay.
-          </video><button class="video-cover" type="button" aria-label="Lire Retour d'expérience Formation IA"><img src="images/logo.png?v=20261221-v20" alt=""><span>Témoignage Formation IA</span></button></div>
-        </div>
-
-        <div class="yt-mov-card" id="video-les-mureaux" data-cat="evenements">
-          <div class="yt-mov-left">
-            <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
-            <div class="yt-mov-details">
-              <h3>Les Mureaux · France Travail (1er oct.)</h3>
-              <span>Masterclass IA &amp; Emploi • Version Longue HD</span>
-            </div>
-          </div>
-          <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata" poster="images/editorial/mureaux.webp">
-            <source src="videos/editorial/mureaux-masterclass-version-longue.mp4" type="video/mp4">
-            Votre navigateur ne peut pas lire ce replay.
-          </video><button class="video-cover" type="button" aria-label="Lire Les Mureaux France Travail"><img src="images/logo.png?v=20261221-v20" alt=""><span>Masterclass Les Mureaux · France Travail</span></button></div>
-        </div>
-
-        <div class="yt-mov-card" id="video-mission-locale-normandie" data-cat="formations">
-          <div class="yt-mov-left">
-            <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
-            <div class="yt-mov-details">
-              <h3>Mission Locale Normandie</h3>
-              <span>Sensibilisation à l’IA responsable • Replay HD</span>
-            </div>
-          </div>
-          <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="videos/editorial/Masterclass_IA_responsable_Mission_Locale_Normandie.mp4" type="video/mp4">
-            Votre navigateur ne peut pas lire ce replay.
-          </video><button class="video-cover" type="button" aria-label="Lire Mission Locale Normandie"><img src="images/logo.png?v=20261221-v20" alt=""><span>Mission Locale Normandie · IA responsable</span></button></div>
-        </div>
-
-        <div class="yt-mov-card" id="video-cfa-greta-sud" data-cat="formations">
-          <div class="yt-mov-left">
-            <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
-            <div class="yt-mov-details">
-              <h3>CFA Greta Sud</h3>
-              <span>CV &amp; logiciels de recrutement • Montage 28 s</span>
-            </div>
-          </div>
-          <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="videos/editorial/GRETA_Sina_Prestige_Montage_charte.mp4" type="video/mp4">
-            Votre navigateur ne peut pas lire ce replay.
-          </video><button class="video-cover" type="button" aria-label="Lire CFA Greta Sud"><img src="images/logo.png?v=20261221-v20" alt=""><span>CFA Greta Sud · CV &amp; recrutement</span></button></div>
-        </div>
-
-        <div class="yt-mov-card" id="video-performance-commerciale" data-cat="formations">
-          <div class="yt-mov-left">
-            <div class="yt-mov-play-icon"><i class="fa-solid fa-play"></i></div>
-            <div class="yt-mov-details">
-              <h3>Performance commerciale B2B &amp; IA</h3>
-              <span>Accompagnement France Travail (3 jours)</span>
-            </div>
-          </div>
-          <div class="yt-mov-frame"><video class="yt-mov-player" controls playsinline preload="metadata">
-            <source src="videos/editorial/Performance_commerciale_Sina_Prestige_Montage_charte.mp4" type="video/mp4">
-            Votre navigateur ne peut pas lire ce replay.
-          </video><button class="video-cover" type="button" aria-label="Lire Performance commerciale B2B"><img src="images/logo.png?v=20261221-v20" alt=""><span>Performance commerciale B2B &amp; IA</span></button></div>
-        </div>
+        </article>
       </div>
+
+      <!-- 6 EXTRAITS AMBIANCE LES MUREAUX POUR COMPLETER L'INTEGRALITE DES 30 VIDEOS -->
+      <details class="yt-extra-details">
+        <summary>Voir aussi les 6 séquences complémentaires de la Masterclass aux Mureaux (accueil, salle &amp; échanges)</summary>
+        <div class="yt-grid-3">
+          <article class="yt-card" data-cat="evenements">
+            <div class="yt-thumb-box">
+              <div class="video-frame is-portrait">
+                <video controls playsinline preload="none" poster="images/video-thumbs/mureaux-salle.jpg"><source src="videos/editorial/mureaux-salle.mp4" type="video/mp4"></video>
+                <button class="video-cover" type="button" aria-label="Lire La salle aux Mureaux"></button>
+              </div>
+              <span class="yt-badge-cat">LES MUREAUX</span>
+            </div>
+            <div class="yt-card-content"><div class="yt-card-meta"><h3>La salle pendant la masterclass</h3><p>Public attentif réuni aux Mureaux.</p></div></div>
+          </article>
+          <article class="yt-card" data-cat="evenements">
+            <div class="yt-thumb-box">
+              <div class="video-frame is-portrait">
+                <video controls playsinline preload="none" poster="images/video-thumbs/mureaux-echanges.jpg"><source src="videos/editorial/mureaux-echanges.mp4" type="video/mp4"></video>
+                <button class="video-cover" type="button" aria-label="Lire Échanges participants"></button>
+              </div>
+              <span class="yt-badge-cat">LES MUREAUX</span>
+            </div>
+            <div class="yt-card-content"><div class="yt-card-meta"><h3>Échanges entre participants</h3><p>Temps de dialogue et retours après l’atelier.</p></div></div>
+          </article>
+          <article class="yt-card" data-cat="evenements">
+            <div class="yt-thumb-box">
+              <div class="video-frame is-portrait">
+                <video controls playsinline preload="none" poster="images/video-thumbs/mureaux-accueil.jpg"><source src="videos/editorial/mureaux-accueil.mp4" type="video/mp4"></video>
+                <button class="video-cover" type="button" aria-label="Lire Supports à l'accueil"></button>
+              </div>
+              <span class="yt-badge-cat">LES MUREAUX</span>
+            </div>
+            <div class="yt-card-content"><div class="yt-card-meta"><h3>Supports mis à disposition</h3><p>Préparation des supports pédagogiques à l’accueil.</p></div></div>
+          </article>
+          <article class="yt-card" data-cat="evenements">
+            <div class="yt-thumb-box">
+              <div class="video-frame is-portrait">
+                <video controls playsinline preload="none" poster="images/video-thumbs/mureaux-arrivee.jpg"><source src="videos/editorial/mureaux-arrivee.mp4" type="video/mp4"></video>
+                <button class="video-cover" type="button" aria-label="Lire Arrivée participants"></button>
+              </div>
+              <span class="yt-badge-cat">LES MUREAUX</span>
+            </div>
+            <div class="yt-card-content"><div class="yt-card-meta"><h3>Arrivée des participants</h3><p>Installation du public dans la salle.</p></div></div>
+          </article>
+          <article class="yt-card" data-cat="evenements">
+            <div class="yt-thumb-box">
+              <div class="video-frame is-portrait">
+                <video controls playsinline preload="none" poster="images/video-thumbs/mureaux-temps-accueil.jpg"><source src="videos/editorial/mureaux-temps-accueil.mp4" type="video/mp4"></video>
+                <button class="video-cover" type="button" aria-label="Lire Temps d'accueil"></button>
+              </div>
+              <span class="yt-badge-cat">LES MUREAUX</span>
+            </div>
+            <div class="yt-card-content"><div class="yt-card-meta"><h3>Temps d’accueil café</h3><p>Échanges informels avant la prise de parole.</p></div></div>
+          </article>
+          <article class="yt-card" data-cat="evenements">
+            <div class="yt-thumb-box">
+              <div class="video-frame is-portrait">
+                <video controls playsinline preload="none" poster="images/video-thumbs/mureaux-hall.jpg"><source src="videos/editorial/mureaux-hall.mp4" type="video/mp4"></video>
+                <button class="video-cover" type="button" aria-label="Lire Aperçu du hall"></button>
+              </div>
+              <span class="yt-badge-cat">LES MUREAUX</span>
+            </div>
+            <div class="yt-card-content"><div class="yt-card-meta"><h3>Aperçu du hall d’entrée</h3><p>Vue du lieu d’accueil aux Mureaux.</p></div></div>
+          </article>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- SECTION 3 : COMMUNITY HUB / CALL TO ACTION -->
+  <!-- SECTION 3 : CTA -->
   <section class="sp-home-section">
     <div style="width:min(1240px,calc(100% - 48px));margin:0 auto;">
       <div class="join-network-box">
         <h2 style="font-size: 26px; font-weight: 800; color: #09235d; margin: 0 0 12px;">Ne manquez aucun de nos prochains Replays &amp; Webinaires</h2>
-        <p style="font-size: 15px; color: #475569; max-width: 680px; margin: 0 auto 24px; line-height: 1.6;">Rejoignez nos masterclass mensuelles en direct pour poser vos questions aux experts RH et recevoir nos guides de formation.</p>
+        <p style="font-size: 15px; color: #475569; max-width: 680px; margin: 0 auto 24px; line-height: 1.6;">Rejoignez nos masterclass en direct ou découvrez les retours complets dans nos actualités.</p>
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
           <a class="m-btn gold" href="webinaires-masterclass.html">S'inscrire aux Masterclass</a>
+          <a class="m-btn alt" href="actualites.html">Voir toutes les actualités</a>
           <a class="m-btn alt" href="contact.html">Nous contacter</a>
         </div>
       </div>
@@ -899,7 +1156,7 @@
   <div class="site-footer-grid">
     <div class="site-footer-brand">
       <a href="index.html">
-        <img src="images/logo.png?v=20261221-v20" alt="Sina &amp; Prestige">
+        <img src="images/logo.png?v=20261221-v21" alt="Sina &amp; Prestige">
         <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
       </a>
       <p>Sina &amp; Prestige - Alfred HR Consulting</p>
@@ -958,24 +1215,30 @@
 </footer>
 
 <script>
-  document.querySelectorAll('.video-frame, .yt-mov-frame').forEach(function (frame) {
+  document.querySelectorAll('.video-frame').forEach(function (frame) {
     var video = frame.querySelector('video');
     var cover = frame.querySelector('.video-cover');
     if (!video || !cover) return;
+    video.controls = false;
     cover.addEventListener('click', function () {
       cover.hidden = true;
+      video.controls = true;
       video.play().catch(function () {
+        video.controls = false;
         cover.hidden = false;
       });
     });
-    video.addEventListener('play', function () { cover.hidden = true; });
-    video.addEventListener('ended', function () { cover.hidden = false; });
+    video.addEventListener('play', function () { cover.hidden = true; video.controls = true; });
+    video.addEventListener('ended', function () { video.controls = false; cover.hidden = false; });
   });
 
   var pills = document.querySelectorAll('.yt-filter-pill[data-filter]');
-  var cards = document.querySelectorAll('.yt-card[data-cat], .yt-mov-card[data-cat]');
+  var cards = document.querySelectorAll('#ytGridMain .yt-card[data-cat], #ytGridEvents .yt-card[data-cat], .yt-extra-details .yt-card[data-cat]');
   var gridMain = document.getElementById('ytGridMain');
+  var mainHeading = document.getElementById('ytMainHeading');
+  var mainSubhead = document.getElementById('ytMainSubhead');
   var secReplays = document.getElementById('replays-section');
+  var extraDetails = document.querySelector('.yt-extra-details');
   pills.forEach(function (pill) {
     pill.addEventListener('click', function () {
       var cat = pill.getAttribute('data-filter') || 'all';
@@ -986,16 +1249,21 @@
       if (gridMain) {
         var anyMain = Array.from(gridMain.querySelectorAll('.yt-card')).some(function (c) { return !c.hidden; });
         gridMain.hidden = !anyMain;
+        if (mainHeading) mainHeading.hidden = !anyMain;
+        if (mainSubhead) mainSubhead.hidden = !anyMain;
       }
       if (secReplays) {
-        var anyRep = Array.from(secReplays.querySelectorAll('.yt-mov-card')).some(function (c) { return !c.hidden; });
+        var anyRep = Array.from(document.querySelectorAll('#ytGridEvents .yt-card')).some(function (c) { return !c.hidden; });
         secReplays.hidden = !anyRep;
+      }
+      if (extraDetails) {
+        extraDetails.hidden = (cat !== 'all' && cat !== 'evenements');
       }
     });
   });
 </script>
-<script src="js/site-data.js?v=20261221-v20"></script>
-<script src="js/refonte-master.js?v=20261221-v20"></script>
-<script src="js/global-rh-nav.js?v=20261221-v20"></script>
+<script src="js/site-data.js?v=20261221-v21"></script>
+<script src="js/refonte-master.js?v=20261221-v21"></script>
+<script src="js/global-rh-nav.js?v=20261221-v21"></script>
 </body>
 </html>
