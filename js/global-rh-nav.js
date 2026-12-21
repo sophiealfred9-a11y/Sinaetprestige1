@@ -161,7 +161,7 @@
     }
     var oldFooter=document.querySelector('body > footer');
     if(oldFooter && !oldFooter.classList.contains('site-footer-unified')){
-      var footerHtml='<footer class="site-footer-unified" role="contentinfo"><div class="site-footer-grid"><div class="site-footer-brand"><a href="index.html"><img src="images/logo.png?v=20261221-v19" alt="Sina &amp; Prestige"><span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span></a><p>Sina &amp; Prestige - Alfred HR Consulting</p><p>Organisme de formation certifié Qualiopi.</p><p>64 Rue Compans, 75019 Paris, France</p><p><a href="mailto:contact@sinaetprestige.fr">contact@sinaetprestige.fr</a><br><a href="tel:+33972226526">+33 9 72 22 65 26</a></p><p>Numéro de Déclaration d’Activité : 11757330575<br>SIREN : 808 790 943<br>SIRET : 808 790 943 00019</p><p>Référente handicap : <a href="mailto:varvara.alfred@sinaetprestige.fr">Varvara Alfred</a></p></div><div><h2>Services</h2><a href="formations.html">Formations</a><a href="recrutement.html">Recrutement</a><a href="accompagnement-rh.html">Accompagnement RH</a><a href="entreprise.html">Entreprises &amp; Partenaires</a><a href="employabilite.html">Employabilité</a></div><div><h2>Ressources</h2><a href="ressources.html">Toutes les ressources</a><a href="catalogues-plaquettes.html">Catalogues &amp; plaquettes</a><a href="actualites.html">Actualités, articles &amp; tribunes</a><a href="veille-rh-juridique.html">Veille RH &amp; juridique</a><a href="webinaires-masterclass.html">Webinaires &amp; masterclass</a><a href="videos.html">Vidéos</a><a href="presse.html">Presse &amp; médias</a><a href="financements.html">Financements</a></div><div><h2>Informations</h2><a href="financements.html">Dispositifs &amp; financements</a><a href="qualite-accessibilite.html">Qualité &amp; accessibilité</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV / CGU</a></div></div><div class="site-footer-certification"><a href="pdfs/certificat-qualiopi-officiel.pdf" target="_blank" rel="noopener"><img src="images/qualiopi.webp" alt="Certification Qualiopi - certificat QUA009621"><span>Certification Qualiopi<br><strong>Certificat en cours de validité</strong><br>N° certificat : QUA009621</span></a></div><div class="site-footer-bottom"><span>© 2026 Sina &amp; Prestige — Tous droits réservés.</span><span><a href="accessibilite.html">Accessibilité</a> · <a href="reclamations.html">Réclamations</a></span></div></footer>';
+      var footerHtml='<footer class="site-footer-unified" role="contentinfo"><div class="site-footer-grid"><div class="site-footer-brand"><a href="index.html"><img src="images/logo.png?v=20261221-v20" alt="Sina &amp; Prestige"><span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span></a><p>Sina &amp; Prestige - Alfred HR Consulting</p><p>Organisme de formation certifié Qualiopi.</p><p>64 Rue Compans, 75019 Paris, France</p><p><a href="mailto:contact@sinaetprestige.fr">contact@sinaetprestige.fr</a><br><a href="tel:+33972226526">+33 9 72 22 65 26</a></p><p>Numéro de Déclaration d’Activité : 11757330575<br>SIREN : 808 790 943<br>SIRET : 808 790 943 00019</p><p>Référente handicap : <a href="mailto:varvara.alfred@sinaetprestige.fr">Varvara Alfred</a></p></div><div><h2>Services</h2><a href="formations.html">Formations</a><a href="recrutement.html">Recrutement</a><a href="accompagnement-rh.html">Accompagnement RH</a><a href="entreprise.html">Entreprises &amp; Partenaires</a><a href="employabilite.html">Employabilité</a></div><div><h2>Ressources</h2><a href="ressources.html">Toutes les ressources</a><a href="catalogues-plaquettes.html">Catalogues &amp; plaquettes</a><a href="actualites.html">Actualités, articles &amp; tribunes</a><a href="veille-rh-juridique.html">Veille RH &amp; juridique</a><a href="webinaires-masterclass.html">Webinaires &amp; masterclass</a><a href="videos.html">Vidéos</a><a href="presse.html">Presse &amp; médias</a><a href="financements.html">Financements</a></div><div><h2>Informations</h2><a href="financements.html">Dispositifs &amp; financements</a><a href="qualite-accessibilite.html">Qualité &amp; accessibilité</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV / CGU</a></div></div><div class="site-footer-certification"><a href="pdfs/certificat-qualiopi-officiel.pdf" target="_blank" rel="noopener"><img src="images/qualiopi.webp" alt="Certification Qualiopi - certificat QUA009621"><span>Certification Qualiopi<br><strong>Certificat en cours de validité</strong><br>N° certificat : QUA009621</span></a></div><div class="site-footer-bottom"><span>© 2026 Sina &amp; Prestige — Tous droits réservés.</span><span><a href="accessibilite.html">Accessibilité</a> · <a href="reclamations.html">Réclamations</a></span></div></footer>';
       if(basePrefix){
         footerHtml=footerHtml.replace(/(href|src)="(?!mailto:|tel:|https?:)([^"]+)"/g,'$1="'+basePrefix+'$2"');
       }
@@ -1085,25 +1085,53 @@
       }
       var trigger=item.querySelector('.resources-link');
       if(!trigger)return;
+      var resCloseTimer=null;
+      var resPinned=false;
+      var setResourcesOpen=function(open){
+        if(resCloseTimer){clearTimeout(resCloseTimer);resCloseTimer=null;}
+        item.classList.toggle('is-open',open);
+        trigger.setAttribute('aria-expanded',open?'true':'false');
+      };
+      item.addEventListener('mouseenter',function(){
+        if(!window.matchMedia('(max-width: 850px)').matches){
+          if(resCloseTimer){clearTimeout(resCloseTimer);resCloseTimer=null;}
+          setResourcesOpen(true);
+        }
+      });
+      item.addEventListener('mouseleave',function(){
+        if(!window.matchMedia('(max-width: 850px)').matches && !resPinned){
+          if(resCloseTimer)clearTimeout(resCloseTimer);
+          resCloseTimer=setTimeout(function(){
+            if(!resPinned)setResourcesOpen(false);
+          },320);
+        }
+      });
       trigger.addEventListener('click',function(e){
-        /* Keep the first click as a real navigation on desktop, but allow the
-           dropdown to open on touch/mobile where hover is unavailable. */
         if(window.matchMedia('(max-width: 850px)').matches){
           if(!item.classList.contains('is-open')){
             e.preventDefault();
-            item.classList.add('is-open');
-            trigger.setAttribute('aria-expanded','true');
+            resPinned=true;
+            setResourcesOpen(true);
           }
+          return;
+        }
+        if(!resPinned && !item.classList.contains('is-open')){
+          e.preventDefault();
+          e.stopPropagation();
+          resPinned=true;
+          setResourcesOpen(true);
         }
       });
-    });
-
-    document.addEventListener('click',function(e){
-      document.querySelectorAll('.resources-menu.is-open').forEach(function(item){
+      document.addEventListener('click',function(e){
         if(!item.contains(e.target)){
-          item.classList.remove('is-open');
-          var trigger=item.querySelector('.resources-link');
-          if(trigger)trigger.setAttribute('aria-expanded','false');
+          resPinned=false;
+          setResourcesOpen(false);
+        }
+      });
+      document.addEventListener('keydown',function(e){
+        if(e.key==='Escape'){
+          resPinned=false;
+          setResourcesOpen(false);
         }
       });
     });
@@ -1111,7 +1139,7 @@
 
   // Purge automatique des anciens caches mobiles + verification de version en direct
   (function(){
-    var CURRENT_VER = '20261221-v19';
+    var CURRENT_VER = '20261221-v20';
     try {
       var u0 = new URL(window.location.href);
       if (u0.searchParams.has('_spv')) {
