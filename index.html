@@ -1653,50 +1653,11 @@
         max-width: 130px;
       }
     }
-    .partner-cats-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .partner-cat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      border-radius: 9999px;
-      background: #ffffff;
-      border: 1px solid #dbe5f1;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #09235d;
-    }
-    .partner-cat-pill small {
-      font-weight: 500;
-      color: #64748b;
-    }
     .partner-carousel-actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 22px;
-    }
-    .partner-pause-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #09235d;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      margin-top: 26px;
     }
     @keyframes partner-carousel {
       from { transform: translateX(0); }
@@ -2463,16 +2424,7 @@
       <div class="sp-home-section">
         
         <h2 class="domain-title">Ils construisent avec nous</h2>
-        <p class="section-subhead">Sina &amp; Prestige collabore avec un écosystème de partenaires, écoles, acteurs de l’emploi et certifications de confiance.</p>
-
-        <div class="partner-cats-strip" aria-label="Catégories de partenaires">
-          <span class="partner-cat-pill">Entreprises <small>· Grands groupes &amp; PME</small></span>
-          <span class="partner-cat-pill">Écoles &amp; CFA <small>· Académique &amp; insertion</small></span>
-          <span class="partner-cat-pill">Institutions <small>· Acteurs territoriaux</small></span>
-          <span class="partner-cat-pill">France Travail <small>· Emploi</small></span>
-          <span class="partner-cat-pill">International <small>· Coopérations</small></span>
-          <span class="partner-cat-pill">Consultants <small>· Experts indépendants</small></span>
-        </div>
+        <p class="section-subhead">Entreprises, écoles &amp; CFA, institutions, France Travail, coopération internationale et experts de confiance.</p>
 
         <div class="partner-ecosystem-carousel" id="homePartnerCarousel" aria-label="Carrousel des logos clients, partenaires et écosystème">
           <div class="partner-ecosystem-grid" id="homePartnerTrack">
@@ -2510,9 +2462,7 @@
         </div>
 
         <div class="partner-carousel-actions">
-          <button type="button" class="partner-pause-btn" id="homePartnerPauseBtn" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i> Pause</button>
-          <a class="m-btn dark" href="entreprise.html#sina-partenaires">Explorer le carrousel &amp; nos partenaires →</a>
-          <a class="m-btn gold" href="partenaire.html">Espace partenaires</a>
+          <a class="m-btn dark" href="entreprise.html#sina-partenaires">Découvrir nos partenaires <span aria-hidden="true">→</span></a>
         </div>
 
       </div>
@@ -2699,26 +2649,19 @@
     });
     video.addEventListener('play', function () { cover.hidden = true; });
     video.addEventListener('ended', function () { cover.hidden = false; });
-      var wrap = document.getElementById('homePartnerCarousel');
-      var track = document.getElementById('homePartnerTrack');
-      var pauseBtn = document.getElementById('homePartnerPauseBtn');
-      if (track && !track.dataset.cloned) {
-        track.dataset.cloned = '1';
-        Array.from(track.children).forEach(function (card) {
-          var clone = card.cloneNode(true);
-          clone.setAttribute('aria-hidden', 'true');
-          track.appendChild(clone);
-        });
-      }
-      if (pauseBtn && wrap) {
-        pauseBtn.addEventListener('click', function () {
-          var paused = wrap.classList.toggle('is-paused');
-          pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-          pauseBtn.innerHTML = paused
-            ? '<i class="fa-solid fa-play" aria-hidden="true"></i> Reprendre'
-            : '<i class="fa-solid fa-pause" aria-hidden="true"></i> Pause';
-        });
-      }
+  }());
+</script>
+<script>
+  (function () {
+    var track = document.getElementById('homePartnerTrack');
+    if (track && !track.dataset.cloned) {
+      track.dataset.cloned = '1';
+      Array.from(track.children).forEach(function (card) {
+        var clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+      });
+    }
   }());
 </script>
 <script src="js/site-data.js?v=20261221-v19"></script>
