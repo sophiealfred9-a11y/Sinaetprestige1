@@ -593,3 +593,61 @@ h2.domain-title,
     width: 100%;
   }
 }
+
+.fnd-portrait-section {
+  padding: 28px 0 6px;
+}
+.fnd-portrait-card {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: 0 14px 32px rgba(9, 35, 93, 0.12);
+}
+.fnd-portrait-img img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 14px;
+  display: block;
+}
+.fnd-portrait-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f5b51b;
+  margin-bottom: 6px;
+}
+.fnd-portrait-copy h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.fnd-portrait-copy p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+@media (max-width: 640px) {
+  .fnd-portrait-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 20px 18px;
+    gap: 14px;
+  }
+  .fnd-portrait-img {
+    width: 120px;
+    margin: 0 auto;
+  }
+  .fnd-portrait-img img {
+    height: 148px;
+  }
+}

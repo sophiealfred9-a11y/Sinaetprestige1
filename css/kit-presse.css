@@ -1,0 +1,14 @@
+ .sina-kit-presse{width:min(1120px,calc(100% - 32px));margin:32px auto;color:#102653}
+.sina-kit-presse .media{display:grid;grid-template-columns:1fr 1.1fr;background:#fff;border:1px solid #dce1ea;border-radius:14px;overflow:hidden}
+.sina-kit-presse .kit{display:grid;grid-template-columns:minmax(85px,135px) 1fr;gap:20px;align-items:center;padding:24px}
+.sina-kit-presse img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 25%;border-radius:8px}
+.sina-kit-presse h2,.sina-kit-presse h3{margin:0 0 8px}
+.sina-kit-presse .pub{padding:24px;border-left:1px solid #dce1ea}
+.sina-kit-presse .pub ul{list-style:none;padding:0;margin:0}
+.sina-kit-presse .pub .interview{margin-top:19px}
+.sina-kit-presse .pub a{display:block;padding:10px 0;color:inherit}
+.sina-kit-presse .source{display:block;color:#465873;font-size:.85rem}
+.sina-kit-presse .btn,.sina-kit-presse .btn.gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#ffbc28!important;color:#071731!important;font-weight:800!important;text-decoration:none!important;padding:10px 18px;border:1px solid #ffbc28!important;border-radius:9999px;line-height:1.25}
+.sina-kit-presse .contact{margin:15px 0 0}
+@media(max-width:820px){.sina-kit-presse .media{grid-template-columns:1fr}.sina-kit-presse .pub{border-left:0;border-top:1px solid #dce1ea}}
+@media(max-width:440px){.sina-kit-presse .kit,.sina-kit-presse .pub{padding:15px}.sina-kit-presse .kit{gap:10px}}

@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sina &amp; Prestige | Formations, Recrutement &amp; Accompagnement RH</title>
-  <meta name="description" content="Sina &amp; Prestige, organisme de formation certifié Qualiopi au titre de ses actions de formation. Former, recruter, accompagner et révéler les talents.">
-  <link rel="icon" type="image/png" href="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp">
+  <title>Sina &amp; Prestige | Accueil</title>
+  <meta name="description" content="Redirection vers la page d'accueil de Sina &amp; Prestige Formations.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="refresh" content="0;url=index.html">
+  <link rel="canonical" href="https://sinaetprestige.fr/">
+  <script>window.location.replace("index.html");</script>
+  <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="stylesheet" href="css/site-redesign.css?v=20260920-v2">
   <link rel="stylesheet" href="css/recrutement-page.css?v=20260920-v2">
   <link rel="stylesheet" href="css/maquette-formations-calendrier.css?v=20260920-v2">
   <link rel="stylesheet" href="css/hero-final.css?v=20260920-v2">
-  <link rel="stylesheet" href="css/global-rh-nav.css?v=20260920-v2">
+  <link rel="stylesheet" href="css/global-rh-nav.css?v=20261221-v11">
   <link rel="stylesheet" href="css/refonte-master.css?v=20260920-v2">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
@@ -1086,26 +1090,70 @@
     }
 
 </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css">
 </head>
 <body class="maquette-page">
 <header class="site-head site-head-global">
-  <nav class="site-nav" aria-label="Navigation principale">
+  <nav class="site-nav has-detached-cta has-mobile-search" aria-label="Navigation principale">
     <a class="brand" href="index.html" aria-label="Sina &amp; Prestige - Accueil">
-      <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt="Sina &amp; Prestige">
-      <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING</small></span>
+      <img src="images/logo.png" alt="Sina &amp; Prestige">
+      <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
     </a>
-    <button class="sp-toggle-global" type="button" aria-label="Ouvrir le menu" aria-controls="globalMenu" aria-expanded="false">☰</button>
     <div class="nav-links" id="globalMenu">
       <a class="active" href="index.html">Accueil</a>
-      <a href="recrutement.html">Recrutement</a>
-      <a href="webinaires-masterclass.html">Webinaires &amp; Masterclass</a>
-      <a href="accompagnement-rh.html">Accompagnement RH</a>
+      <div class="solutions-menu">
+        <a href="#" class="solutions-link" aria-haspopup="true" aria-expanded="false">Solutions <span aria-hidden="true">⌄</span></a>
+        <div class="solutions-dropdown" role="menu">
+          <a href="recrutement.html" role="menuitem">Recrutement</a>
+          <a href="accompagnement-rh.html" role="menuitem">Accompagnement RH</a>
+          <a href="entreprise.html" role="menuitem">Entreprise &amp; Partenaires</a>
+          <a href="qualite-accessibilite.html" role="menuitem">Qualité &amp; accessibilité</a>
+        </div>
+      </div>
       <a href="formations.html">Formations</a>
-      <a href="entreprise.html">Entreprise &amp; Partenaires</a>
-      <a href="qualite-accessibilite.html">Qualité &amp; accessibilité</a>
       <a href="a-propos.html">À propos</a>
+      <div class="sp-nav-search" role="search">
+        <form class="sp-nav-search-form" action="#" novalidate>
+          <i class="fa-solid fa-magnifying-glass sp-nav-search-ico" aria-hidden="true"></i>
+          <input class="sp-nav-search-input" type="search" placeholder="Rechercher…" aria-label="Rechercher sur le site" autocomplete="off">
+          <button class="sp-nav-search-clear" type="button" aria-label="Effacer la recherche" hidden>&times;</button>
+        </form>
+        <div class="sp-nav-search-results" role="listbox" aria-live="polite" hidden></div>
+      </div>
       <a class="nav-cta" href="contact.html">CONTACT</a>
     </div>
+    <div class="sp-header-actions">
+      <div class="sp-ai-wrap notranslate" translate="no">
+        <button type="button" class="sp-ai-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Ouvrir SinaBot" title="SinaBot">
+          <img class="sp-ai-btn-img" src="images/sinabot-head-icon.webp" alt="SinaBot" width="40" height="40">
+          <span class="sp-ai-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="sp-translate-wrap notranslate" translate="no">
+        <button type="button" class="sp-translate-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Traduire la page (langue actuelle : Français)" title="Traduire le site">
+          <span class="sp-translate-flag fi fi-fr fis" aria-hidden="true"></span>
+        </button>
+        <div class="sp-translate-menu" role="dialog" aria-label="Choisir une langue" hidden>
+          <div class="sp-translate-head">
+            <span class="sp-translate-title">Traduire la page</span>
+            <span class="sp-translate-badge">Français = langue de base</span>
+          </div>
+          <button type="button" class="sp-translate-reset" hidden>
+            <span class="fi fi-fr fis" aria-hidden="true"></span>
+            <span>Français (texte d’origine)</span>
+          </button>
+          <div class="sp-translate-filter-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" class="sp-translate-filter" placeholder="Filtrer une langue…" aria-label="Filtrer les langues" autocomplete="off">
+          </div>
+          <div class="sp-translate-list" role="listbox" aria-label="Langues disponibles"></div>
+        </div>
+        <div id="google_translate_element" class="sp-gt-hidden" aria-hidden="true"></div>
+      </div>
+      <a class="nav-cta nav-cta-desktop" href="contact.html">CONTACT</a>
+    </div>
+    <button type="button" class="sp-mobile-search-btn" aria-label="Rechercher sur le site"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+    <button class="sp-toggle-global" type="button" aria-label="Ouvrir le menu" aria-controls="globalMenu" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 </header>
 
@@ -1423,7 +1471,7 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             </div>
             <h3>Écoles &amp; CFA</h3>
-            <small>Partenariats à confirmer</small>
+            <small>Partenariats académiques &amp; insertion</small>
           </article>
 
           <article class="partner-card-item">
@@ -1447,7 +1495,7 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </div>
             <h3>International</h3>
-            <small>International : projets à confirmer</small>
+            <small>France, Europe &amp; coopération</small>
           </article>
 
           <article class="partner-card-item">
@@ -1526,8 +1574,8 @@
   <div class="site-footer-grid">
     <div class="site-footer-brand">
       <a href="index.html">
-        <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt="Sina &amp; Prestige">
-        <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING</small></span>
+        <img src="images/logo.png" alt="Sina &amp; Prestige">
+        <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
       </a>
       <p>Sina &amp; Prestige - Alfred HR Consulting</p>
       <p>Organisme de formation certifié Qualiopi.</p>
@@ -1586,6 +1634,6 @@
 <script src="js/site-data.js?v=20260920-v2"></script>
 <script src="js/refonte-master.js?v=20260920-v2"></script>
 <script src="js/maquette-pages.js?v=20260920-v2"></script>
-<script src="js/global-rh-nav.js?v=20260920-v2"></script>
+<script src="js/global-rh-nav.js?v=20261221-v9"></script>
 </body>
 </html>

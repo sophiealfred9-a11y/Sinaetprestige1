@@ -413,58 +413,74 @@
   display: block;
   font-size: 12px;
   font-weight: 700;
-  color: #334155;
+  color: #132448;
   margin-bottom: 12px;
 }
-.fd-quick-form input,
+.fd-quick-form input:not([type="checkbox"]),
 .fd-quick-form select,
 .fd-quick-form textarea {
   width: 100%;
+  min-height: 46px;
   box-sizing: border-box;
-  padding: 9px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 13px;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.3;
   font-family: inherit;
-  margin-top: 4px;
+  margin-top: 5px;
   background: #ffffff;
+  color: #09235d;
+}
+.fd-quick-form textarea {
+  min-height: 86px;
+  resize: vertical;
 }
 .fd-quick-form input:focus,
 .fd-quick-form select:focus,
 .fd-quick-form textarea:focus {
   outline: none;
-  border-color: #09235d;
-  box-shadow: 0 0 0 3px rgba(9, 35, 93, 0.1);
+  border-color: #f5b51b;
+  box-shadow: 0 0 0 3px rgba(245, 181, 27, 0.22);
 }
 .fd-quick-form .two-cols {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+.fd-quick-form .two-cols > label {
+  min-width: 0;
 }
 .fd-quick-form .checkline {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  font-weight: normal;
-  font-size: 11px;
-  color: #64748b;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #475569;
   cursor: pointer;
 }
 .fd-quick-form .checkline input {
-  width: auto;
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
   margin-top: 2px;
+  accent-color: #09235d;
 }
 .fd-btn-submit {
   width: 100%;
+  min-height: 50px;
   background: #f5b51b;
-  color: #09235d;
+  color: #061a49;
   border: none;
-  padding: 13px;
-  font-size: 14px;
+  padding: 13px 16px;
+  font-size: 15px;
   font-weight: 800;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
   margin-top: 10px;
+  box-shadow: 0 8px 20px rgba(245, 181, 27, 0.25);
   transition: background 0.2s, transform 0.15s;
 }
 .fd-btn-submit:hover {
@@ -575,5 +591,14 @@
   .fd-objectives-grid,
   .fd-features-list {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .fd-form-card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .fd-quick-form .two-cols {
+    gap: 8px;
   }
 }

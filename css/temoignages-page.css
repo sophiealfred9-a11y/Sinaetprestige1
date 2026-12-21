@@ -3,8 +3,8 @@
   color: #061a45;
 }
 
-.temoignages-page main > .sp-section,
-.temoignages-page main > .sp-section * {
+.temoignages-page main section,
+.temoignages-page main section * {
   opacity: 1 !important;
   visibility: visible;
   animation: none !important;

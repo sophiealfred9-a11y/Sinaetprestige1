@@ -3,16 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sina &amp; Prestige | Formations, Recrutement &amp; Accompagnement RH</title>
-  <meta name="description" content="Sina &amp; Prestige, organisme de formation certifié Qualiopi au titre de ses actions de formation. Former, recruter, accompagner et révéler les talents.">
-  <link rel="icon" type="image/png" href="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp">
+  <title>Sina &amp; Prestige Formations | Formations Certifiées Qualiopi, Recrutement &amp; RH</title>
+  <meta name="description" content="Organisme de formation certifié Qualiopi, Sina &amp; Prestige accompagne entreprises, prescripteurs et actifs : formations IA, RH, management, recrutement et employabilité.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://sinaetprestige.fr/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sina &amp; Prestige">
+  <meta property="og:title" content="Sina &amp; Prestige Formations | Formations Certifiées Qualiopi, Recrutement &amp; RH">
+  <meta property="og:description" content="Organisme de formation certifié Qualiopi, Sina &amp; Prestige accompagne entreprises, prescripteurs et actifs : formations IA, RH, management, recrutement et employabilité.">
+  <meta property="og:url" content="https://sinaetprestige.fr/">
+  <meta property="og:image" content="https://sinaetprestige.fr/images/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sina &amp; Prestige Formations | Formations Certifiées Qualiopi, Recrutement &amp; RH">
+  <meta name="twitter:description" content="Organisme de formation certifié Qualiopi, Sina &amp; Prestige accompagne entreprises, prescripteurs et actifs : formations IA, RH, management, recrutement et employabilité.">
+  <meta name="twitter:image" content="https://sinaetprestige.fr/images/logo.png">
+  <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="stylesheet" href="css/site-redesign.css?v=20260920-v2">
   <link rel="stylesheet" href="css/recrutement-page.css?v=20260920-v2">
   <link rel="stylesheet" href="css/maquette-formations-calendrier.css?v=20260920-v2">
   <link rel="stylesheet" href="css/hero-final.css?v=20260920-v2">
-  <link rel="stylesheet" href="css/global-rh-nav.css?v=20260920-v2">
-  <link rel="stylesheet" href="css/refonte-master.css?v=20260920-v2">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/refonte-master.css?v=20261220-v3">
+  <link rel="stylesheet" href="css/hero-atelier-3d.css?v=20261221-v25">
   <style>
     :root {
       --sp-blue-dark: #09235d;
@@ -92,18 +104,21 @@
       cursor: pointer;
     }
     .featured-video-cover::before {
-      content: "▶";
+      content: "";
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 62px;
-      height: 62px;
-      padding-left: 4px;
+      width: 64px;
+      height: 64px;
       border: 2px solid #f5b51b;
       border-radius: 50%;
-      background: #f5b51b;
-      color: #09235d;
-      font-size: 22px;
+      background: #f5b51b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2309235d'%3E%3Cpath d='M8.4 5.5c-.65-.4-1.4.07-1.4.84v11.32c0 .77.75 1.24 1.4.84l9.2-5.66c.62-.38.62-1.3 0-1.68L8.4 5.5z'/%3E%3C/svg%3E") 54% 50% / 26px 26px no-repeat;
+      box-shadow: 0 10px 28px rgba(245, 181, 27, 0.42);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .featured-video-cover:hover::before {
+      transform: scale(1.06);
+      box-shadow: 0 14px 34px rgba(245, 181, 27, 0.56);
     }
     .featured-video-cover:hover { background: rgba(3, 19, 51, .25); }
     .featured-video-cover[hidden] { display: none; }
@@ -366,7 +381,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      border-radius: 6px;
+      border-radius: 9999px;
       transition: all 0.2s ease;
       text-decoration: none;
     }
@@ -377,11 +392,12 @@
     .m-btn,
     .cat-btn,
     .ing-btn {
-      padding-left: 13px !important;
-      padding-right: 13px !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
       width: auto;
       max-width: 100%;
       text-align: center;
+      border-radius: 9999px !important;
     }
     .pillar-card .m-btn,
     .cat-card-body .cat-btn,
@@ -397,7 +413,7 @@
       .m-btn,
       .cat-btn,
       .ing-btn {
-        padding: 10px 13px !important;
+        padding: 11px 22px !important;
         font-size: 15px !important;
         line-height: 1.25;
       }
@@ -453,7 +469,7 @@
         min-height: 44px;
         padding: 10px 16px;
         border-width: 1px;
-        border-radius: 6px;
+        border-radius: 9999px;
         font-size: 13px;
         white-space: normal;
         text-align: center;
@@ -1055,8 +1071,8 @@
       width: 100%;
       background: #09235d;
       color: #ffffff;
-      padding: 12px 16px;
-      border-radius: 8px;
+      padding: 12px 20px;
+      border-radius: 9999px;
       font-size: 13px;
       font-weight: 700;
       text-decoration: none;
@@ -1333,6 +1349,7 @@
       width: 100%;
       height: 280px;
       object-fit: cover;
+      object-position: center 18%;
       border-radius: 16px;
       border: none !important;
       display: block;
@@ -1450,10 +1467,20 @@
     @media (max-width: 600px) {
       .apple-quote-container {
         grid-template-columns: 1fr !important;
-        padding: 28px 18px !important;
+        padding: 24px 18px !important;
+        text-align: center !important;
       }
       .apple-quote-portrait {
-        display: none !important;
+        display: block !important;
+        width: 112px !important;
+        max-width: 112px !important;
+        margin: 0 auto 14px !important;
+      }
+      .apple-quote-portrait img {
+        height: 140px !important;
+        object-fit: cover !important;
+        object-position: center 18% !important;
+        border-radius: 14px !important;
       }
       .apple-quote-text {
         font-size: 14px !important;
@@ -1691,96 +1718,331 @@
     }
 
 </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css">
+  <link rel="stylesheet" href="css/global-rh-nav.css?v=20261221-v17">
+  <link rel="stylesheet" href="css/catalogues-fan-3d.css?v=20261220-v3">
+  <link rel="stylesheet" href="css/hero-robot-led.css?v=20261221-v24">
 </head>
 <body class="maquette-page">
+<div id="spPageLoader" class="sp-page-loader" aria-hidden="true">
+  <div class="sp-loader-rig">
+    <div class="sp-loader-ring"></div>
+    <div class="sp-loader-ring-inner"></div>
+    <div class="sp-loader-core">
+      <img src="images/sinabot-head-icon.webp" alt="" width="58" height="58">
+    </div>
+  </div>
+  <div class="sp-loader-brand">Sina &amp; Prestige</div>
+  <div class="sp-loader-bar"><span></span></div>
+</div>
 <header class="site-head site-head-global">
-  <nav class="site-nav" aria-label="Navigation principale">
+  <nav class="site-nav has-detached-cta has-mobile-search" aria-label="Navigation principale">
     <a class="brand" href="index.html" aria-label="Sina &amp; Prestige - Accueil">
-      <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt="Sina &amp; Prestige">
-      <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING</small></span>
+      <img src="images/logo.png" alt="Sina &amp; Prestige">
+      <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
     </a>
-    <button class="sp-toggle-global" type="button" aria-label="Ouvrir le menu" aria-controls="globalMenu" aria-expanded="false">☰</button>
     <div class="nav-links" id="globalMenu">
       <a class="active" href="index.html">Accueil</a>
-      <a href="recrutement.html">Recrutement</a>
-      <a href="webinaires-masterclass.html">Webinaires &amp; Masterclass</a>
-      <a href="accompagnement-rh.html">Accompagnement RH</a>
+      <div class="solutions-menu">
+        <a href="#" class="solutions-link" aria-haspopup="true" aria-expanded="false">Solutions <span aria-hidden="true">⌄</span></a>
+        <div class="solutions-dropdown" role="menu">
+          <a href="recrutement.html" role="menuitem">Recrutement</a>
+          <a href="accompagnement-rh.html" role="menuitem">Accompagnement RH</a>
+          <a href="entreprise.html" role="menuitem">Entreprise &amp; Partenaires</a>
+          <a href="qualite-accessibilite.html" role="menuitem">Qualité &amp; accessibilité</a>
+        </div>
+      </div>
       <a href="formations.html">Formations</a>
-      <a href="entreprise.html">Entreprise &amp; Partenaires</a>
-      <a href="qualite-accessibilite.html">Qualité &amp; accessibilité</a>
       <a href="a-propos.html">À propos</a>
+      <div class="sp-nav-search" role="search">
+        <form class="sp-nav-search-form" action="#" novalidate>
+          <i class="fa-solid fa-magnifying-glass sp-nav-search-ico" aria-hidden="true"></i>
+          <input class="sp-nav-search-input" type="search" placeholder="Rechercher…" aria-label="Rechercher sur le site" autocomplete="off">
+          <button class="sp-nav-search-clear" type="button" aria-label="Effacer la recherche" hidden>&times;</button>
+        </form>
+        <div class="sp-nav-search-results" role="listbox" aria-live="polite" hidden></div>
+      </div>
       <a class="nav-cta" href="contact.html">CONTACT</a>
     </div>
+    <div class="sp-header-actions">
+      <div class="sp-ai-wrap notranslate" translate="no">
+        <button type="button" class="sp-ai-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Ouvrir SinaBot" title="SinaBot">
+          <img class="sp-ai-btn-img" src="images/sinabot-head-icon.webp" alt="SinaBot" width="40" height="40">
+          <span class="sp-ai-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="sp-translate-wrap notranslate" translate="no">
+        <button type="button" class="sp-translate-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Traduire la page (langue actuelle : Français)" title="Traduire le site">
+          <span class="sp-translate-flag fi fi-fr fis" aria-hidden="true"></span>
+        </button>
+        <div class="sp-translate-menu" role="dialog" aria-label="Choisir une langue" hidden>
+          <div class="sp-translate-head">
+            <span class="sp-translate-title">Traduire la page</span>
+            <span class="sp-translate-badge">Français = langue de base</span>
+          </div>
+          <button type="button" class="sp-translate-reset" hidden>
+            <span class="fi fi-fr fis" aria-hidden="true"></span>
+            <span>Français (texte d’origine)</span>
+          </button>
+          <div class="sp-translate-filter-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" class="sp-translate-filter" placeholder="Filtrer une langue…" aria-label="Filtrer les langues" autocomplete="off">
+          </div>
+          <div class="sp-translate-list" role="listbox" aria-label="Langues disponibles"></div>
+        </div>
+        <div id="google_translate_element" class="sp-gt-hidden" aria-hidden="true"></div>
+      </div>
+      <a class="nav-cta nav-cta-desktop" href="contact.html">CONTACT</a>
+    </div>
+    <button type="button" class="sp-mobile-search-btn" aria-label="Rechercher sur le site"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+    <button class="sp-toggle-global" type="button" aria-label="Ouvrir le menu" aria-controls="globalMenu" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 </header>
 
 <main>
-  <!-- HERO -->
-  <section class="rh-hero training-hero">
-    <div class="rh-hero-bg" aria-hidden="true"></div>
-    <div class="rh-hero-inner">
-      <div class="rh-hero-copy">
-        <h1>Former. Recruter. Accompagner.<br><span>Révéler les talents.</span></h1>
-        <p>Organisme de formation certifié Qualiopi, Sina &amp; Prestige accompagne entreprises, écoles, professionnels et talents en formation, recrutement et transformation RH.</p>
-        <div class="hero-actions">
-          <a class="btn gold" href="formations.html">Formations</a>
-          <a class="btn" href="contact.html?objet=projet">Échanger</a>
-        </div>
+  <div class="sp-story-3d-wrap">
+    <div class="sp-story-canvas-track" aria-hidden="true">
+      <div class="sp-story-sticky-viewport">
+        <canvas class="atelier-3d-canvas"></canvas>
       </div>
     </div>
-  </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+    <!-- HERO PROPOSITION V2 B -->
+    <section class="rh-hero training-hero home-atelier-3d hero-v2b">
+      <div class="rh-hero-bg" aria-hidden="true"></div>
+      <div class="hero-v2b-waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 760" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="spWaveCrest" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="28%" stop-color="#ffffff" stop-opacity="0.34"/>
+              <stop offset="68%" stop-color="#bae6fd" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="spWaveFillBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+            </linearGradient>
+            <linearGradient id="spWaveFillMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.17"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+            </linearGradient>
+          </defs>
+          <!-- Vagues fluides soyeuses blanches dans le fond -->
+          <path d="M -60 215 C 290 105, 580 280, 990 165 C 1220 102, 1370 175, 1510 128" fill="none" stroke="url(#spWaveCrest)" stroke-width="1.4"/>
+          <path d="M -60 335 C 330 245, 670 395, 1080 280 C 1280 225, 1390 270, 1510 235" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.1"/>
+          <g class="hero-wave-drift-slow">
+            <path d="M -80 485 C 250 385, 520 575, 880 445 C 1150 350, 1320 460, 1520 390 L 1520 760 L -80 760 Z" fill="url(#spWaveFillBack)"/>
+            <path d="M -80 485 C 250 385, 520 575, 880 445 C 1150 350, 1320 460, 1520 390" fill="none" stroke="url(#spWaveCrest)" stroke-width="1.6"/>
+          </g>
+          <g class="hero-wave-drift-mid">
+            <path d="M -80 578 C 290 488, 570 650, 930 542 C 1170 472, 1340 562, 1520 510 L 1520 760 L -80 760 Z" fill="url(#spWaveFillMid)"/>
+            <path d="M -80 578 C 290 488, 570 650, 930 542 C 1170 472, 1340 562, 1520 510" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.3"/>
+          </g>
+          <!-- Transition blanche organique nette vers la section suivante -->
+          <path d="M 0 682 C 340 632, 630 736, 1010 678 C 1220 648, 1360 684, 1440 662 L 1440 760 L 0 760 Z" fill="rgba(255,255,255,0.28)"/>
+          <path d="M 0 702 C 360 656, 660 742, 1030 694 C 1230 668, 1370 700, 1440 684 L 1440 760 L 0 760 Z" fill="#ffffff"/>
+        </svg>
+      </div>
 
-  <!-- SECTION 1 : PILIERS ASYMÉTRIQUES -->
-  <section class="panel-white">
+      <div class="rh-hero-inner">
+        <div class="rh-hero-copy">
+          <h1>Former. Recruter. Accompagner.<br><span>Révéler les talents.</span></h1>
+          <p class="rh-hero-lead">Maîtrisez l’intelligence artificielle, développez les compétences de vos équipes et structurez vos projets RH avec des parcours sur mesure.</p>
+          <div class="hero-actions">
+            <a class="btn gold" href="formations.html">Formations</a>
+            <a class="btn" href="contact.html?objet=projet">Échanger</a>
+          </div>
+        </div>
+
+        <div class="hero-robot-led-scene" aria-label="SinaBot complet présentant les actualités Sina &amp; Prestige sur l'afficheur LED">
+          <div class="sinabot-wrap" id="sinabotInteractive" role="button" tabindex="0" title="Cliquer pour faire interagir SinaBot et changer de message" aria-label="SinaBot 3D complet animé — cliquer pour changer le message du tableau LED">
+            <div class="sinabot-hero-rig sinabot-desktop-rig">
+              <img class="sinabot-layer sinabot-layer-base" src="images/hero-sinabot-base.webp?v=2" alt="SinaBot 3D debout présentant les actualités Sina &amp; Prestige" width="609" height="911">
+              <img class="sinabot-layer sinabot-layer-arm-r" src="images/hero-sinabot-arm-r.webp?v=2" alt="" aria-hidden="true" width="609" height="911">
+              <div class="sinabot-head-layer">
+                <img class="sinabot-layer sinabot-layer-head" src="images/hero-sinabot-head.webp?v=2" alt="" aria-hidden="true" width="609" height="911">
+                <svg class="sinabot-live-face" viewBox="0 0 609 911" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="spHeroEyeGrad" cx="42%" cy="38%" r="65%">
+                      <stop offset="0%" stop-color="#f0fdff"/>
+                      <stop offset="55%" stop-color="#7ef2ff"/>
+                      <stop offset="100%" stop-color="#19b5fe"/>
+                    </radialGradient>
+                    <radialGradient id="spBeaconAura" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fde047" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5b51b" stop-opacity="0"/>
+                    </radialGradient>
+                    <filter id="spHeroFaceGlow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="7" result="blur"/>
+                      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                  </defs>
+                  <!-- Halo doux centré sur l'antenne dorée -->
+                  <circle class="sinabot-beacon-aura" cx="204" cy="41" r="32" fill="url(#spBeaconAura)"/>
+                  <!-- Yeux & sourire vivants alignés à la visière inclinée -->
+                  <g filter="url(#spHeroFaceGlow)" transform="rotate(-5 275 304)">
+                    <g transform="translate(275, 304)">
+                      <g class="sinabot-face-eyes">
+                        <g class="sinabot-eye-pupils" id="sinabotPupils">
+                          <ellipse cx="-71" cy="0" rx="22" ry="31" fill="url(#spHeroEyeGrad)"/>
+                          <ellipse cx="71" cy="0" rx="22" ry="31" fill="url(#spHeroEyeGrad)"/>
+                          <ellipse cx="-64" cy="-10" rx="7" ry="9" fill="#ffffff" opacity="0.92"/>
+                          <ellipse cx="78" cy="-10" rx="7" ry="9" fill="#ffffff" opacity="0.92"/>
+                        </g>
+                      </g>
+                    </g>
+                    <g transform="translate(275, 368)">
+                      <path class="sinabot-smile" d="M -35 -6 Q 0 18 35 -6" fill="none" stroke="#67e8f9" stroke-width="10" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Version Mobile : SinaBot 3D qui tient simplement la carte LED -->
+            <div class="sinabot-mobile-rig">
+              <img class="sinabot-mobile-img" src="images/hero-sinabot-3d.webp" alt="SinaBot 3D tenant l'afficheur LED Sina &amp; Prestige" width="637" height="783">
+              <svg class="sinabot-live-face" viewBox="0 0 637 783" aria-hidden="true">
+                <defs>
+                  <radialGradient id="spHeroEyeGradMob" cx="42%" cy="38%" r="65%">
+                    <stop offset="0%" stop-color="#f0fdff"/>
+                    <stop offset="55%" stop-color="#7ef2ff"/>
+                    <stop offset="100%" stop-color="#19b5fe"/>
+                  </radialGradient>
+                  <radialGradient id="spBeaconAuraMob" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.82"/>
+                    <stop offset="100%" stop-color="#f5b51b" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="spHeroFaceGlowMob" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="8" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <circle class="sinabot-beacon-aura" cx="319" cy="44" r="40" fill="url(#spBeaconAuraMob)"/>
+                <g filter="url(#spHeroFaceGlowMob)">
+                  <g transform="translate(320, 344)">
+                    <g class="sinabot-face-eyes">
+                      <g class="sinabot-eye-pupils" id="sinabotPupilsMobile">
+                        <ellipse cx="-78" cy="0" rx="24" ry="34" fill="url(#spHeroEyeGradMob)"/>
+                        <ellipse cx="78" cy="0" rx="24" ry="34" fill="url(#spHeroEyeGradMob)"/>
+                        <ellipse cx="-70" cy="-11" rx="7.5" ry="10" fill="#ffffff" opacity="0.92"/>
+                        <ellipse cx="86" cy="-11" rx="7.5" ry="10" fill="#ffffff" opacity="0.92"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g transform="translate(320, 412)">
+                    <path class="sinabot-smile" d="M -38 -6 Q 0 18 38 -6" fill="none" stroke="#67e8f9" stroke-width="10" stroke-linecap="round"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-led-board" id="heroLedBoard" role="region" aria-live="polite" aria-label="Afficheur LED Sina &amp; Prestige">
+            <div class="hero-led-topbar">
+              <div class="hero-led-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="hero-led-channel" id="heroLedChannel">MESSAGE EN DIRECT · 01 / 03</div>
+              <div class="hero-led-progress" aria-label="Navigation des messages LED">
+                <button type="button" class="is-on" aria-label="Message 1" aria-pressed="true"></button>
+                <button type="button" aria-label="Message 2" aria-pressed="false"></button>
+                <button type="button" aria-label="Message 3" aria-pressed="false"></button>
+              </div>
+            </div>
+            <div class="hero-led-body">
+              <div class="hero-led-message" id="heroLedMessage">
+                <span class="hero-led-title" id="heroLedTitle">Former aujourd’hui pour les compétences de demain&nbsp;:</span>
+                <span class="hero-led-desc" id="heroLedDesc">Masterclass découverte, ateliers pratiques et intégration concrète de l’IA dans vos métiers.<span class="hero-led-cursor" aria-hidden="true"></span></span>
+              </div>
+              <div class="hero-led-metric" id="heroLedMetric">
+                <b id="heroLedMetricNum">73</b>
+                <span id="heroLedMetricLabel">sessions 2027</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-separator-20 sp-story-sep" aria-hidden="true"></div>
+
+    <!-- SECTION 1 : PILIERS ASYMÉTRIQUES -->
+    <section class="panel-white home-expertises-3d">
     <div class="section-pad">
       <div class="sp-home-section" style="padding-top:0;">
         <h2 class="center-title expertise-section-title">Nos expertises &amp; domaines d'intervention</h2>
-        <p class="section-subhead">Un accompagnement global pour développer le capital humain et la performance de votre organisation.</p>
+        <p class="section-subhead">Sina &amp; Prestige est un organisme de formation professionnelle certifié Qualiopi, basé à Paris. Nous accompagnons les entreprises, les organismes d’insertion, les institutions publiques, les acteurs de l’emploi ainsi que les établissements d’enseignement supérieur dans leur transformation numérique, le développement des compétences et le recrutement.</p>
 
         <div class="pillar-asymmetric-wrapper">
           <!-- Carte Star : FORMER -->
           <article class="pillar-hero-card card-linkable" data-card-link="formations.html" role="link" tabindex="0">
             <img class="pillar-hero-qualiopi" src="images/qualiopi.webp" alt="Certification Qualiopi">
             <div>
-              <div class="ico"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f5b51b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
               <h3>Former &amp; révéler les talents</h3>
-              <p>Des formations certifiantes et opérationnelles pour faire progresser vos équipes.</p>
-              <ul style="list-style:none;padding:0;margin:0 0 24px;font-size:14px;color:#cbd5e1;line-height:1.8;">
-                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#f5b51b;font-weight:900;">✓</span> Inter &amp; Intra</li>
-                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#f5b51b;font-weight:900;">✓</span> Experts terrain</li>
-                <li style="display:flex;align-items:center;gap:8px;"><span style="color:#f5b51b;font-weight:900;">✓</span> Financements possibles</li>
+              <p>Des <strong>Masterclass</strong>, <strong>Formations métiers</strong> et <strong>Ateliers pratiques</strong> (IA, RH, management, commerce, data) ancrés sur des cas réels pour développer les compétences et l’employabilité.</p>
+              <ul class="sp-exp-list">
+                <li><span>✓</span> Interentreprises, intra-entreprise &amp; sur mesure</li>
+                <li><span>✓</span> Présentiel, à distance ou hybride</li>
+                <li><span>✓</span> Experts terrain &amp; évaluation des acquis</li>
+                <li><span>✓</span> Financements possibles selon éligibilité</li>
               </ul>
             </div>
-            <a class="m-btn gold" href="formations.html" style="text-align:center;justify-content:center;">Voir les formations</a>
+            <div class="sp-exp-bot-scene">
+              <img src="images/exp-bot-former.webp" alt="SinaBot professeur présentant les formations sur tableau numérique">
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;width:100%;">
+              <a class="m-btn gold" href="formations.html" style="flex:1;min-width:160px;text-align:center;justify-content:center;">Voir les prochaines sessions</a>
+              <a class="m-btn dark" href="catalogues-plaquettes.html" style="flex:1;min-width:150px;text-align:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#fff;">Explorer les catalogues</a>
+            </div>
           </article>
 
           <!-- Cartes Secondaires -->
           <div class="pillar-secondary-grid">
             <article class="pillar-card card-linkable" data-card-link="recrutement.html" role="link" tabindex="0">
               <div>
-                <div class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></div>
                 <h3>Recruter</h3>
-                <p>Profils ciblés : IT, IA, Data et commerce.</p>
+                <p>Un sourcing ciblé et opérationnel pour sécuriser vos recrutements clés.</p>
+                <ul class="sp-exp-list">
+                  <li><span>✓</span> Profils IT, IA &amp; Data</li>
+                  <li><span>✓</span> Commerce &amp; fonctions RH</li>
+                  <li><span>✓</span> Évaluation des compétences</li>
+                </ul>
+              </div>
+              <div class="sp-exp-bot-scene">
+                <img src="images/exp-bot-recruter.webp" alt="SinaBot examinant des profils candidats avec une loupe">
               </div>
               <a class="m-btn dark small" href="recrutement.html">Recruter un profil</a>
             </article>
 
             <article class="pillar-card card-linkable" data-card-link="accompagnement-rh.html" role="link" tabindex="0">
               <div>
-                <div class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
                 <h3>Accompagner</h3>
-                <p>Conseil RH, qualité et ingénierie pédagogique.</p>
+                <p>Structuration RH, qualité et pilotage de vos projets de transformation.</p>
+                <ul class="sp-exp-list">
+                  <li><span>✓</span> Conseil RH &amp; GEPP</li>
+                  <li><span>✓</span> Ingénierie pédagogique</li>
+                  <li><span>✓</span> Conformité Qualiopi</li>
+                </ul>
+              </div>
+              <div class="sp-exp-bot-scene">
+                <img src="images/exp-bot-accompagner.webp" alt="SinaBot tenant une boussole devant une feuille de route">
               </div>
               <a class="m-btn dark small" href="accompagnement-rh.html">Mon projet</a>
             </article>
 
             <article class="pillar-card pillar-card-full-span card-linkable" data-card-link="recrutement.html#reseau" role="link" tabindex="0">
               <div>
-                <div class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
                 <h3>Rejoindre le Réseau</h3>
-                <p>Un réseau d'experts, d'écoles et d'entreprises engagés.</p>
+                <p>Développez des synergies concrètes au sein d’un écosystème engagé.</p>
+                <ul class="sp-exp-list">
+                  <li><span>✓</span> Formateurs &amp; experts terrain</li>
+                  <li><span>✓</span> Écoles &amp; prescripteurs</li>
+                  <li><span>✓</span> Entreprises partenaires</li>
+                </ul>
+              </div>
+              <div class="sp-exp-bot-scene">
+                <img src="images/exp-bot-reseau.webp" alt="SinaBot reliant les membres du réseau Sina &amp; Prestige">
               </div>
               <a class="m-btn gold small" href="recrutement.html#reseau">Rejoindre</a>
             </article>
@@ -1788,18 +2050,24 @@
         </div>
       </div>
     </div>
-  </section>
+    </section>
+  </div>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+  <div class="sp-wave-sep sp-wave-bg-white sp-story-video-sep" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+      <path d="M 0 36 C 280 4, 520 68, 860 28 C 1130 -4, 1300 48, 1440 22 L 1440 72 L 0 72 Z" fill="rgba(2, 8, 23, 0.14)"/>
+      <path d="M 0 46 C 320 14, 580 72, 920 34 C 1170 8, 1330 56, 1440 34 L 1440 72 L 0 72 Z" fill="#020817"/>
+    </svg>
+  </div>
 
   <!-- SECTION 2 : VIDEO MISE EN AVANT -->
-  <section class="panel-white featured-video-section">
+  <section class="panel-white featured-video-section home-video-fullscreen">
     <div class="section-pad">
       <div class="sp-home-section">
         <div class="featured-video-wrap">
           <div class="featured-video-player">
-            <video controls playsinline preload="metadata">
-              <source src="https://sinaetprestige.fr/videos/01_Bienvenue_Onboarding.mp4" type="video/mp4">
+            <video controls playsinline preload="metadata" poster="images/video-onboarding-poster.webp">
+              <source src="videos/01_Bienvenue_Onboarding.mp4" type="video/mp4">
               Votre navigateur ne prend pas en charge la lecture vidéo.
             </video>
             <button class="featured-video-cover" type="button" aria-label="Lire la vidéo de présentation"></button>
@@ -1814,93 +2082,104 @@
     </div>
   </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+  <div class="sp-wave-sep sp-wave-bg-dark" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+      <path d="M 0 16 C 240 62, 540 2, 880 44 C 1160 76, 1320 18, 1440 36 L 1440 72 L 0 72 Z" fill="rgba(244, 247, 252, 0.18)"/>
+      <path d="M 0 30 C 260 66, 580 14, 920 50 C 1170 74, 1340 28, 1440 44 L 1440 72 L 0 72 Z" fill="#f4f7fc"/>
+    </svg>
+  </div>
 
-  <!-- SECTION 3 : CATALOGUES ASYMÉTRIQUES -->
-  <section class="panel-white sp-bg-soft">
+  <!-- SECTION 3 : CATALOGUES EN VITRINE INTERACTIVE DARK NAVY (PROPOSITION 2 SANS ROBOT) -->
+  <section class="panel-white sp-bg-soft home-catalogues-fan cat-prop2">
     <div class="section-pad">
       <div class="sp-home-section">
         <h2 class="domain-title">Nos catalogues et programmes de formation</h2>
-        <p class="section-subhead">Téléchargez nos programmes détaillés et livrets de formation officiels en accès direct.</p>
-        
-        <div class="cat-asymmetric-wrapper">
-          <!-- Carte Vedette : RH & Management -->
-          <article class="cat-card-featured card-linkable" data-card-link="pdfs/Catalogue_Sina_Prestige_RH_Final.pdf" role="link" tabindex="0">
-            <div class="cat-featured-img-wrap">
-              <img src="images/formation-rh.webp" alt="Catalogue RH Sina &amp; Prestige">
-            </div>
-            <div class="cat-featured-body">
-              <div>
-                <h3 style="font-size:22px !important;font-weight:800 !important;color:#09235d !important;margin:10px 0 8px !important;">Ressources Humaines &amp; Management</h3>
-                <p style="font-size:14px;color:#475569;line-height:1.55;margin-bottom:16px;">Programmes certifiants complets : droit social, recrutement, conformité, GPEC, compétences &amp; employabilité.</p>
-                <ul class="cat-list" style="margin-bottom:20px;">
-                  <li>Programmes certifiants &amp; modules sur mesure</li>
-                  <li>Formats Inter-entreprises &amp; Intra-entreprises</li>
-                  <li>Accompagnement opérationnel des équipes RH</li>
-                </ul>
+        <p class="section-subhead">Explorez nos formations métiers, nos masterclass et nos ateliers pratiques.</p>
+
+        <div class="cat-p2-showcase" aria-label="Vitrine des catalogues Sina &amp; Prestige">
+          <svg class="cat-p2-wave-bg" viewBox="0 0 1240 480" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M -40 360 C 260 260, 560 440, 920 310 C 1100 245, 1200 310, 1280 270" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.4"/>
+            <path d="M -40 120 C 240 40, 520 190, 880 90 C 1080 35, 1200 95, 1280 65" fill="none" stroke="rgba(186,230,253,0.1)" stroke-width="1.2"/>
+          </svg>
+
+          <!-- Colonne Gauche : Livret actif uniquement (sans robot) -->
+          <div class="cat-p2-preview">
+            <article class="cat-p2-book" id="catP2Book">
+              <span class="cat-p2-spine" aria-hidden="true"></span>
+              <div class="cat-p2-imgbox">
+                <img class="cat-p2-cover" id="catP2Cover" src="images/cat-cover-ia.webp" alt="Catalogue Intelligence artificielle et transformation numérique">
+                <img class="cat-p2-qualiopi" id="catP2Qualiopi" src="images/qualiopi.webp" alt="Certification Qualiopi" hidden>
               </div>
-              <a class="cat-btn gold" href="pdfs/Catalogue_Sina_Prestige_RH_Final.pdf" target="_blank" rel="noopener" style="padding:14px 18px;">
-                <span>Télécharger</span>
+              <div class="cat-p2-foot">
+                <strong id="catP2Title">Intelligence artificielle &amp; transformation numérique</strong>
+                <span id="catP2Desc">De la masterclass aux ateliers pratiques &amp; formations sur mesure.</span>
+                <a class="cat-btn gold" id="catP2BookLink" href="pdfs/catalogue_thematique_projets_ia_data_ux_cloud_it_sina_prestige_style_commerce-4.pdf" target="_blank" rel="noopener">
+                  <span id="catP2BookLinkTxt">Consulter le PDF</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Colonne Droite : Sélecteur des 3 catalogues -->
+          <div class="cat-p2-tabs-col">
+            <div role="tablist" aria-label="Choisir un catalogue" style="display:flex;flex-direction:column;gap:12px;">
+              <button type="button" class="cat-p2-tab" role="tab" aria-selected="false">
+                <div class="cat-p2-tab-top">
+                  <h3>Ressources humaines</h3>
+                  <span class="cat-p2-tab-idx">01 / 03</span>
+                </div>
+                <p class="cat-p2-tab-lead">Conformité sociale et prévention · Recrutement, GEPP, droit social, CSE &amp; QVCT.</p>
+                <div class="cat-p2-tab-pts">
+                  <span>Recrutement, GEPP et droit social</span>
+                  <span>CSE, QVCT &amp; prévention des risques</span>
+                  <span>Accompagnement opérationnel RH</span>
+                </div>
+              </button>
+
+              <button type="button" class="cat-p2-tab" role="tab" aria-selected="false">
+                <div class="cat-p2-tab-top">
+                  <h3>Commerce, vente et relation client</h3>
+                  <span class="cat-p2-tab-idx">02 / 03</span>
+                </div>
+                <p class="cat-p2-tab-lead">Développez vos pratiques commerciales · Prospection B2B, négociation &amp; fidélisation.</p>
+                <div class="cat-p2-tab-pts">
+                  <span>Prospection B2B, négociation &amp; argumentation</span>
+                  <span>Relation client, fidélisation &amp; parcours de vente</span>
+                </div>
+              </button>
+
+              <button type="button" class="cat-p2-tab is-active" role="tab" aria-selected="true">
+                <div class="cat-p2-tab-top">
+                  <h3>Intelligence artificielle et transformation numérique</h3>
+                  <span class="cat-p2-tab-idx">03 / 03</span>
+                </div>
+                <p class="cat-p2-tab-lead">Maîtrisez l’intelligence artificielle et apprenez à l’utiliser dans vos métiers. De la masterclass aux ateliers pratiques, puis à la formation sur mesure.</p>
+                <div class="cat-p2-tab-pts">
+                  <span>Comprendre les usages et les limites de l’IA générative</span>
+                  <span>Pratiquer sur des situations propres à votre métier</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="cat-p2-actions">
+              <a class="m-btn gold" id="catP2PrimaryLink" href="pdfs/catalogue_thematique_projets_ia_data_ux_cloud_it_sina_prestige_style_commerce-4.pdf" target="_blank" rel="noopener">
+                <span id="catP2PrimaryLinkTxt">Consulter le catalogue</span> <span aria-hidden="true">↗</span>
               </a>
+              <a class="cat-p2-btn-outline" href="catalogues-plaquettes.html">Explorer tous nos catalogues</a>
             </div>
-          </article>
-
-          <!-- 3 cartes secondaires empilées -->
-          <div class="cat-secondary-stack">
-            <!-- Commerce -->
-            <article class="cat-card card-linkable" data-card-link="pdfs/Catalogue_Thematique_Commerce_Vente_Relation_Client_Sina_Prestige (1).pdf" role="link" tabindex="0">
-              <div class="cat-card-header" style="height:100px;">
-                <img src="images/formation-vente.webp" alt="Catalogue Commerce">
-              </div>
-              <div class="cat-card-body" style="padding:16px;">
-                <h3 style="font-size:22px !important;font-weight:800 !important;color:#09235d !important;margin:0 0 8px !important;line-height:1.28 !important;">Commerce &amp; Vente</h3>
-                <p style="font-size:13px !important;margin-bottom:10px !important;">Former les équipes commerciales à vendre mieux, plus vite et avec plus de confiance.</p>
-                <ul class="cat-list">
-                  <li>Prospection B2B, négociation &amp; argumentation</li>
-                  <li>Relation client, fidélisation &amp; parcours de vente</li>
-                </ul>
-                <a class="cat-btn" href="pdfs/Catalogue_Thematique_Commerce_Vente_Relation_Client_Sina_Prestige (1).pdf" target="_blank" rel="noopener" style="padding:9px 12px;font-size:12px;">
-                  <span>Télécharger</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Tech & IA -->
-            <article class="cat-card card-linkable" data-card-link="pdfs/Catalogue_Thematique_Projets_IA_Data_UX_Cloud_IT_Sina_Prestige_Style_Commerce (1).pdf" role="link" tabindex="0">
-              <div class="cat-card-header" style="height:100px;">
-                <img src="images/formation-Ia.digi.webp" alt="Catalogue Tech &amp; IA">
-              </div>
-              <div class="cat-card-body" style="padding:16px;">
-                <h3 style="font-size:22px !important;font-weight:800 !important;color:#09235d !important;margin:0 0 8px !important;line-height:1.28 !important;">Projets, IA &amp; Data</h3>
-                <p style="font-size:13px !important;margin-bottom:10px !important;">Piloter les transformations digitales, data et IA avec des méthodes concrètes.</p>
-                <ul class="cat-list">
-                  <li>IA générative, automatisation &amp; productivité</li>
-                  <li>Agilité, data, cloud &amp; UX orientée usage</li>
-                </ul>
-                <a class="cat-btn gold" href="pdfs/Catalogue_Thematique_Projets_IA_Data_UX_Cloud_IT_Sina_Prestige_Style_Commerce (1).pdf" target="_blank" rel="noopener" style="padding:9px 12px;font-size:12px;">
-                  <span>Consulter</span>
-                </a>
-              </div>
-            </article>
-
           </div>
-        </div>
-        <div class="catalogue-mobile-controls" aria-label="Navigation des catalogues">
-          <div class="catalogue-dots">
-            <button class="catalogue-dot is-active" type="button" aria-label="Afficher le catalogue RH" aria-current="true"></button>
-            <button class="catalogue-dot" type="button" aria-label="Afficher le catalogue Commerce"></button>
-            <button class="catalogue-dot" type="button" aria-label="Afficher le catalogue Projets IA et Data"></button>
-          </div>
-          <button class="catalogue-play" type="button" aria-label="Mettre en pause" aria-pressed="false">Ⅱ</button>
-        </div>
-        <div class="catalogues-more-cta">
-          <a class="m-btn dark" href="catalogues-plaquettes.html">Voir plus</a>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+  <div class="sp-wave-sep sp-wave-bg-soft" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+      <path d="M 0 42 C 210 10, 490 64, 790 24 C 1070 -10, 1290 52, 1440 20 L 1440 72 L 0 72 Z" fill="rgba(9, 35, 93, 0.06)"/>
+      <path d="M 0 50 C 260 18, 540 68, 840 32 C 1110 2, 1300 58, 1440 34 L 1440 72 L 0 72 Z" fill="#ffffff"/>
+    </svg>
+  </div>
 
   <!-- SECTION 3 : INGÉNIERIE PÉDAGOGIQUE ASYMÉTRIQUE -->
   <section class="panel-white">
@@ -1964,10 +2243,15 @@
     </div>
   </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+  <div class="sp-wave-sep sp-wave-bg-white" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+      <path d="M 0 14 C 310 62, 620 4, 980 46 C 1210 72, 1340 24, 1440 38 L 1440 72 L 0 72 Z" fill="rgba(245, 181, 27, 0.12)"/>
+      <path d="M 0 28 C 340 68, 660 12, 1020 52 C 1230 74, 1350 32, 1440 44 L 1440 72 L 0 72 Z" fill="#f4f7fc"/>
+    </svg>
+  </div>
 
   <!-- SECTION 4 : MOT DE LA FONDATRICE -->
-  <section class="panel-white">
+  <section class="panel-white sp-band-soft">
     <div class="section-pad">
       <div class="sp-home-section">
         
@@ -1992,51 +2276,64 @@
     </div>
   </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+  <div class="sp-wave-sep sp-wave-bg-soft" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+      <path d="M 0 46 C 240 6, 480 68, 760 22 C 1020 -18, 1250 56, 1440 26 L 1440 72 L 0 72 Z" fill="rgba(9, 35, 93, 0.07)"/>
+      <path d="M 0 54 C 280 18, 520 72, 810 34 C 1060 2, 1270 60, 1440 38 L 1440 72 L 0 72 Z" fill="#ffffff"/>
+    </svg>
+  </div>
 
-  <!-- SECTION 5 : PROCHAINS RENDEZ-VOUS -->
-  <section class="panel-white sp-bg-soft">
+  <!-- SECTION 5 : PROCHAINS RENDEZ-VOUS ET ACTUALITÉS -->
+  <section class="panel-white">
     <div class="section-pad">
       <div class="sp-home-section">
-        <h2 class="domain-title">Nos prochains rendez-vous</h2>
-        <p class="section-subhead">Masterclass, rencontres et événements à venir.</p>
+        <h2 class="domain-title">Nos prochains rendez-vous et actualités</h2>
+        <p class="section-subhead">Retrouvez nos masterclass, nos ateliers et les temps forts de Sina &amp; Prestige.</p>
         <div class="events-grid">
           <article class="event-item-card card-linkable" data-card-link="webinaires-masterclass.html#agenda" role="link" tabindex="0">
             <div>
               <div class="event-header">
                 <div class="event-date-box">
-                  <strong>24</strong>
-                  <span>SEP</span>
+                  <strong>14</strong>
+                  <span>JAN 2027</span>
                 </div>
+                <span class="event-badge">Masterclass IA · MC01</span>
               </div>
-              <h3>Masterclass RH &amp; Intelligence Artificielle</h3>
-              <p style="font-size:13px;color:#475569;margin:8px 0 16px;">Des méthodes opérationnelles et des cas d'usage concrets d'IA appliquée aux Ressources Humaines.</p>
+              <h3>IA et productivité au travail</h3>
+              <p style="font-size:13px;color:#475569;margin:8px 0 16px;">Session en ligne de 3 h 30 pour repérer les usages concrets de l’IA et fiabiliser vos livrables.</p>
             </div>
-            <a class="m-btn gold small" href="webinaires-masterclass.html#agenda">M'inscrire</a>
+            <a class="m-btn gold small" href="webinaires-masterclass.html#agenda">Voir l’agenda 2027</a>
           </article>
 
-          <article class="event-item-card card-linkable" data-card-link="webinaires-masterclass.html#agenda" role="link" tabindex="0">
+          <article class="event-item-card card-linkable" data-card-link="webinaires-masterclass.html#calendrier-complet" role="link" tabindex="0">
             <div>
               <div class="event-header">
                 <div class="event-date-box" style="background:#1e3a8a;">
-                  <strong>28</strong>
-                  <span>SEP</span>
+                  <strong>21</strong>
+                  <span>JAN 2027</span>
                 </div>
+                <span class="event-badge">Atelier pratique · MC13</span>
               </div>
-              <h3>Egypt Business Forum au Sénat</h3>
-              <p style="font-size:13px;color:#475569;margin:8px 0 16px;">Rencontre et échanges réseau sur les opportunités de coopération internationale et de développement.</p>
+              <h3>Créer et tester un assistant IA métier</h3>
+              <p style="font-size:13px;color:#475569;margin:8px 0 16px;">Journée pratique (7 h en ligne) pour concevoir un assistant IA fiable adapté à vos missions.</p>
             </div>
-            <a class="m-btn dark small" href="webinaires-masterclass.html#agenda">Découvrir</a>
+            <a class="m-btn dark small" href="formations.html?formation=MC13">S’inscrire à la session</a>
           </article>
         </div>
+        <p style="text-align:center;margin:18px 0 0;font-size:13px;color:#475569;">Retours d’événements passés (atelier France Travail aux Mureaux) disponibles dans <a href="actualites.html#france-travail-les-mureaux" style="color:#09235d;font-weight:700;">Actualités &amp; temps forts</a>.</p>
       </div>
     </div>
   </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+  <div class="sp-wave-sep sp-wave-bg-white" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+      <path d="M 0 22 C 190 58, 410 8, 710 42 C 990 72, 1220 12, 1440 44 L 1440 72 L 0 72 Z" fill="rgba(56, 189, 248, 0.14)"/>
+      <path d="M 0 34 C 220 64, 460 18, 760 50 C 1020 76, 1240 24, 1440 50 L 1440 72 L 0 72 Z" fill="#f4f7fc"/>
+    </svg>
+  </div>
 
   <!-- SECTION 6 : ILS CONSTRUISENT AVEC NOUS -->
-  <section class="panel-white">
+  <section class="panel-white sp-band-soft">
     <div class="section-pad">
       <div class="sp-home-section">
         
@@ -2059,7 +2356,7 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             </div>
             <h3>Écoles &amp; CFA</h3>
-            <small>Partenariats à confirmer</small>
+            <small>Partenariats académiques &amp; insertion</small>
           </article>
 
           <article class="partner-card-item">
@@ -2083,7 +2380,7 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </div>
             <h3>International</h3>
-            <small>International : projets à confirmer</small>
+            <small>France, Europe &amp; coopération</small>
           </article>
 
           <article class="partner-card-item">
@@ -2101,7 +2398,12 @@
     </div>
   </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+  <div class="sp-wave-sep sp-wave-bg-soft" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+      <path d="M 0 38 C 330 4, 610 66, 950 18 C 1180 -12, 1340 42, 1440 16 L 1440 72 L 0 72 Z" fill="rgba(9, 35, 93, 0.08)"/>
+      <path d="M 0 48 C 360 18, 650 72, 990 30 C 1200 6, 1350 48, 1440 28 L 1440 72 L 0 72 Z" fill="#ffffff"/>
+    </svg>
+  </div>
 
   <!-- SECTION 7 : REJOIGNEZ NOTRE RÉSEAU -->
   <section class="panel-white">
@@ -2116,7 +2418,12 @@
     </div>
   </section>
 
-  <div class="section-separator-20" aria-hidden="true"></div>
+  <div class="sp-wave-sep sp-wave-bg-white" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+      <path d="M 0 24 C 290 66, 590 6, 930 46 C 1170 72, 1330 16, 1440 32 L 1440 72 L 0 72 Z" fill="rgba(9, 35, 93, 0.2)"/>
+      <path d="M 0 38 C 310 72, 620 18, 960 52 C 1190 74, 1340 26, 1440 42 L 1440 72 L 0 72 Z" fill="#06183b"/>
+    </svg>
+  </div>
 
   <!-- SECTION 8 : SUIVEZ LA VIE DE SINA & PRESTIGE -->
   <section class="panel-white sp-bg-soft social-follow-section">
@@ -2158,12 +2465,19 @@
   </section>
 </main>
 
+<div class="sp-wave-sep sp-wave-bg-navy" aria-hidden="true" style="background: linear-gradient(135deg, #06183b 0%, #09235d 100%);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M 0 32 C 280 4, 580 54, 920 20 C 1160 -2, 1320 42, 1440 22 L 1440 60 L 0 60 Z" fill="rgba(245, 181, 27, 0.12)"/>
+    <path d="M 0 40 C 310 14, 620 58, 960 28 C 1180 10, 1330 46, 1440 30 L 1440 60 L 0 60 Z" fill="#09235d"/>
+  </svg>
+</div>
+
 <footer class="site-footer-unified" role="contentinfo">
   <div class="site-footer-grid">
     <div class="site-footer-brand">
       <a href="index.html">
-        <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.webp" alt="Sina &amp; Prestige">
-        <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING</small></span>
+        <img src="images/logo.png" alt="Sina &amp; Prestige">
+        <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
       </a>
       <p>Sina &amp; Prestige - Alfred HR Consulting</p>
       <p>Organisme de formation certifié Qualiopi.</p>
@@ -2234,58 +2548,7 @@
     });
   });
 </script>
-<script>
-  (function() {
-    var track = document.querySelector('.cat-asymmetric-wrapper');
-    var controls = document.querySelector('.catalogue-mobile-controls');
-    if (!track || !controls) return;
-    var slides = Array.from(track.querySelectorAll('.cat-card-featured, .cat-secondary-stack .cat-card'));
-    var dots = Array.from(controls.querySelectorAll('.catalogue-dot'));
-    var playButton = controls.querySelector('.catalogue-play');
-    var timer = null;
-    var isMobile = function() { return window.matchMedia('(max-width: 640px)').matches; };
-    var setActive = function(index) {
-      dots.forEach(function(dot, dotIndex) {
-        var active = dotIndex === index;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-current', active ? 'true' : 'false');
-      });
-    };
-    var currentIndex = function() {
-      var center = track.scrollLeft + track.clientWidth / 2;
-      return slides.reduce(function(best, slide, index) {
-        return Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center) < Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - center) ? index : best;
-      }, 0);
-    };
-    var goTo = function(index) {
-      var nextIndex = (index + slides.length) % slides.length;
-      track.scrollTo({left: slides[nextIndex].offsetLeft - track.offsetLeft, behavior: 'smooth'});
-      setActive(nextIndex);
-    };
-    var stop = function() {
-      window.clearInterval(timer);
-      timer = null;
-      playButton.textContent = '▶';
-      playButton.setAttribute('aria-label', 'Lire automatiquement');
-      playButton.setAttribute('aria-pressed', 'true');
-    };
-    var start = function() {
-      stop();
-      if (!isMobile() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      playButton.textContent = 'Ⅱ';
-      playButton.setAttribute('aria-label', 'Mettre en pause');
-      playButton.setAttribute('aria-pressed', 'false');
-      timer = window.setInterval(function() { goTo(currentIndex() + 1); }, 4500);
-    };
-    dots.forEach(function(dot, index) { dot.addEventListener('click', function() { goTo(index); start(); }); });
-    playButton.addEventListener('click', function() { timer ? stop() : start(); });
-    track.addEventListener('scroll', function() { if (isMobile()) setActive(currentIndex()); }, {passive: true});
-    track.addEventListener('touchstart', stop, {passive: true});
-    track.addEventListener('touchend', function() { if (isMobile() && playButton.getAttribute('aria-pressed') === 'false') start(); }, {passive: true});
-    window.addEventListener('resize', function() { if (isMobile()) start(); else stop(); });
-    start();
-  }());
-</script>
+<script src="js/catalogues-fan-3d.js?v=20261204-v1"></script>
 <script>
   (function () {
     var player = document.querySelector('.featured-video-player');
@@ -2304,9 +2567,14 @@
     video.addEventListener('ended', function () { cover.hidden = false; });
   }());
 </script>
-<script src="js/site-data.js?v=20260920-v2"></script>
+<script src="js/site-data.js?v=20261221-v3"></script>
 <script src="js/refonte-master.js?v=20260920-v2"></script>
-<script src="js/maquette-pages.js?v=20260920-v2"></script>
-<script src="js/global-rh-nav.js?v=20260920-v2"></script>
+<script src="js/maquette-pages.js?v=20261221-v8"></script>
+<script src="js/global-rh-nav.js?v=20261221-v14"></script>
+<script src="js/hero-robot-led.js?v=20261221-v25"></script>
+<!-- Three.js temporairement mis en pause pendant les ajustements UI (décommenter pour réactiver)
+<script src="js/vendor/three-studio.min.js?v=20261204-v1"></script>
+<script src="js/hero-atelier-3d.js?v=20261204-v9"></script>
+-->
 </body>
 </html>

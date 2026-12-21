@@ -29,11 +29,7 @@
 .accompagnement-page .hero-btn2{margin-left:8px;background:transparent;color:#fff}
 .accompagnement-page .hero-right{display:none}
 .accompagnement-page .hero-gradient{display:none}
-.accompagnement-page .content{width:min(1280px,calc(100% - 76px));margin:auto}
-.accompagnement-page .site-head-global{height:76px}
-.accompagnement-page .site-head-global .site-nav{width:min(1280px,calc(100% - 76px));margin:0 auto}
-.accompagnement-page .content{width:min(1940px,calc(100% - 72px))}
-.accompagnement-page .site-head-global .site-nav{width:min(1940px,calc(100% - 72px))}
+.accompagnement-page .content{width:min(1940px,calc(100% - 72px));margin:auto}
 .accompagnement-page .hero{min-height:430px}
 .accompagnement-page .hero-right{min-height:430px}
 .accompagnement-page .hero>div:first-child{width:min(720px,45%);margin-left:max(36px,calc((100vw - 1940px)/2 + 36px))}
@@ -64,7 +60,7 @@
 .accompagnement-page .cta-section a{display:inline-flex;min-height:42px;align-items:center;padding:10px 18px;margin:0 4px;border-radius:6px;border:1px solid #f5b51b;background:#f5b51b;color:#07183d;font-weight:800;text-decoration:none}
 .accompagnement-page .cta-section a+a{border-color:#fff;background:transparent;color:#fff}
 @media(max-width:900px){.accompagnement-page .hero{min-height:520px;background-position:65% center;background-image:linear-gradient(90deg,rgba(3,19,51,.98) 0%,rgba(3,19,51,.9) 48%,rgba(3,19,51,.5) 100%),url('../images/herorh.webp')}.accompagnement-page .hero>div:first-child{width:calc(100% - 48px);margin:0 24px;padding:42px 0}.accompagnement-page .hero h1{font-size:34px}.accompagnement-page .offers-grid{grid-template-columns:repeat(2,1fr)}.accompagnement-page .diagnostic-steps{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.accompagnement-page .site-head-global{height:68px}.accompagnement-page .site-head-global .site-nav{width:calc(100% - 28px)}.accompagnement-page .content{width:calc(100% - 28px)}.accompagnement-page .section{padding:38px 0}.accompagnement-page .section h2{font-size:24px}.accompagnement-page .hero>div:first-child{width:calc(100% - 28px);margin:0 14px}.accompagnement-page .hero h1{font-size:30px}.accompagnement-page .hero-btn,.accompagnement-page .hero-btn2{width:auto;padding:10px 12px;font-size:12px}.accompagnement-page .offers-grid,.accompagnement-page .benefits{grid-template-columns:1fr}.accompagnement-page .diagnostic-process{padding:18px 12px}.accompagnement-page .diagnostic-steps{grid-template-columns:repeat(2,1fr)}.accompagnement-page .cta-section{padding:28px 18px}.accompagnement-page .cta-section a{margin:4px 0}}
+@media(max-width:600px){.accompagnement-page .content{width:calc(100% - 28px)}.accompagnement-page .section{padding:38px 0}.accompagnement-page .section h2{font-size:24px}.accompagnement-page .hero>div:first-child{width:calc(100% - 28px);margin:0 14px}.accompagnement-page .hero h1{font-size:30px}.accompagnement-page .hero-btn,.accompagnement-page .hero-btn2{width:auto;padding:10px 12px;font-size:12px}.accompagnement-page .offers-grid,.accompagnement-page .benefits{grid-template-columns:1fr}.accompagnement-page .diagnostic-process{padding:18px 12px}.accompagnement-page .diagnostic-steps{grid-template-columns:repeat(2,1fr)}.accompagnement-page .cta-section{padding:28px 18px}.accompagnement-page .cta-section a{margin:4px 0}}
 .sp-home-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .sp-video-card{overflow:hidden;padding:0}
 .sp-video-card video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#10283b}

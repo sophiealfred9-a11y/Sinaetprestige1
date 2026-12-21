@@ -307,7 +307,7 @@
 
 .cal-weekdays {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   background: #071b46;
   color: #ffffff;
   text-align: center;
@@ -318,6 +318,7 @@
 .cal-weekday {
   padding: 10px 2px;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 0;
 }
 .cal-weekday:last-child {
   border-right: none;
@@ -328,7 +329,7 @@
 
 .cal-days-matrix {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   background: #e5ebf2;
   gap: 1px;
 }
@@ -336,6 +337,8 @@
 .cal-cell {
   background: #ffffff;
   min-height: 96px;
+  min-width: 0;
+  overflow: hidden;
   padding: 6px 5px;
   display: flex;
   flex-direction: column;

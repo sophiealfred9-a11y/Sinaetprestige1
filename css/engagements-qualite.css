@@ -1,0 +1,36 @@
+#sina-engagement{--navy:#10254c;--body:#2a3d54;--cream:#f8f6f0;--gold:#eab648;--muted:#4b5e74;--line:#e1e6ed;--blue:#eff4f9;background:var(--cream);padding:36px 26px 52px;color:var(--body);font:16px/1.6 Inter,Arial,sans-serif}
+#sina-engagement *{box-sizing:border-box}
+#sina-engagement>section{width:min(100%,1400px);margin:0 auto}
+#sina-engagement>section+section{margin-top:32px}
+#sina-engagement h2,#sina-engagement h3{color:var(--navy);line-height:1.2}
+#sina-engagement h2{font-size:clamp(1.4rem,3vw,1.8rem);margin:0 0 18px;font-weight:720}
+#sina-engagement h3{font-size:1.08rem;margin:0 0 8px;font-weight:690}
+#sina-engagement p{margin:0;font-size:inherit;color:inherit;line-height:1.6}
+#sina-engagement .engagement-hero{display:grid;grid-template-columns:1.08fr 1fr;border-radius:16px;overflow:hidden;background:var(--navy);color:white}
+#sina-engagement .engagement-hero>div{padding:36px 38px;align-self:center}
+#sina-engagement .engagement-hero h2{color:white;font-size:clamp(2rem,4vw,3rem);margin:0 0 16px}
+#sina-engagement .engagement-hero img{display:block;width:100%;height:100%;min-height:290px;object-fit:cover}
+#sina-engagement .engagement-hero nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#sina-engagement .grid{display:grid;gap:16px}
+#sina-engagement .four{grid-template-columns:repeat(4,minmax(0,1fr))}
+#sina-engagement .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#sina-engagement .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sina-engagement .value,#sina-engagement .card,#sina-engagement .resource{background:#fff;border:1px solid var(--line);border-radius:13px}
+#sina-engagement .value,#sina-engagement .card{padding:18px 20px}
+#sina-engagement .card{display:flex;flex-direction:column;align-items:flex-start}
+#sina-engagement .card p{margin-bottom:16px}
+#sina-engagement .card .action{margin-top:auto}
+#sina-engagement .rse{background:var(--blue);border-radius:14px;padding:24px}
+#sina-engagement .rse h2{margin:0 0 15px}
+#sina-engagement .rse article{padding:0 12px 0 0}
+#sina-engagement .resource{overflow:hidden;display:grid;grid-template-columns:36% 1fr}
+#sina-engagement .resource img{width:100%;height:100%;min-height:155px;object-fit:cover}
+#sina-engagement .resource>div{padding:17px 18px}
+#sina-engagement .resource p{margin-bottom:14px}
+#sina-engagement a.action{display:inline-flex;align-items:center;min-height:38px;padding:7px 12px;border-radius:6px;background:var(--navy);color:#fff;font-size:.88rem;font-weight:700;text-decoration:none}
+#sina-engagement a.action.gold{background:var(--gold);color:var(--navy)}
+#sina-engagement a.action.light{background:transparent;border:1px solid #d6e0ef}
+#sina-engagement :focus-visible{outline:3px solid #3974ac;outline-offset:3px}
+#sina-engagement #documents{scroll-margin-top:96px}
+@media(max-width:900px){#sina-engagement .four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:670px){#sina-engagement{padding:18px 14px}#sina-engagement .engagement-hero,#sina-engagement .three,#sina-engagement .two,#sina-engagement .four{grid-template-columns:1fr}#sina-engagement .engagement-hero>div{padding:20px}#sina-engagement .engagement-hero img{height:210px;min-height:0}#sina-engagement .rse article{padding-bottom:8px}}

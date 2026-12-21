@@ -128,7 +128,7 @@ RewriteRule ^qualite/?$ /qualite-accessibilite.html [R=301,L]
 RewriteRule ^qualite-accessibilite/?$ /qualite-accessibilite.html [R=301,L]
 RewriteRule ^temoignages/?$ /presse.html [R=301,L]
 RewriteRule ^presse/?$ /presse.html [R=301,L]
-RewriteRule ^articles/?$ /articles.html [R=301,L]
+RewriteRule ^articles(\.html)?/?$ /actualites.html [R=301,L]
 RewriteRule ^contact/?$ /contact.html [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
