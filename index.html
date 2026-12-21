@@ -13,18 +13,18 @@
   <meta property="og:title" content="Sina &amp; Prestige Formations | Formations Certifiées Qualiopi, Recrutement &amp; RH">
   <meta property="og:description" content="Organisme de formation certifié Qualiopi, Sina &amp; Prestige accompagne entreprises, prescripteurs et actifs : formations IA, RH, management, recrutement et employabilité.">
   <meta property="og:url" content="https://sinaetprestige.fr/">
-  <meta property="og:image" content="https://sinaetprestige.fr/images/logo.png?v=20261221-v18">
+  <meta property="og:image" content="https://sinaetprestige.fr/images/logo.png?v=20261221-v19">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sina &amp; Prestige Formations | Formations Certifiées Qualiopi, Recrutement &amp; RH">
   <meta name="twitter:description" content="Organisme de formation certifié Qualiopi, Sina &amp; Prestige accompagne entreprises, prescripteurs et actifs : formations IA, RH, management, recrutement et employabilité.">
-  <meta name="twitter:image" content="https://sinaetprestige.fr/images/logo.png?v=20261221-v18">
-  <link rel="icon" type="image/png" href="images/logo.png?v=20261221-v18">
-  <link rel="stylesheet" href="css/site-redesign.css?v=20261221-v18">
-  <link rel="stylesheet" href="css/recrutement-page.css?v=20261221-v18">
-  <link rel="stylesheet" href="css/maquette-formations-calendrier.css?v=20261221-v18">
-  <link rel="stylesheet" href="css/hero-final.css?v=20261221-v18">
-  <link rel="stylesheet" href="css/refonte-master.css?v=20261221-v18">
-  <link rel="stylesheet" href="css/hero-atelier-3d.css?v=20261221-v18">
+  <meta name="twitter:image" content="https://sinaetprestige.fr/images/logo.png?v=20261221-v19">
+  <link rel="icon" type="image/png" href="images/logo.png?v=20261221-v19">
+  <link rel="stylesheet" href="css/site-redesign.css?v=20261221-v19">
+  <link rel="stylesheet" href="css/recrutement-page.css?v=20261221-v19">
+  <link rel="stylesheet" href="css/maquette-formations-calendrier.css?v=20261221-v19">
+  <link rel="stylesheet" href="css/hero-final.css?v=20261221-v19">
+  <link rel="stylesheet" href="css/refonte-master.css?v=20261221-v19">
+  <link rel="stylesheet" href="css/hero-atelier-3d.css?v=20261221-v19">
   <style>
     :root {
       --sp-blue-dark: #09235d;
@@ -1562,36 +1562,145 @@
     }
 
     .partner-ecosystem-carousel {
-      overflow: hidden;
-      margin-top: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 28px;
       position: relative;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    }
+    .partner-ecosystem-carousel::-webkit-scrollbar {
+      display: none;
     }
     .partner-ecosystem-grid {
       display: flex;
+      align-items: center;
       width: max-content;
-      gap: 16px;
+      gap: 44px;
       margin-top: 0;
-      animation: partner-carousel 28s linear infinite;
+      padding: 12px 4px;
+      animation: partner-carousel 42s linear infinite;
     }
     .partner-ecosystem-carousel:hover .partner-ecosystem-grid,
-    .partner-ecosystem-carousel:focus-within .partner-ecosystem-grid {
+    .partner-ecosystem-carousel:focus-within .partner-ecosystem-grid,
+    .partner-ecosystem-carousel.is-paused .partner-ecosystem-grid {
       animation-play-state: paused;
     }
     .partner-card-item {
-      flex: 0 0 210px;
-      min-height: 150px;
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-height: 0 !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      padding: 4px 6px !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none !important;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      opacity: 0.94;
+    }
+    .partner-card-item:hover {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+    .partner-card-item h3,
+    .partner-card-item small {
+      display: none !important;
+    }
+    .partner-logo-box {
+      width: auto;
+      height: 62px;
+      max-width: 180px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent !important;
+    }
+    .partner-logo-box img {
+      max-width: 168px;
+      max-height: 60px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+      filter: contrast(1.06) brightness(1.04);
+    }
+    .partner-logo-text {
+      font: 800 1.25rem/1 Inter, Arial, sans-serif;
+      color: #09235d;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    @media (max-width: 550px) {
+      .partner-ecosystem-grid {
+        gap: 28px;
+      }
+      .partner-card-item {
+        flex: 0 0 auto !important;
+        min-height: 0 !important;
+        padding: 2px 4px !important;
+      }
+      .partner-logo-box {
+        height: 46px;
+        max-width: 135px;
+      }
+      .partner-logo-box img {
+        max-height: 44px;
+        max-width: 130px;
+      }
+    }
+    .partner-cats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .partner-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #dbe5f1;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #09235d;
+    }
+    .partner-cat-pill small {
+      font-weight: 500;
+      color: #64748b;
+    }
+    .partner-carousel-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .partner-pause-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #09235d;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
     @keyframes partner-carousel {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
-    }
-    @media (max-width: 550px) {
-      .partner-ecosystem-grid {
-        gap: 12px;
-      }
-      .partner-card-item {
-        flex-basis: 185px;
-      }
     }
     @media (prefers-reduced-motion: reduce) {
       .partner-ecosystem-grid {
@@ -1648,6 +1757,8 @@
     }
     .social-ico.linkedin { color: #7dd3fc; }
     .social-ico.instagram { color: #fbcfe8; }
+    .social-ico.facebook { color: #93c5fd; }
+    .social-ico.google { color: #fde047; }
     .social-ico.video { color: #ff6b6b; }
     .social-ico.news { color: #ffffff; }
 
@@ -1686,8 +1797,8 @@
     @media (max-width: 550px) {
       .social-channels-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
         margin-top: 16px;
       }
       .social-channel-card {
@@ -1718,11 +1829,11 @@
     }
 
 </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css?v=20261221-v18">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css?v=20261221-v18">
-  <link rel="stylesheet" href="css/global-rh-nav.css?v=20261221-v18">
-  <link rel="stylesheet" href="css/catalogues-fan-3d.css?v=20261221-v18">
-  <link rel="stylesheet" href="css/hero-robot-led.css?v=20261221-v18">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css?v=20261221-v19">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css?v=20261221-v19">
+  <link rel="stylesheet" href="css/global-rh-nav.css?v=20261221-v19">
+  <link rel="stylesheet" href="css/catalogues-fan-3d.css?v=20261221-v19">
+  <link rel="stylesheet" href="css/hero-robot-led.css?v=20261221-v19">
 </head>
 <body class="maquette-page">
 <div id="spPageLoader" class="sp-page-loader" aria-hidden="true">
@@ -1739,7 +1850,7 @@
 <header class="site-head site-head-global">
   <nav class="site-nav has-detached-cta has-mobile-search" aria-label="Navigation principale">
     <a class="brand" href="index.html" aria-label="Sina &amp; Prestige - Accueil">
-      <img src="images/logo.png?v=20261221-v18" alt="Sina &amp; Prestige">
+      <img src="images/logo.png?v=20261221-v19" alt="Sina &amp; Prestige">
       <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
     </a>
     <div class="nav-links" id="globalMenu">
@@ -1755,6 +1866,20 @@
       </div>
       <a href="formations.html">Formations</a>
       <a href="a-propos.html">À propos</a>
+      <div class="resources-menu">
+        <a href="ressources.html" class="resources-link" aria-haspopup="true" aria-expanded="false">Ressources <span aria-hidden="true">⌄</span></a>
+        <div class="resources-dropdown" role="menu">
+          <a href="ressources.html" role="menuitem">Toutes les ressources</a>
+          <a href="catalogues-plaquettes.html" role="menuitem">Catalogues &amp; plaquettes</a>
+          <a href="actualites.html" role="menuitem">Actualités, articles &amp; tribunes</a>
+          <a href="veille-rh-juridique.html" role="menuitem">Veille RH &amp; juridique</a>
+          <a href="webinaires-masterclass.html" role="menuitem">Webinaires &amp; Masterclass</a>
+          <a href="videos.html" role="menuitem">Vidéos</a>
+          <a href="presse.html" role="menuitem">Presse &amp; médias</a>
+          <a href="financements.html" role="menuitem">Financements</a>
+          <a href="international.html" role="menuitem">International</a>
+        </div>
+      </div>
       <div class="sp-nav-search" role="search">
         <form class="sp-nav-search-form" action="#" novalidate>
           <i class="fa-solid fa-magnifying-glass sp-nav-search-ico" aria-hidden="true"></i>
@@ -1859,10 +1984,10 @@
         <div class="hero-robot-led-scene" aria-label="SinaBot complet présentant les actualités Sina &amp; Prestige sur l'afficheur LED">
           <div class="sinabot-wrap" id="sinabotInteractive" role="button" tabindex="0" title="Cliquer pour faire interagir SinaBot et changer de message" aria-label="SinaBot 3D complet animé — cliquer pour changer le message du tableau LED">
             <div class="sinabot-hero-rig sinabot-desktop-rig">
-              <img class="sinabot-layer sinabot-layer-base" src="images/hero-sinabot-base.webp?v=20261221-v18" alt="SinaBot 3D debout présentant les actualités Sina &amp; Prestige" width="609" height="911">
-              <img class="sinabot-layer sinabot-layer-arm-r" src="images/hero-sinabot-arm-r.webp?v=20261221-v18" alt="" aria-hidden="true" width="609" height="911">
+              <img class="sinabot-layer sinabot-layer-base" src="images/hero-sinabot-base.webp?v=20261221-v19" alt="SinaBot 3D debout présentant les actualités Sina &amp; Prestige" width="609" height="911">
+              <img class="sinabot-layer sinabot-layer-arm-r" src="images/hero-sinabot-arm-r.webp?v=20261221-v19" alt="" aria-hidden="true" width="609" height="911">
               <div class="sinabot-head-layer">
-                <img class="sinabot-layer sinabot-layer-head" src="images/hero-sinabot-head.webp?v=20261221-v18" alt="" aria-hidden="true" width="609" height="911">
+                <img class="sinabot-layer sinabot-layer-head" src="images/hero-sinabot-head.webp?v=20261221-v19" alt="" aria-hidden="true" width="609" height="911">
                 <svg class="sinabot-live-face" viewBox="0 0 609 911" aria-hidden="true">
                   <defs>
                     <radialGradient id="spHeroEyeGrad" cx="42%" cy="38%" r="65%">
@@ -1903,7 +2028,7 @@
 
             <!-- Version Mobile : SinaBot 3D qui tient simplement la carte LED -->
             <div class="sinabot-mobile-rig">
-              <img class="sinabot-mobile-img" src="images/hero-sinabot-3d.webp?v=20261221-v18" alt="SinaBot 3D tenant l'afficheur LED Sina &amp; Prestige" width="637" height="783">
+              <img class="sinabot-mobile-img" src="images/hero-sinabot-3d.webp?v=20261221-v19" alt="SinaBot 3D tenant l'afficheur LED Sina &amp; Prestige" width="637" height="783">
               <svg class="sinabot-live-face" viewBox="0 0 637 783" aria-hidden="true">
                 <defs>
                   <radialGradient id="spHeroEyeGradMob" cx="42%" cy="38%" r="65%">
@@ -1989,7 +2114,7 @@
               </ul>
             </div>
             <div class="sp-exp-bot-scene">
-              <img src="images/exp-bot-former.webp?v=20261221-v18" alt="SinaBot professeur présentant les formations sur tableau numérique">
+              <img src="images/exp-bot-former.webp?v=20261221-v19" alt="SinaBot professeur présentant les formations sur tableau numérique">
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;width:100%;">
               <a class="m-btn gold" href="formations.html" style="flex:1;min-width:160px;text-align:center;justify-content:center;">Voir les prochaines sessions</a>
@@ -2010,7 +2135,7 @@
                 </ul>
               </div>
               <div class="sp-exp-bot-scene">
-                <img src="images/exp-bot-recruter.webp?v=20261221-v18" alt="SinaBot examinant des profils candidats avec une loupe">
+                <img src="images/exp-bot-recruter.webp?v=20261221-v19" alt="SinaBot examinant des profils candidats avec une loupe">
               </div>
               <a class="m-btn dark small" href="recrutement.html">Recruter un profil</a>
             </article>
@@ -2026,7 +2151,7 @@
                 </ul>
               </div>
               <div class="sp-exp-bot-scene">
-                <img src="images/exp-bot-accompagner.webp?v=20261221-v18" alt="SinaBot tenant une boussole devant une feuille de route">
+                <img src="images/exp-bot-accompagner.webp?v=20261221-v19" alt="SinaBot tenant une boussole devant une feuille de route">
               </div>
               <a class="m-btn dark small" href="accompagnement-rh.html">Mon projet</a>
             </article>
@@ -2042,7 +2167,7 @@
                 </ul>
               </div>
               <div class="sp-exp-bot-scene">
-                <img src="images/exp-bot-reseau.webp?v=20261221-v18" alt="SinaBot reliant les membres du réseau Sina &amp; Prestige">
+                <img src="images/exp-bot-reseau.webp?v=20261221-v19" alt="SinaBot reliant les membres du réseau Sina &amp; Prestige">
               </div>
               <a class="m-btn gold small" href="recrutement.html#reseau">Rejoindre</a>
             </article>
@@ -2066,7 +2191,7 @@
       <div class="sp-home-section">
         <div class="featured-video-wrap">
           <div class="featured-video-player">
-            <video controls playsinline preload="metadata" poster="images/video-onboarding-poster.webp?v=20261221-v18">
+            <video controls playsinline preload="metadata" poster="images/video-onboarding-poster.webp?v=20261221-v19">
               <source src="videos/01_Bienvenue_Onboarding.mp4" type="video/mp4">
               Votre navigateur ne prend pas en charge la lecture vidéo.
             </video>
@@ -2257,7 +2382,7 @@
         
         <div class="apple-quote-container">
           <div class="apple-quote-portrait">
-            <img src="images/fondatrice-officielle.webp?v=20261221-v18" alt="Varvara Alfred — Fondatrice &amp; CEO Sina &amp; Prestige">
+            <img src="images/fondatrice-officielle.webp?v=20261221-v19" alt="Varvara Alfred — Fondatrice &amp; CEO Sina &amp; Prestige">
           </div>
           <div class="apple-quote-content">
             <span class="apple-quote-kicker">MOT DE LA FONDATRICE</span>
@@ -2333,65 +2458,61 @@
   </div>
 
   <!-- SECTION 6 : ILS CONSTRUISENT AVEC NOUS -->
-  <section class="panel-white sp-band-soft">
+  <section class="panel-white sp-band-soft" id="ils-construisent-avec-nous">
     <div class="section-pad">
       <div class="sp-home-section">
         
         <h2 class="domain-title">Ils construisent avec nous</h2>
-        <p class="section-subhead">Sina &amp; Prestige collabore avec un écosystème de partenaires de confiance.</p>
+        <p class="section-subhead">Sina &amp; Prestige collabore avec un écosystème de partenaires, écoles, acteurs de l’emploi et certifications de confiance.</p>
 
-        <div class="partner-ecosystem-carousel" aria-label="Nos partenaires et publics">
-          <div class="partner-ecosystem-grid">
-          
-          <article class="partner-card-item">
-            <div class="partner-ico-wrap">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>
-            </div>
-            <h3>Entreprises</h3>
-            <small>Grands groupes &amp; PME</small>
-          </article>
+        <div class="partner-cats-strip" aria-label="Catégories de partenaires">
+          <span class="partner-cat-pill">Entreprises <small>· Grands groupes &amp; PME</small></span>
+          <span class="partner-cat-pill">Écoles &amp; CFA <small>· Académique &amp; insertion</small></span>
+          <span class="partner-cat-pill">Institutions <small>· Acteurs territoriaux</small></span>
+          <span class="partner-cat-pill">France Travail <small>· Emploi</small></span>
+          <span class="partner-cat-pill">International <small>· Coopérations</small></span>
+          <span class="partner-cat-pill">Consultants <small>· Experts indépendants</small></span>
+        </div>
 
-          <article class="partner-card-item">
-            <div class="partner-ico-wrap">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </div>
-            <h3>Écoles &amp; CFA</h3>
-            <small>Partenariats académiques &amp; insertion</small>
-          </article>
-
-          <article class="partner-card-item">
-            <div class="partner-ico-wrap">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l10 5H2z"/></svg>
-            </div>
-            <h3>Institutions</h3>
-            <small>Acteurs territoriaux</small>
-          </article>
-
-          <article class="partner-card-item">
-            <div class="partner-ico-wrap">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <h3>France Travail</h3>
-            <small>Insertion &amp; emploi</small>
-          </article>
-
-          <article class="partner-card-item">
-            <div class="partner-ico-wrap">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <h3>International</h3>
-            <small>France, Europe &amp; coopération</small>
-          </article>
-
-          <article class="partner-card-item">
-            <div class="partner-ico-wrap">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09235d" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            </div>
-            <h3>Consultants</h3>
-            <small>Experts indépendants</small>
-          </article>
-
+        <div class="partner-ecosystem-carousel" id="homePartnerCarousel" aria-label="Carrousel des logos clients, partenaires et écosystème">
+          <div class="partner-ecosystem-grid" id="homePartnerTrack">
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Uniformation" src="images/partenaires/logo-01.png" loading="lazy"></span><h3>Uniformation</h3><small>Référencement OPCO</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="France Travail" src="images/partenaires/logo-02.png" loading="lazy"></span><h3>France Travail</h3><small>Atelier réalisé aux Mureaux</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="MELELABS" src="images/partenaires/logo-03.png" loading="lazy"></span><h3>MELELABS</h3><small>Écosystème numérique</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="KBM Agency" src="images/partenaires/logo-04.png" loading="lazy"></span><h3>KBM Agency</h3><small>Agence de Kenza Ben Mansour</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="HUBERGO" src="images/partenaires/logo-05.png" loading="lazy"></span><h3>HUBERGO</h3><small>Immobilier · avec Zaid</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="HETIC" src="images/partenaires/logo-06.png" loading="lazy"></span><h3>HETIC</h3><small>Coopération académique · numérique</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="EEMCI" src="images/partenaires/logo-07.png" loading="lazy"></span><h3>EEMCI</h3><small>Coopération académique · Maroc</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Mission Locale Normandie" src="images/partenaires/logo-08.png" loading="lazy"></span><h3>Mission Locale Normandie</h3><small>Formation réalisée · IA responsable</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Mission Locale d’Elbeuf" src="images/partenaires/logo-09.png" loading="lazy"></span><h3>Mission Locale d’Elbeuf</h3><small>Initiation à l’IA responsable</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="CFA Greta Sud" src="images/partenaires/logo-10.png" loading="lazy"></span><h3>CFA Greta Sud</h3><small>Formation réalisée · CV &amp; recrutement</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="BAHY" src="images/partenaires/logo-11.png" loading="lazy"></span><h3>BAHY</h3><small>Référence de formation</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Revue Fiduciaire" src="images/partenaires/logo-12.png" loading="lazy"></span><h3>Revue Fiduciaire</h3><small>Référence de formation</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Pioneura Partners" src="images/partenaires/logo-13.png" loading="lazy"></span><h3>Pioneura Partners</h3><small>Réseau d’experts · adoption IA</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="ezacae" src="images/partenaires/logo-14.png" loading="lazy"></span><h3>ezacae</h3><small>Réseau d’experts · déploiement IA</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Unexsens" src="images/partenaires/logo-15.png" loading="lazy"></span><h3>Unexsens</h3><small>Réseau d’experts · recrutement RH</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="10 000 Codeurs" src="images/partenaires/logo-16.png" loading="lazy"></span><h3>10 000 Codeurs</h3><small>Réseau d’experts · numérique</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Association FOVIA" src="images/partenaires/logo-17.png" loading="lazy"></span><h3>Association FOVIA</h3><small>Écosystème associatif</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Agefiph" src="images/partenaires/logo-18.png" loading="lazy"></span><h3>Agefiph</h3><small>Inclusion et handicap</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Région Île-de-France" src="images/partenaires/logo-19.png" loading="lazy"></span><h3>Région Île-de-France</h3><small>Écosystème territorial</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Ville des Mureaux" src="images/partenaires/logo-20.png" loading="lazy"></span><h3>Ville des Mureaux</h3><small>Territoire de l’atelier emploi</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Évreux Portes de Normandie" src="images/partenaires/logo-21.png" loading="lazy"></span><h3>Évreux Portes de Normandie</h3><small>Écosystème territorial</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="RH Magazine" src="images/partenaires/logo-22.png" loading="lazy"></span><h3>RH Magazine</h3><small>Tribune et publication</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Le Journal des Entreprises" src="images/partenaires/logo-23.png" loading="lazy"></span><h3>Le Journal des Entreprises</h3><small>Tribune et publication</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Entreprisma" src="images/partenaires/logo-24.png" loading="lazy"></span><h3>Entreprisma</h3><small>Interviews, livre &amp; tribunes</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Fortape Studio" src="images/partenaires/logo-25.png" loading="lazy"></span><h3>Fortape Studio</h3><small>Production audiovisuelle</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Les Talentes" src="images/partenaires/logo-26.png" loading="lazy"></span><h3>Les Talentes</h3><small>Finaliste · 2026</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="Qualiopi" src="images/partenaires/logo-27.png" loading="lazy"></span><h3>Qualiopi</h3><small>Certification · formation</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><img alt="ICPF" src="images/partenaires/logo-28.png" loading="lazy"></span><h3>ICPF</h3><small>Organisme certificateur</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><span class="partner-logo-text" aria-hidden="true">DOKELIO+</span></span><h3>DOKELIO+</h3><small>Référencement de l’offre</small></article>
+            <article class="partner-card-item"><span class="partner-logo-box"><span class="partner-logo-text" aria-hidden="true">KAIROS</span></span><h3>KAIROS</h3><small>Outil France Travail</small></article>
           </div>
+        </div>
+
+        <div class="partner-carousel-actions">
+          <button type="button" class="partner-pause-btn" id="homePartnerPauseBtn" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i> Pause</button>
+          <a class="m-btn dark" href="entreprise.html#sina-partenaires">Explorer le carrousel &amp; nos partenaires →</a>
+          <a class="m-btn gold" href="partenaire.html">Espace partenaires</a>
         </div>
 
       </div>
@@ -2434,7 +2555,7 @@
 
         <div class="social-channels-grid">
           
-          <a class="social-channel-card" href="https://www.linkedin.com/in/sina-et-prestige-formations-3405bb391" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <a class="social-channel-card" href="https://www.linkedin.com/company/sina-prestige-formations/" target="_blank" rel="noopener" aria-label="LinkedIn Entreprise" title="Page LinkedIn Sina &amp; Prestige">
             <div class="social-ico linkedin">
               <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
             </div>
@@ -2443,6 +2564,18 @@
           <a class="social-channel-card" href="https://www.instagram.com/sinaprestige/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
             <div class="social-ico instagram">
               <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </div>
+          </a>
+
+          <a class="social-channel-card" href="https://www.facebook.com/profile.php?id=61585241349670" target="_blank" rel="noopener" aria-label="Facebook" title="Page Facebook">
+            <div class="social-ico facebook">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </div>
+          </a>
+
+          <a class="social-channel-card" href="https://www.google.com/maps/search/?api=1&amp;query=Sina%20Prestige&amp;query_place_id=ChIJtX3umjtrNW8RPY_rJakQz64" target="_blank" rel="noopener" aria-label="Notre fiche Google Business" title="Notre fiche Google">
+            <div class="social-ico google">
+              <i class="fa-brands fa-google" aria-hidden="true"></i>
             </div>
           </a>
 
@@ -2476,12 +2609,12 @@
   <div class="site-footer-grid">
     <div class="site-footer-brand">
       <a href="index.html">
-        <img src="images/logo.png?v=20261221-v18" alt="Sina &amp; Prestige">
+        <img src="images/logo.png?v=20261221-v19" alt="Sina &amp; Prestige">
         <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
       </a>
       <p>Sina &amp; Prestige - Alfred HR Consulting</p>
       <p>Organisme de formation certifié Qualiopi.</p>
-      <p>Situé à Paris, France</p>
+      <p>64 Rue Compans, 75019 Paris, France</p>
       <p>
         <a href="mailto:contact@sinaetprestige.fr">contact@sinaetprestige.fr</a><br>
         <a href="tel:+33972226526">+33 9 72 22 65 26</a>
@@ -2505,10 +2638,11 @@
       <h2>Ressources</h2>
       <a href="ressources.html">Toutes les ressources</a>
       <a href="catalogues-plaquettes.html">Catalogues &amp; plaquettes</a>
-      <a href="actualites.html">Actualités RH</a>
-      <a href="articles.html">Articles &amp; conseils</a>
+      <a href="actualites.html">Actualités, articles &amp; tribunes</a>
+      <a href="veille-rh-juridique.html">Veille RH &amp; juridique</a>
       <a href="webinaires-masterclass.html">Webinaires &amp; masterclass</a>
       <a href="videos.html">Vidéos</a>
+      <a href="presse.html">Presse &amp; médias</a>
       <a href="financements.html">Financements</a>
     </div>
     <div>
@@ -2548,7 +2682,7 @@
     });
   });
 </script>
-<script src="js/catalogues-fan-3d.js?v=20261221-v18"></script>
+<script src="js/catalogues-fan-3d.js?v=20261221-v19"></script>
 <script>
   (function () {
     var player = document.querySelector('.featured-video-player');
@@ -2565,16 +2699,36 @@
     });
     video.addEventListener('play', function () { cover.hidden = true; });
     video.addEventListener('ended', function () { cover.hidden = false; });
+      var wrap = document.getElementById('homePartnerCarousel');
+      var track = document.getElementById('homePartnerTrack');
+      var pauseBtn = document.getElementById('homePartnerPauseBtn');
+      if (track && !track.dataset.cloned) {
+        track.dataset.cloned = '1';
+        Array.from(track.children).forEach(function (card) {
+          var clone = card.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          track.appendChild(clone);
+        });
+      }
+      if (pauseBtn && wrap) {
+        pauseBtn.addEventListener('click', function () {
+          var paused = wrap.classList.toggle('is-paused');
+          pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          pauseBtn.innerHTML = paused
+            ? '<i class="fa-solid fa-play" aria-hidden="true"></i> Reprendre'
+            : '<i class="fa-solid fa-pause" aria-hidden="true"></i> Pause';
+        });
+      }
   }());
 </script>
-<script src="js/site-data.js?v=20261221-v18"></script>
-<script src="js/refonte-master.js?v=20261221-v18"></script>
-<script src="js/maquette-pages.js?v=20261221-v18"></script>
-<script src="js/global-rh-nav.js?v=20261221-v18"></script>
-<script src="js/hero-robot-led.js?v=20261221-v18"></script>
+<script src="js/site-data.js?v=20261221-v19"></script>
+<script src="js/refonte-master.js?v=20261221-v19"></script>
+<script src="js/maquette-pages.js?v=20261221-v19"></script>
+<script src="js/global-rh-nav.js?v=20261221-v19"></script>
+<script src="js/hero-robot-led.js?v=20261221-v19"></script>
 <!-- Three.js temporairement mis en pause pendant les ajustements UI (décommenter pour réactiver)
-<script src="js/vendor/three-studio.min.js?v=20261221-v18"></script>
-<script src="js/hero-atelier-3d.js?v=20261221-v18"></script>
+<script src="js/vendor/three-studio.min.js?v=20261221-v19"></script>
+<script src="js/hero-atelier-3d.js?v=20261221-v19"></script>
 -->
 </body>
 </html>
