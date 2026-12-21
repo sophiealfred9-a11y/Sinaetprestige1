@@ -161,7 +161,7 @@
     }
     var oldFooter=document.querySelector('body > footer');
     if(oldFooter && !oldFooter.classList.contains('site-footer-unified')){
-      var footerHtml='<footer class="site-footer-unified" role="contentinfo"><div class="site-footer-grid"><div class="site-footer-brand"><a href="index.html"><img src="images/logo.png?v=20261221-v18" alt="Sina &amp; Prestige"><span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span></a><p>Sina &amp; Prestige - Alfred HR Consulting</p><p>Organisme de formation certifié Qualiopi.</p><p>Situé à Paris, France</p><p><a href="mailto:contact@sinaetprestige.fr">contact@sinaetprestige.fr</a><br><a href="tel:+33972226526">+33 9 72 22 65 26</a></p><p>Numéro de Déclaration d’Activité : 11757330575<br>SIREN : 808 790 943<br>SIRET : 808 790 943 00019</p><p>Référente handicap : <a href="mailto:varvara.alfred@sinaetprestige.fr">Varvara Alfred</a></p></div><div><h2>Services</h2><a href="formations.html">Formations</a><a href="recrutement.html">Recrutement</a><a href="accompagnement-rh.html">Accompagnement RH</a><a href="entreprise.html">Entreprises &amp; Partenaires</a><a href="employabilite.html">Employabilité</a></div><div><h2>Ressources</h2><a href="ressources.html">Toutes les ressources</a><a href="catalogues-plaquettes.html">Catalogues &amp; plaquettes</a><a href="actualites.html">Actualités RH</a><a href="articles.html">Articles &amp; conseils</a><a href="webinaires-masterclass.html">Webinaires &amp; masterclass</a><a href="videos.html">Vidéos</a><a href="financements.html">Financements</a></div><div><h2>Informations</h2><a href="financements.html">Dispositifs &amp; financements</a><a href="qualite-accessibilite.html">Qualité &amp; accessibilité</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV / CGU</a></div></div><div class="site-footer-certification"><a href="pdfs/certificat-qualiopi-officiel.pdf" target="_blank" rel="noopener"><img src="images/qualiopi.webp" alt="Certification Qualiopi - certificat QUA009621"><span>Certification Qualiopi<br><strong>Certificat en cours de validité</strong><br>N° certificat : QUA009621</span></a></div><div class="site-footer-bottom"><span>© 2026 Sina &amp; Prestige — Tous droits réservés.</span><span><a href="accessibilite.html">Accessibilité</a> · <a href="reclamations.html">Réclamations</a></span></div></footer>';
+      var footerHtml='<footer class="site-footer-unified" role="contentinfo"><div class="site-footer-grid"><div class="site-footer-brand"><a href="index.html"><img src="images/logo.png?v=20261221-v19" alt="Sina &amp; Prestige"><span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span></a><p>Sina &amp; Prestige - Alfred HR Consulting</p><p>Organisme de formation certifié Qualiopi.</p><p>64 Rue Compans, 75019 Paris, France</p><p><a href="mailto:contact@sinaetprestige.fr">contact@sinaetprestige.fr</a><br><a href="tel:+33972226526">+33 9 72 22 65 26</a></p><p>Numéro de Déclaration d’Activité : 11757330575<br>SIREN : 808 790 943<br>SIRET : 808 790 943 00019</p><p>Référente handicap : <a href="mailto:varvara.alfred@sinaetprestige.fr">Varvara Alfred</a></p></div><div><h2>Services</h2><a href="formations.html">Formations</a><a href="recrutement.html">Recrutement</a><a href="accompagnement-rh.html">Accompagnement RH</a><a href="entreprise.html">Entreprises &amp; Partenaires</a><a href="employabilite.html">Employabilité</a></div><div><h2>Ressources</h2><a href="ressources.html">Toutes les ressources</a><a href="catalogues-plaquettes.html">Catalogues &amp; plaquettes</a><a href="actualites.html">Actualités, articles &amp; tribunes</a><a href="veille-rh-juridique.html">Veille RH &amp; juridique</a><a href="webinaires-masterclass.html">Webinaires &amp; masterclass</a><a href="videos.html">Vidéos</a><a href="presse.html">Presse &amp; médias</a><a href="financements.html">Financements</a></div><div><h2>Informations</h2><a href="financements.html">Dispositifs &amp; financements</a><a href="qualite-accessibilite.html">Qualité &amp; accessibilité</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV / CGU</a></div></div><div class="site-footer-certification"><a href="pdfs/certificat-qualiopi-officiel.pdf" target="_blank" rel="noopener"><img src="images/qualiopi.webp" alt="Certification Qualiopi - certificat QUA009621"><span>Certification Qualiopi<br><strong>Certificat en cours de validité</strong><br>N° certificat : QUA009621</span></a></div><div class="site-footer-bottom"><span>© 2026 Sina &amp; Prestige — Tous droits réservés.</span><span><a href="accessibilite.html">Accessibilité</a> · <a href="reclamations.html">Réclamations</a></span></div></footer>';
       if(basePrefix){
         footerHtml=footerHtml.replace(/(href|src)="(?!mailto:|tel:|https?:)([^"]+)"/g,'$1="'+basePrefix+'$2"');
       }
@@ -373,8 +373,9 @@
         ['Webinaires & Masterclass','webinaires-masterclass.html','webinaire evenement live'],
         ['Catalogues & plaquettes','catalogues-plaquettes.html','catalogue pdf plaquette'],
         ['Ressources','ressources.html','guides outils ressources'],
-        ['Actualités RH','actualites.html','actualite news rh'],
-        ['Articles & conseils','articles.html','article blog conseil'],
+        ['Actualités, articles & tribunes','actualites.html','actualite news rh tribune presse talentes adopt ai mureaux'],
+        ['Veille RH & juridique','veille-rh-juridique.html','veille juridique droit social cnil entretien'],
+        ['Presse & médias','presse.html','presse tribune interview kit media livre azria'],
         ['Vidéos','videos.html','video replay'],
         ['Financements','financements.html','opco cpf financement'],
         ['Qualité & accessibilité','qualite-accessibilite.html','qualiopi handicap accessibilite'],
@@ -855,7 +856,7 @@
 
       var SINA_SYSTEM_PROMPT =
         "Tu es SinaBot, l’assistant IA officiel de Sina & Prestige (Alfred HR Consulting · Formations), " +
-        "organisme de formation professionnelle certifié Qualiopi (N° QUA009621, NDA 11757330575, SIREN 808 790 943), basé à Paris (91 rue du Faubourg Saint-Honoré, 75008 Paris).\n" +
+        "organisme de formation professionnelle certifié Qualiopi (N° QUA009621, NDA 11757330575, SIREN 808 790 943), basé au 64 Rue Compans, 75019 Paris.\n" +
         "Expertises :\n" +
         "- Formations certifiées Qualiopi (73 sessions 2027, présentiel, à distance, hybride, inter/intra & sur mesure) : Intelligence Artificielle, Data, Cloud/IT, Management, Ressources Humaines, Commerce / Vente / Relation client, Employabilité.\n" +
         "- Recrutement : sourcing IT, IA, Data, Commerce, alternants et cadres.\n" +
@@ -926,8 +927,8 @@
         if(/recrut|emploi|talent|gepp|rh|accompagn|cse|qvct/.test(low)){
           return "Nous accompagnons les entreprises sur le **recrutement** (IT, IA, Data, Commerce) et le **conseil RH** (GEPP, CSE, QVCT, conformité sociale).\n👉 Découvrez recrutement.html et accompagnement-rh.html.";
         }
-        if(/contact|rdv|rendez|mail|tel|téléphone|paris|handicap/.test(low)){
-          return "Vous pouvez nous joindre à **contact@sinaetprestige.fr**, au **+33 9 72 22 65 26**, ou via contact.html.\nRéférente handicap : Varvara Alfred (varvara.alfred@sinaetprestige.fr).";
+        if(/adresse|lieu|locaux|paris|compans|contact|rdv|rendez|mail|tel|téléphone|handicap/.test(low)){
+          return "Nos locaux sont situés au **64 Rue Compans, 75019 Paris**.\nVous pouvez nous joindre à **contact@sinaetprestige.fr**, au **+33 9 72 22 65 26**, ou via contact.html.\nRéférente handicap : Varvara Alfred (varvara.alfred@sinaetprestige.fr).";
         }
         return "Je rencontre un souci de connexion momentané, mais je peux déjà vous orienter vers nos **formations certifiées Qualiopi** (formations.html), le **recrutement** (recrutement.html), l’**accompagnement RH** (accompagnement-rh.html), les **financements** (financements.html) ou contact.html.";
       };
@@ -1042,6 +1043,37 @@
       });
     }
 
+    var resAnchorNav=document.querySelector('.site-head-global .nav-links');
+    if(resAnchorNav && !resAnchorNav.querySelector('.resources-menu')){
+      var resMenu=document.createElement('div');
+      resMenu.className='resources-menu';
+      resMenu.innerHTML=
+        '<a href="'+basePrefix+'ressources.html" class="resources-link" aria-haspopup="true" aria-expanded="false">Ressources <span aria-hidden="true">⌄</span></a>'+
+        '<div class="resources-dropdown" role="menu">'+
+          '<a href="'+basePrefix+'ressources.html" role="menuitem">Toutes les ressources</a>'+
+          '<a href="'+basePrefix+'catalogues-plaquettes.html" role="menuitem">Catalogues &amp; plaquettes</a>'+
+          '<a href="'+basePrefix+'actualites.html" role="menuitem">Actualités, articles &amp; tribunes</a>'+
+          '<a href="'+basePrefix+'veille-rh-juridique.html" role="menuitem">Veille RH &amp; juridique</a>'+
+          '<a href="'+basePrefix+'webinaires-masterclass.html" role="menuitem">Webinaires &amp; Masterclass</a>'+
+          '<a href="'+basePrefix+'videos.html" role="menuitem">Vidéos</a>'+
+          '<a href="'+basePrefix+'presse.html" role="menuitem">Presse &amp; médias</a>'+
+          '<a href="'+basePrefix+'financements.html" role="menuitem">Financements</a>'+
+          '<a href="'+basePrefix+'international.html" role="menuitem">International</a>'+
+        '</div>';
+      var aproposLink=resAnchorNav.querySelector(':scope > a[href*="a-propos.html"]');
+      if(aproposLink && aproposLink.nextSibling){
+        resAnchorNav.insertBefore(resMenu,aproposLink.nextSibling);
+      }else{
+        var searchEl=resAnchorNav.querySelector('.sp-nav-search');
+        if(searchEl) resAnchorNav.insertBefore(resMenu,searchEl);
+        else resAnchorNav.appendChild(resMenu);
+      }
+      var resLinkNow=resMenu.querySelector('.resources-link');
+      var curPage=(window.location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
+      if(resLinkNow && ['ressources','catalogues-plaquettes','actualites','articles','videos','presse','faq','financements','international','veille-rh-juridique','webinaires-masterclass'].indexOf(curPage)>-1){
+        resLinkNow.classList.add('active');
+      }
+    }
     document.querySelectorAll('.resources-menu').forEach(function(item){
       var dropdown=item.querySelector('.resources-dropdown');
       if(dropdown && !dropdown.querySelector('a[href="international.html"]')){
@@ -1079,7 +1111,7 @@
 
   // Purge automatique des anciens caches mobiles + verification de version en direct
   (function(){
-    var CURRENT_VER = '20261221-v18';
+    var CURRENT_VER = '20261221-v19';
     try {
       var u0 = new URL(window.location.href);
       if (u0.searchParams.has('_spv')) {
