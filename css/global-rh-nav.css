@@ -28,6 +28,17 @@ main > .sp-section,
 body.has-top-bar {
   padding-top: 0 !important;
 }
+img[loading="lazy"].sp-lazy-pending {
+  opacity: 0;
+}
+img[loading="lazy"].sp-lazy-ready {
+  opacity: 1;
+  transition: opacity .32s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  img[loading="lazy"].sp-lazy-pending { opacity: 1; }
+  img[loading="lazy"].sp-lazy-ready { transition: none; }
+}
 .site-head,
 .site-head-global {
   height: 82px !important;
