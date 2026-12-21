@@ -1025,7 +1025,9 @@ body {
 .site-head .resources-menu>.resources-link span,
 .site-head-global .resources-menu>.resources-link span{font-size:12px;transition:transform .2s ease}
 .site-head .resources-dropdown,
-.site-head-global .resources-dropdown{position:absolute;top:calc(100% + 8px);right:-10px;min-width:255px;padding:10px;background:#ffffff;border:1px solid #e2e8f0;border-top:2px solid #f5b51b;border-radius:16px;box-shadow:0 18px 35px rgba(3,19,51,.18);display:none;z-index:1200}
+.site-head-global .resources-dropdown{position:absolute;top:calc(100% + 4px);right:-10px;min-width:260px;padding:10px;background:#ffffff;border:1px solid #e2e8f0;border-top:2px solid #f5b51b;border-radius:16px;box-shadow:0 18px 35px rgba(3,19,51,.18);display:none;z-index:1200}
+.site-head .resources-dropdown::before,
+.site-head-global .resources-dropdown::before{content:"";position:absolute;top:-18px;left:-14px;right:-14px;height:20px}
 .site-head .resources-dropdown a,
 .site-head-global .resources-dropdown a{display:block!important;padding:10px 14px!important;border:0!important;border-radius:9999px;font-size:13px!important;line-height:1.25!important;font-weight:600!important;white-space:nowrap;color:#09235d;text-decoration:none}
 .site-head .resources-dropdown a:hover,
@@ -1064,7 +1066,7 @@ body {
 .site-head .solutions-dropdown,
 .site-head-global .solutions-dropdown{position:absolute;top:calc(100% + 6px);left:-10px;min-width:245px;padding:10px;background:#ffffff;border:1px solid #e2e8f0;border-top:2px solid var(--sp-color-gold);border-radius:16px;box-shadow:0 18px 35px rgba(3,19,51,.18);display:none;z-index:1200}
 .site-head .solutions-dropdown::before,
-.site-head-global .solutions-dropdown::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+.site-head-global .solutions-dropdown::before{content:"";position:absolute;top:-18px;left:-14px;right:-14px;height:20px}
 .site-head .solutions-dropdown a,
 .site-head-global .solutions-dropdown a{display:block!important;padding:10px 14px!important;border:0!important;border-radius:9999px;font-size:13px!important;line-height:1.25!important;font-weight:600!important;white-space:nowrap;color:#09235d;text-decoration:none}
 .site-head .solutions-dropdown a:hover,
