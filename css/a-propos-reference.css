@@ -3,13 +3,6 @@
 .page-about-reference .founder-card img{display:block;width:100%;height:520px!important;max-height:520px!important;aspect-ratio:auto!important;object-fit:contain!important;background:#f4f6fa}
 .page-about-reference .sp-actions a>i,.page-about-reference .outline-btn>i,.page-about-reference .event-card span>i,.page-about-reference .about-cta span>i{display:inline-block;width:auto;height:auto;margin-right:7px;border:0;border-radius:0;background:transparent;font-size:.9em;color:currentColor}
 /* Responsive hierarchy aligned with the homepage layout. */
-.page-about-reference .site-head-global{height:76px}
-.page-about-reference .site-head-global .site-nav{width:min(1940px,calc(100% - 76px));gap:20px}
-.page-about-reference .site-head-global .brand img{width:48px;height:48px}
-.page-about-reference .site-head-global .brand-text{font-size:20px;letter-spacing:1.5px}
-.page-about-reference .site-head-global .brand-text small{font-size:8px;margin-top:5px}
-.page-about-reference .site-head-global .nav-links{gap:14px}
-.page-about-reference .site-head-global .nav-links a{font-size:12px;padding:24px 0 19px;border-bottom-width:2px}
 .page-about-reference .about-wrap{width:min(1940px,calc(100% - 76px));max-width:none;padding:0}
 .page-about-reference .about-panel,.page-about-reference .about-section{min-width:0}
 .page-about-reference .about-panel h2,.page-about-reference .about-section>h2{font-size:24px;line-height:1.2}
@@ -18,21 +11,11 @@
 .page-about-reference .founder-grid{grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:24px}.page-about-reference .founder-card img{height:230px}
 .page-about-reference .event-card strong{font-size:14px}.page-about-reference .event-card span{font-size:12px}
 .page-about-reference .tile-grid a{font-size:14px}.page-about-reference .tile-grid i{font-size:30px}.page-about-reference .quality-links b{font-size:12px}.page-about-reference .about-cta>div{font-size:24px}.page-about-reference .about-cta a{font-size:13px}
-@media(max-width:1500px) and (min-width:851px){.page-about-reference .site-head-global .site-nav{width:calc(100% - 48px);gap:12px}.page-about-reference .site-head-global .nav-links{gap:8px}.page-about-reference .site-head-global .nav-links a{font-size:10px}.page-about-reference .site-head-global .nav-links .nav-cta{padding:10px 13px!important}}
 @media(max-width:1200px){.page-about-reference .about-wrap{width:calc(100% - 48px)}.page-about-reference .about-panel{padding:25px 28px}.page-about-reference .about-panel h2,.page-about-reference .about-section>h2{font-size:22px}.page-about-reference .about-cta{grid-template-columns:1.6fr 1fr 1fr 1fr}}
-@media(max-width:850px){.page-about-reference .site-head-global{height:68px}.page-about-reference .site-head-global .site-nav{width:calc(100% - 28px)}.page-about-reference .about-wrap{width:calc(100% - 28px)}.page-about-reference .about-two-col,.page-about-reference .lower{grid-template-columns:1fr}.page-about-reference .about-panel{padding:24px 20px;min-height:0;border-right:0;border-bottom:1px solid #dce4f1}.page-about-reference .about-panel:last-child{border-bottom:0}.page-about-reference .about-section{padding:30px 0}.page-about-reference .engagement-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.page-about-reference .founder-grid{grid-template-columns:1fr}.page-about-reference .timeline-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.page-about-reference .quality-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.page-about-reference .tile-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.page-about-reference .about-cta{grid-template-columns:1fr;gap:12px;padding:22px}.page-about-reference .about-cta a{width:100%}.page-about-reference .circle-vision{width:min(100%,540px)}.page-about-reference .icon-flow{overflow-x:auto;padding-bottom:8px}}
+@media(max-width:850px){.page-about-reference .about-wrap{width:calc(100% - 28px)}.page-about-reference .about-two-col,.page-about-reference .lower{grid-template-columns:1fr}.page-about-reference .about-panel{padding:24px 20px;min-height:0;border-right:0;border-bottom:1px solid #dce4f1}.page-about-reference .about-panel:last-child{border-bottom:0}.page-about-reference .about-section{padding:30px 0}.page-about-reference .engagement-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.page-about-reference .founder-grid{grid-template-columns:1fr}.page-about-reference .timeline-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.page-about-reference .quality-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.page-about-reference .tile-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.page-about-reference .about-cta{grid-template-columns:1fr;gap:12px;padding:22px}.page-about-reference .about-cta a{width:100%}.page-about-reference .circle-vision{width:min(100%,540px)}.page-about-reference .icon-flow{overflow-x:auto;padding-bottom:8px}}
 @media(max-width:600px){.page-about-reference .about-wrap{width:calc(100% - 28px)}.page-about-reference .about-reference-copy h1{font-size:2.7rem}.page-about-reference .about-reference-copy h2{font-size:1.7rem}.page-about-reference .about-reference-copy>p{font-size:15px}.page-about-reference .about-panel h2,.page-about-reference .about-section>h2{font-size:20px}.page-about-reference .about-sub,.page-about-reference .section-lead{font-size:15px}.page-about-reference .engagement-grid,.page-about-reference .timeline-items{grid-template-columns:1fr}.page-about-reference .engage-card{padding:18px}.page-about-reference .founder-card img{height:460px!important;max-height:460px!important}.page-about-reference .tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-about-reference .quality-links{grid-template-columns:1fr}.page-about-reference .about-cta>div{font-size:20px}.page-about-reference .circle-vision{height:300px}.page-about-reference .circle-center{width:125px;height:125px;font-size:16px}.page-about-reference .orbit{font-size:11px}}
 @import url('a-propos-responsive-fix.css');
 /* À propos — composition calée sur la maquette de référence */
-.page-about-reference .site-head-global{height:118px;background:#031333;box-shadow:none;border-bottom:0}
-.page-about-reference .site-head-global .site-nav{width:calc(100% - 88px);max-width:1940px;gap:34px}
-.page-about-reference .site-head-global .brand img{width:58px;height:58px}
-.page-about-reference .site-head-global .brand-text{font-size:28px;letter-spacing:1.8px}
-.page-about-reference .site-head-global .brand-text small{font-size:9px;margin-top:6px}
-.page-about-reference .site-head-global .nav-links{gap:27px}
-.page-about-reference .site-head-global .nav-links a{font-size:15px;padding:42px 0 31px;border-bottom-width:3px}
-.page-about-reference .site-head-global .nav-links .nav-cta{padding:14px 25px!important}
-.page-about-reference .site-head-global .search{font-size:26px}
 
 .page-about-reference .about-reference-hero{
   min-height:445px;
@@ -99,20 +82,12 @@
 .page-about-reference .about-reference-copy .sp-btn.alt{background:rgba(4,20,50,.24);color:#fff}
 
 @media(max-width:1200px){
-  .page-about-reference .site-head-global{height:88px}
-  .page-about-reference .site-head-global .site-nav{width:calc(100% - 48px);gap:20px}
-  .page-about-reference .site-head-global .brand img{width:48px;height:48px}
-  .page-about-reference .site-head-global .brand-text{font-size:21px}
-  .page-about-reference .site-head-global .nav-links{gap:14px}
-  .page-about-reference .site-head-global .nav-links a{font-size:12px;padding:30px 0 24px}
   .page-about-reference .about-reference-copy{width:52%;padding:22px 0 34px}
   .page-about-reference .about-reference-copy h1{font-size:38px}
   .page-about-reference .about-reference-copy h2{font-size:21px}
   .page-about-reference .about-reference-copy>p{font-size:17px}
 }
 @media(max-width:850px){
-  .page-about-reference .site-head-global{height:68px}
-  .page-about-reference .site-head-global .site-nav{width:calc(100% - 28px)}
   .page-about-reference .about-reference-hero{min-height:560px;background-position:65% center}
   .page-about-reference .about-reference-inner{min-height:560px;height:auto;background:none}
   .page-about-reference .about-reference-copy{width:100%;padding:30px 0 34px}

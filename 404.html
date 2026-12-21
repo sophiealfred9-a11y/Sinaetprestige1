@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Page introuvable | Sina &amp; Prestige</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/png" href="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.png">
+  <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="stylesheet" href="css/refonte-master.css?v=20260920-v2">
   <style>
     .not-found-main { min-height: calc(100vh - 96px); display: grid; place-items: center; padding: 72px 24px 88px; background: #f5f8fb; }
@@ -40,28 +40,112 @@
       .not-found-actions a { flex: 1 1 180px; }
     }
   </style>
-  <link rel="stylesheet" href="css/global-rh-nav.css?v=20260920-v2">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css">
+  <link rel="stylesheet" href="css/global-rh-nav.css?v=20261221-v17">
 </head>
 <body>
-  <header class="sp-site-header">
-    <nav class="sp-nav" aria-label="Navigation principale">
-      <a class="sp-brand" href="index.html"><img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.png" alt="Sina &amp; Prestige" width="48" height="48"><span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span></a>
-      <div class="sp-menu"><a href="index.html">Accueil</a><a href="formations.html">Formations</a><a href="recrutement.html">Recrutement</a><a href="accompagnement-rh.html">Accompagnement RH</a><a href="entreprise.html">Entreprises</a><a href="a-propos.html">À propos</a><a href="ressources.html">Ressources</a><a href="contact.html" class="sp-cta">Contact</a></div>
-    </nav>
-  </header>
+<div id="spPageLoader" class="sp-page-loader" aria-hidden="true">
+  <div class="sp-loader-rig">
+    <div class="sp-loader-ring"></div>
+    <div class="sp-loader-ring-inner"></div>
+    <div class="sp-loader-core">
+      <img src="images/sinabot-head-icon.webp" alt="" width="58" height="58">
+    </div>
+  </div>
+  <div class="sp-loader-brand">Sina &amp; Prestige</div>
+  <div class="sp-loader-bar"><span></span></div>
+</div>
+  <header class="site-head site-head-global">
+  <nav class="site-nav has-detached-cta has-mobile-search" aria-label="Navigation principale">
+    <a class="brand" href="index.html" aria-label="Sina &amp; Prestige - Accueil">
+      <img src="images/logo.png" alt="Sina &amp; Prestige">
+      <span class="brand-text">SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
+    </a>
+    <div class="nav-links" id="globalMenu">
+      <a href="index.html">Accueil</a>
+      <div class="solutions-menu">
+        <a href="#" class="solutions-link" aria-haspopup="true" aria-expanded="false">Solutions <span aria-hidden="true">⌄</span></a>
+        <div class="solutions-dropdown" role="menu">
+          <a href="recrutement.html" role="menuitem">Recrutement</a>
+          <a href="accompagnement-rh.html" role="menuitem">Accompagnement RH</a>
+          <a href="entreprise.html" role="menuitem">Entreprise &amp; Partenaires</a>
+          <a href="qualite-accessibilite.html" role="menuitem">Qualité &amp; accessibilité</a>
+        </div>
+      </div>
+      <a href="formations.html">Formations</a>
+      <a class="active" href="a-propos.html">À propos</a>
+      <div class="sp-nav-search" role="search">
+        <form class="sp-nav-search-form" action="#" novalidate>
+          <i class="fa-solid fa-magnifying-glass sp-nav-search-ico" aria-hidden="true"></i>
+          <input class="sp-nav-search-input" type="search" placeholder="Rechercher…" aria-label="Rechercher sur le site" autocomplete="off">
+          <button class="sp-nav-search-clear" type="button" aria-label="Effacer la recherche" hidden>&times;</button>
+        </form>
+        <div class="sp-nav-search-results" role="listbox" aria-live="polite" hidden></div>
+      </div>
+      <a class="nav-cta" href="contact.html">CONTACT</a>
+    </div>
+    <div class="sp-header-actions">
+      <div class="sp-ai-wrap notranslate" translate="no">
+        <button type="button" class="sp-ai-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Ouvrir SinaBot" title="SinaBot">
+          <img class="sp-ai-btn-img" src="images/sinabot-head-icon.webp" alt="SinaBot" width="40" height="40">
+          <span class="sp-ai-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="sp-translate-wrap notranslate" translate="no">
+        <button type="button" class="sp-translate-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Traduire la page (langue actuelle : Français)" title="Traduire le site">
+          <span class="sp-translate-flag fi fi-fr fis" aria-hidden="true"></span>
+        </button>
+        <div class="sp-translate-menu" role="dialog" aria-label="Choisir une langue" hidden>
+          <div class="sp-translate-head">
+            <span class="sp-translate-title">Traduire la page</span>
+            <span class="sp-translate-badge">Français = langue de base</span>
+          </div>
+          <button type="button" class="sp-translate-reset" hidden>
+            <span class="fi fi-fr fis" aria-hidden="true"></span>
+            <span>Français (texte d’origine)</span>
+          </button>
+          <div class="sp-translate-filter-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" class="sp-translate-filter" placeholder="Filtrer une langue…" aria-label="Filtrer les langues" autocomplete="off">
+          </div>
+          <div class="sp-translate-list" role="listbox" aria-label="Langues disponibles"></div>
+        </div>
+        <div id="google_translate_element" class="sp-gt-hidden" aria-hidden="true"></div>
+      </div>
+      <a class="nav-cta nav-cta-desktop" href="contact.html">CONTACT</a>
+    </div>
+    <button type="button" class="sp-mobile-search-btn" aria-label="Rechercher sur le site"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+    <button class="sp-toggle-global" type="button" aria-label="Ouvrir le menu" aria-controls="globalMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
 
-  <main class="not-found-main">
-    <section class="not-found-shell" aria-labelledby="not-found-title">
-      <div class="not-found-mark" aria-hidden="true"><span class="not-found-number">404</span></div>
-      <div class="not-found-copy"><span class="not-found-kicker">Page introuvable</span><h1 id="not-found-title">Cette page a pris un autre chemin.</h1><p>L’adresse demandée n’existe plus ou a été déplacée. Revenez à un point de départ et poursuivez votre parcours avec Sina &amp; Prestige.</p><div class="not-found-actions"><a class="primary" href="index.html">Retour à l’accueil</a><a class="secondary" href="contact.html">Nous contacter</a></div><nav class="not-found-links" aria-label="Accès rapides"><a href="formations.html">Formations</a><a href="recrutement.html">Recrutement &amp; RH</a><a href="entreprise.html">Entreprises</a><a href="ressources.html">Ressources</a></nav></div>
-    </section>
-  </main>
+  <main class="not-found-main" style="display:block;min-height:auto;padding:0;background:#ffffff;">
+  <section class="rh-hero sp-subpage-hero">
+  <div class="rh-hero-inner">
+    <div class="rh-hero-copy">
+      <h1 id="not-found-title">Erreur 404.<br><span>Cette page a pris un autre chemin.</span></h1>
+      <p class="rh-hero-lead">L’adresse demandée n’existe plus ou a été déplacée. Poursuivez votre parcours avec Sina &amp; Prestige.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="index.html">Accueil</a>
+        <a class="btn" href="contact.html">Contacter</a>
+      </div>
+    </div>
+    <div class="sp-hero-bot">
+      <img src="images/hero-bot-contact.webp" alt="SinaBot accueillant et orientant votre demande" loading="eager" decoding="async">
+    </div>
+  </div>
+</section>
+  <div class="not-found-links-wrap">
+    <nav class="not-found-links" aria-label="Accès rapides"><a href="formations.html">Formations</a><a href="recrutement.html">Recrutement &amp; RH</a><a href="entreprise.html">Entreprises</a><a href="ressources.html">Ressources</a></nav>
+  </div>
+</main>
 
   <footer class="site-footer-unified" role="contentinfo">
   <div class="site-footer-grid">
     <div class="site-footer-brand">
       <a href="index.html">
-        <img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.png" alt="Sina &amp; Prestige">
+        <img src="images/logo.png" alt="Sina &amp; Prestige">
         <span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span>
       </a>
       <p>Sina &amp; Prestige - Alfred HR Consulting</p>
@@ -117,6 +201,6 @@
     <span><a href="accessibilite.html">Accessibilité</a> · <a href="reclamations.html">Réclamations</a></span>
   </div>
 </footer>
-<script src="js/global-rh-nav.js?v=20260920-v2"></script>
+<script src="js/global-rh-nav.js?v=20261221-v14"></script>
 </body>
 </html>

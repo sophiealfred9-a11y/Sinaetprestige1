@@ -1,7 +1,14 @@
 # Environment variables
 .env
+backend/.env
 .env.local
 .env.*.local
+
+# Heavy redundant raw videos
+videos/*.MOV
+videos/*.mov
+videos/evenements/*.mov
+videos/evenements/0*.mp4
 
 # Logs
 *.log

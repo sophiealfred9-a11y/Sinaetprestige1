@@ -153,7 +153,9 @@
 
   var syncPlayButton = function () {
     if (!playBtn) return;
-    playBtn.textContent = userPaused ? '▶' : 'Ⅱ';
+    playBtn.innerHTML = userPaused
+      ? '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8.4 5.5c-.65-.4-1.4.07-1.4.84v11.32c0 .77.75 1.24 1.4.84l9.2-5.66c.62-.38.62-1.3 0-1.68L8.4 5.5z"/></svg>'
+      : '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
     playBtn.setAttribute('aria-label', userPaused ? 'Reprendre la rotation automatique' : 'Mettre en pause');
     playBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
   };

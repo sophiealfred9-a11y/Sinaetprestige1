@@ -204,12 +204,12 @@ function initScrollAnimations() {
       rootMargin: '0px 0px -50px 0px'
     });
 
-    // Observe all sections and cards
+    // Keep sections visible so pages without fadeIn keyframes never stay stuck at opacity: 0
     document.querySelectorAll('section, .card, .offer-card, .program-card, .detail-card').forEach(el => {
-      el.style.opacity = '0';
-      el.style.animation = 'none';
-      animateOnScroll.observe(el);
+      el.style.opacity = '1';
+      el.style.visibility = 'visible';
     });
+    return;
 
     // Also observe elements with data-animate attribute
     document.querySelectorAll('[data-animate]').forEach(el => {

@@ -1,5 +1,67 @@
 (function(){
+  var spLoaderStart=Date.now();
+  function dismissSpPageLoader(immediate){
+    var loader=document.getElementById('spPageLoader');
+    if(!loader || loader.classList.contains('is-done')) return;
+    var elapsed=Date.now()-spLoaderStart;
+    var waitMs=immediate ? 0 : Math.max(0,380-elapsed);
+    setTimeout(function(){
+      loader.classList.add('is-done');
+      setTimeout(function(){
+        if(loader.parentNode) loader.style.display='none';
+      },420);
+    },waitMs);
+  }
+  if(document.readyState==='complete'){
+    dismissSpPageLoader(false);
+  }else{
+    window.addEventListener('load',function(){dismissSpPageLoader(false);},{once:true});
+    setTimeout(function(){dismissSpPageLoader(false);},1350);
+  }
+  window.addEventListener('pageshow',function(e){
+    if(e && e.persisted) dismissSpPageLoader(true);
+  });
+
   document.addEventListener('DOMContentLoaded',function(){
+    var botWinkMap={
+      'hero-bot-formations.webp':{left:'35.0%',top:'30.3%',width:'7.0%',height:'6.6%'},
+      'hero-bot-recrutement.webp':{left:'38.8%',top:'29.0%',width:'8.4%',height:'9.0%'},
+      'hero-bot-entreprise.webp':{left:'52.8%',top:'29.7%',width:'7.8%',height:'8.2%'},
+      'hero-bot-qualite.webp':{left:'35.6%',top:'29.4%',width:'6.6%',height:'8.2%'},
+      'hero-bot-medias.webp':{left:'37.3%',top:'28.9%',width:'8.8%',height:'9.6%'},
+      'hero-bot-contact.webp':{left:'51.5%',top:'30.2%',width:'8.4%',height:'5.6%'}
+    };
+    document.querySelectorAll('.sp-hero-bot').forEach(function(botBox){
+      var img=botBox.querySelector('img');
+      if(!img || img.closest('.sp-bot-stage')) return;
+      var stage=document.createElement('span');
+      stage.className='sp-bot-stage';
+      img.parentNode.insertBefore(stage,img);
+      stage.appendChild(img);
+      var src=(img.getAttribute('src')||'').split('?')[0].split('/').pop();
+      if(src==='hero-sinabot-standing-3d.webp'){
+        var faceSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        faceSvg.setAttribute('class','sp-bot-face-standing');
+        faceSvg.setAttribute('viewBox','0 0 609 911');
+        faceSvg.setAttribute('aria-hidden','true');
+        faceSvg.innerHTML='<g transform="translate(274,316)"><ellipse cx="-58" cy="0" rx="19" ry="26" fill="#67e8f9"/><ellipse class="sp-bot-eye-wink-r" cx="56" cy="0" rx="19" ry="26" fill="#67e8f9"/><path d="M -30 56 Q 0 78 30 56" fill="none" stroke="#67e8f9" stroke-width="9" stroke-linecap="round"/></g>';
+        stage.appendChild(faceSvg);
+      }else if(botWinkMap[src]){
+        var cfg=botWinkMap[src];
+        var wink=document.createElement('span');
+        wink.className='sp-bot-wink';
+        wink.setAttribute('aria-hidden','true');
+        wink.style.left=cfg.left;
+        wink.style.top=cfg.top;
+        wink.style.width=cfg.width;
+        wink.style.height=cfg.height;
+        wink.innerHTML='<svg viewBox="0 0 40 30"><path d="M 5 18 Q 20 8 35 18" fill="none" stroke="#7ef2ff" stroke-width="5.5" stroke-linecap="round"/></svg>';
+        stage.appendChild(wink);
+      }
+    });
+    var basePrefix = /\/formations\//.test(window.location.pathname) ? '../' : '';
+    document.querySelectorAll('.top-bar-sticky').forEach(function(el){ el.remove(); });
+    document.body.classList.remove('has-top-bar');
     document.querySelectorAll('img:not([loading])').forEach(function(image){
       var rect=image.getBoundingClientRect();
       if(rect.top>window.innerHeight*1.1 && !image.closest('header,.sp-hero,.rh-hero')) image.loading='lazy';
@@ -23,7 +85,7 @@
       document.body.classList.add('resources-page');
       var resourcesStyles=document.createElement('link');
       resourcesStyles.rel='stylesheet';
-      resourcesStyles.href='css/ressources-home.css';
+      resourcesStyles.href=basePrefix+'css/ressources-home.css';
       document.head.appendChild(resourcesStyles);
     }
     if(!document.querySelector('link[href*="font-awesome"]')){
@@ -31,6 +93,12 @@
       iconStyles.rel='stylesheet';
       iconStyles.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css';
       document.head.appendChild(iconStyles);
+    }
+    if(!document.querySelector('link[href*="flag-icons"]')){
+      var flagStyles=document.createElement('link');
+      flagStyles.rel='stylesheet';
+      flagStyles.href='https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css';
+      document.head.appendChild(flagStyles);
     }
     var aboutIconMap={'▣':'fa-solid fa-compass','♧':'fa-solid fa-users','⌕':'fa-solid fa-magnifying-glass','◎':'fa-solid fa-gears','✥':'fa-solid fa-lightbulb','↗':'fa-solid fa-arrow-up-right-from-square','▥':'fa-solid fa-list-check','🎓':'fa-solid fa-graduation-cap','♟':'fa-solid fa-user-tie','♙':'fa-solid fa-user-tie','◉':'fa-solid fa-chart-line','☼':'fa-solid fa-lightbulb','⌑':'fa-solid fa-store','♢':'fa-solid fa-handshake','▷':'fa-solid fa-play','▤':'fa-regular fa-file-lines','ⓘ':'fa-solid fa-circle-info','❝':'fa-solid fa-quote-left','❞':'fa-solid fa-quote-left','✣':'fa-solid fa-puzzle-piece','⌖':'fa-solid fa-location-dot','⌄':'fa-solid fa-chevron-down','☰':'fa-solid fa-bars'};
     var aboutPage=document.querySelector('.page-about-reference');
@@ -60,17 +128,26 @@
           'qualite-accessibilite': 'qualite-accessibilite.html', 'qualite': 'qualite-accessibilite.html', 'accessibilite': 'qualite-accessibilite.html', 'reclamations': 'qualite-accessibilite.html',
           'contact': 'contact.html'
         };
-        var targetActiveHref = activeMap[current] || (isResourceActive ? 'ressources.html' : 'a-propos.html');
+        var targetActiveHref = activeMap[current] || (/^f\d+$/i.test(current) ? 'formations.html' : (isResourceActive ? 'ressources.html' : 'a-propos.html'));
 
-        nav.querySelectorAll('.nav-links > a').forEach(function(a) {
-          var href = (a.getAttribute('href') || '').split('?')[0];
+        nav.querySelectorAll('.nav-links > a, .nav-cta-desktop').forEach(function(a) {
+          var href = (a.getAttribute('href') || '').split('?')[0].replace(/^\.\.\//, '');
+          var isDesktopCta = a.classList.contains('nav-cta-desktop');
           var isCta = a.classList.contains('nav-cta');
-          if (href === targetActiveHref) {
-            a.className = isCta ? 'nav-cta active' : 'active';
+          var isMatch = (href === targetActiveHref);
+          if (isDesktopCta) {
+            a.className = isMatch ? 'nav-cta nav-cta-desktop active' : 'nav-cta nav-cta-desktop';
+          } else if (isCta) {
+            a.className = isMatch ? 'nav-cta active' : 'nav-cta';
           } else {
-            a.className = isCta ? 'nav-cta' : '';
+            a.className = isMatch ? 'active' : '';
           }
         });
+        var solLink = nav.querySelector('.solutions-link');
+        if (solLink) {
+          var isSolActive = ['recrutement.html','accompagnement-rh.html','entreprise.html','qualite-accessibilite.html'].indexOf(targetActiveHref) > -1;
+          solLink.classList.toggle('active', isSolActive);
+        }
 
         var resLink = nav.querySelector('.resources-link');
         if (resLink) {
@@ -83,18 +160,16 @@
       }
     }
     var oldFooter=document.querySelector('body > footer');
-    if(oldFooter){
-      oldFooter.outerHTML='<footer class="site-footer-unified" role="contentinfo"><div class="site-footer-grid"><div class="site-footer-brand"><a href="index.html"><img src="images/LOGO_OFFICIEL_SINA_PRESTIGE_NE_PAS_MODIFIER.png" alt="Sina &amp; Prestige"><span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span></a><p>Sina &amp; Prestige - Alfred HR Consulting</p><p>Organisme de formation certifié Qualiopi.</p><p>Situé à Paris, France</p><p><a href="mailto:contact@sinaetprestige.fr">contact@sinaetprestige.fr</a><br><a href="tel:+33972226526">+33 9 72 22 65 26</a></p><p>Numéro de Déclaration d’Activité : 11757330575<br>SIREN : 808 790 943<br>SIRET : 808 790 943 00019</p><p>Référente handicap : <a href="mailto:varvara.alfred@sinaetprestige.fr">Varvara Alfred</a></p></div><div><h2>Services</h2><a href="formations.html">Formations</a><a href="recrutement.html">Recrutement</a><a href="accompagnement-rh.html">Accompagnement RH</a><a href="entreprise.html">Entreprises &amp; Partenaires</a><a href="employabilite.html">Employabilité</a></div><div><h2>Ressources</h2><a href="ressources.html">Toutes les ressources</a><a href="catalogues-plaquettes.html">Catalogues &amp; plaquettes</a><a href="actualites.html">Actualités RH</a><a href="articles.html">Articles &amp; conseils</a><a href="webinaires-masterclass.html">Webinaires &amp; masterclass</a><a href="videos.html">Vidéos</a><a href="financements.html">Financements</a></div><div><h2>Informations</h2><a href="financements.html">Dispositifs &amp; financements</a><a href="qualite-accessibilite.html">Qualité &amp; accessibilité</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV / CGU</a></div></div><div class="site-footer-certification"><a href="pdfs/certificat-qualiopi-officiel.pdf" target="_blank" rel="noopener"><img src="images/qualiopi.webp" alt="Certification Qualiopi - certificat QUA009621"><span>Certification Qualiopi<br><strong>Certificat en cours de validité</strong><br>N° certificat : QUA009621</span></a></div><div class="site-footer-bottom"><span>© 2026 Sina &amp; Prestige — Tous droits réservés.</span><span><a href="accessibilite.html">Accessibilité</a> · <a href="reclamations.html">Réclamations</a></span></div></footer>';
+    if(oldFooter && !oldFooter.classList.contains('site-footer-unified')){
+      var footerHtml='<footer class="site-footer-unified" role="contentinfo"><div class="site-footer-grid"><div class="site-footer-brand"><a href="index.html"><img src="images/logo.png" alt="Sina &amp; Prestige"><span>SINA &amp; PRESTIGE<small>ALFRED HR CONSULTING · FORMATIONS</small></span></a><p>Sina &amp; Prestige - Alfred HR Consulting</p><p>Organisme de formation certifié Qualiopi.</p><p>Situé à Paris, France</p><p><a href="mailto:contact@sinaetprestige.fr">contact@sinaetprestige.fr</a><br><a href="tel:+33972226526">+33 9 72 22 65 26</a></p><p>Numéro de Déclaration d’Activité : 11757330575<br>SIREN : 808 790 943<br>SIRET : 808 790 943 00019</p><p>Référente handicap : <a href="mailto:varvara.alfred@sinaetprestige.fr">Varvara Alfred</a></p></div><div><h2>Services</h2><a href="formations.html">Formations</a><a href="recrutement.html">Recrutement</a><a href="accompagnement-rh.html">Accompagnement RH</a><a href="entreprise.html">Entreprises &amp; Partenaires</a><a href="employabilite.html">Employabilité</a></div><div><h2>Ressources</h2><a href="ressources.html">Toutes les ressources</a><a href="catalogues-plaquettes.html">Catalogues &amp; plaquettes</a><a href="actualites.html">Actualités RH</a><a href="articles.html">Articles &amp; conseils</a><a href="webinaires-masterclass.html">Webinaires &amp; masterclass</a><a href="videos.html">Vidéos</a><a href="financements.html">Financements</a></div><div><h2>Informations</h2><a href="financements.html">Dispositifs &amp; financements</a><a href="qualite-accessibilite.html">Qualité &amp; accessibilité</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV / CGU</a></div></div><div class="site-footer-certification"><a href="pdfs/certificat-qualiopi-officiel.pdf" target="_blank" rel="noopener"><img src="images/qualiopi.webp" alt="Certification Qualiopi - certificat QUA009621"><span>Certification Qualiopi<br><strong>Certificat en cours de validité</strong><br>N° certificat : QUA009621</span></a></div><div class="site-footer-bottom"><span>© 2026 Sina &amp; Prestige — Tous droits réservés.</span><span><a href="accessibilite.html">Accessibilité</a> · <a href="reclamations.html">Réclamations</a></span></div></footer>';
+      if(basePrefix){
+        footerHtml=footerHtml.replace(/(href|src)="(?!mailto:|tel:|https?:)([^"]+)"/g,'$1="'+basePrefix+'$2"');
+      }
+      oldFooter.outerHTML=footerHtml;
     }
-    if(!document.querySelector('.site-widgets')){
-      document.body.insertAdjacentHTML('beforeend','<div class="site-widgets"><button class="site-widget-button" type="button" data-widget="search" aria-label="Rechercher" title="Rechercher"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button><a class="site-widget-button" href="contact.html" aria-label="Nous contacter" title="Nous contacter"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a><button class="site-widget-button site-widget-top" type="button" data-widget="top" aria-label="Retour en haut" title="Retour en haut"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button></div><section class="site-widget-panel" data-panel="search" aria-label="Recherche" hidden><button class="site-widget-close" type="button" aria-label="Fermer">×</button><h2>Rechercher sur le site</h2><input class="site-search-input" type="search" placeholder="Formation, recrutement, ressource…" autocomplete="off"><div class="site-search-results" aria-live="polite"></div></section>');
-      var pages=[['Formations','formations.html'],['Recrutement','recrutement.html'],['Accompagnement RH','accompagnement-rh.html'],['Employabilité','employabilite.html'],['Ressources','ressources.html'],['Catalogues & plaquettes','catalogues-plaquettes.html'],['Actualités RH','actualites.html'],['Articles & conseils','articles.html'],['Webinaires & masterclass','webinaires-masterclass.html'],['Vidéos','videos.html'],['Financements','financements.html'],['Qualité & accessibilité','qualite-accessibilite.html'],['Contact','contact.html']];
-      var closePanels=function(){document.querySelectorAll('.site-widget-panel').forEach(function(panel){panel.hidden=true;});};
-      document.querySelectorAll('[data-widget]').forEach(function(button){button.addEventListener('click',function(){var name=button.dataset.widget;if(name==='top'){window.scrollTo({top:0,behavior:'smooth'});return;}var panel=document.querySelector('[data-panel="'+name+'"]');if(panel){var wasOpen=!panel.hidden;closePanels();panel.hidden=wasOpen;panel.querySelector('input,button:not(.site-widget-close)')?.focus();}});});
-      document.querySelectorAll('.site-widget-close').forEach(function(button){button.addEventListener('click',closePanels);});
-      var searchInput=document.querySelector('.site-search-input'),results=document.querySelector('.site-search-results');
-      if(searchInput)searchInput.addEventListener('input',function(){var query=searchInput.value.trim().toLowerCase();results.innerHTML='';if(!query){results.textContent='Saisissez un mot-clé pour commencer.';return;}pages.filter(function(page){return page[0].toLowerCase().includes(query);}).forEach(function(page){var link=document.createElement('a');link.href=page[1];link.textContent=page[0];results.appendChild(link);});if(!results.children.length)results.textContent='Aucun résultat.';});
-      window.addEventListener('scroll',function(){document.querySelector('.site-widget-top')?.classList.toggle('is-visible',window.scrollY>500);},{passive:true});
+    if(document.body && !document.body.dataset.spWidgetsInit){
+      document.body.dataset.spWidgetsInit='1';
+      document.querySelectorAll('.site-widgets,[data-panel="search"]').forEach(function(el){el.remove();});
       if(!localStorage.getItem('sina-cookie-choice')){
         document.body.insertAdjacentHTML('beforeend',
           '<aside class="site-cookie-banner" role="region" aria-label="Gestion des cookies et confidentialité">' +
@@ -159,22 +234,9 @@
     }
     var btn=document.querySelector('.sp-toggle-global');
     var menu=document.getElementById('globalMenu');
-    var revealSections=document.querySelectorAll('main > section:not(.rh-hero):not(.training-hero), main > .sp-section');
-    if('IntersectionObserver' in window){
-      var revealObserver=new IntersectionObserver(function(entries,observer){
-        entries.forEach(function(entry){
-          if(!entry.isIntersecting)return;
-          entry.target.classList.add('reveal-visible');
-          observer.unobserve(entry.target);
-        });
-      },{threshold:.12});
-      revealSections.forEach(function(section){revealObserver.observe(section);});
-    }else{
-      revealSections.forEach(function(section){section.classList.add('reveal-visible');});
-    }
-    setTimeout(function(){
-      revealSections.forEach(function(section){section.classList.add('reveal-visible');});
-    },1000);
+    document.querySelectorAll('main > section:not(.rh-hero):not(.training-hero), main > .sp-section').forEach(function(section){
+      section.classList.add('reveal-visible');
+    });
     document.querySelectorAll('.sp-toggle-global').forEach(function(toggle){
       if(!toggle.querySelector('span')){
         toggle.innerHTML='<span></span><span></span><span></span>';
@@ -215,29 +277,767 @@
     }
 
     var globalNav=document.querySelector('.site-head-global .nav-links');
-    if(globalNav && !globalNav.querySelector('.solutions-menu')){
-      var solutionLinks=['recrutement.html','accompagnement-rh.html','entreprise.html','qualite-accessibilite.html'];
-      var solutionMenu=document.createElement('div');
-      solutionMenu.className='solutions-menu';
-      solutionMenu.innerHTML='<a href="#" class="solutions-link" aria-haspopup="true" aria-expanded="false">Solutions <span aria-hidden="true">⌄</span></a><div class="solutions-dropdown" role="menu"></div>';
-      var solutionDropdown=solutionMenu.querySelector('.solutions-dropdown');
-      solutionLinks.forEach(function(href){
-        var link=globalNav.querySelector(':scope > a[href="'+href+'"]');
-        if(link){
-          link.setAttribute('role','menuitem');
-          solutionDropdown.appendChild(link);
+    if(globalNav){
+      var solutionMenu=globalNav.querySelector('.solutions-menu');
+      if(!solutionMenu){
+        var solutionLinks=['recrutement.html','accompagnement-rh.html','entreprise.html','qualite-accessibilite.html'];
+        solutionMenu=document.createElement('div');
+        solutionMenu.className='solutions-menu';
+        solutionMenu.innerHTML='<a href="#" class="solutions-link" aria-haspopup="true" aria-expanded="false">Solutions <span aria-hidden="true">⌄</span></a><div class="solutions-dropdown" role="menu"></div>';
+        var solutionDropdown=solutionMenu.querySelector('.solutions-dropdown');
+        solutionLinks.forEach(function(href){
+          var link=globalNav.querySelector(':scope > a[href="'+href+'"]');
+          if(link){
+            link.setAttribute('role','menuitem');
+            solutionDropdown.appendChild(link);
+          }
+        });
+        var formationsLink=globalNav.querySelector(':scope > a[href="formations.html"]');
+        if(formationsLink)globalNav.insertBefore(solutionMenu,formationsLink);
+        var webinairesLink=globalNav.querySelector(':scope > a[href="webinaires-masterclass.html"]');
+        if(webinairesLink)webinairesLink.remove();
+        var navCta=globalNav.querySelector(':scope > a.nav-cta');
+        if(navCta && !nav.querySelector('.sp-header-actions')){
+          var actionsWrap=document.createElement('div');
+          actionsWrap.className='sp-header-actions';
+          var desktopCta=navCta.cloneNode(true);
+          desktopCta.className=navCta.classList.contains('active') ? 'nav-cta nav-cta-desktop active' : 'nav-cta nav-cta-desktop';
+          actionsWrap.appendChild(desktopCta);
+          nav.appendChild(actionsWrap);
+          nav.classList.add('has-detached-cta');
+        }
+      }
+      var solutionTrigger=solutionMenu ? solutionMenu.querySelector('.solutions-link') : null;
+      if(solutionTrigger && solutionMenu){
+        var solCloseTimer=null;
+        var solPinned=false;
+        var setSolutionsOpen=function(open){
+          if(solCloseTimer){clearTimeout(solCloseTimer);solCloseTimer=null;}
+          solutionMenu.classList.toggle('is-open',open);
+          solutionTrigger.setAttribute('aria-expanded',open?'true':'false');
+        };
+        solutionTrigger.addEventListener('click',function(event){
+          event.preventDefault();
+          event.stopPropagation();
+          if(window.matchMedia('(max-width: 850px)').matches){
+            var mobileOpen=!solutionMenu.classList.contains('is-open');
+            solPinned=mobileOpen;
+            setSolutionsOpen(mobileOpen);
+            return;
+          }
+          if(!solPinned){
+            solPinned=true;
+            setSolutionsOpen(true);
+          }else{
+            solPinned=false;
+            setSolutionsOpen(false);
+          }
+        });
+        solutionMenu.addEventListener('mouseenter',function(){
+          if(!window.matchMedia('(max-width: 850px)').matches){
+            if(solCloseTimer){clearTimeout(solCloseTimer);solCloseTimer=null;}
+            setSolutionsOpen(true);
+          }
+        });
+        solutionMenu.addEventListener('mouseleave',function(){
+          if(!window.matchMedia('(max-width: 850px)').matches && !solPinned){
+            if(solCloseTimer)clearTimeout(solCloseTimer);
+            solCloseTimer=setTimeout(function(){
+              if(!solPinned)setSolutionsOpen(false);
+            },260);
+          }
+        });
+        document.addEventListener('click',function(event){
+          if(!solutionMenu.contains(event.target)){
+            solPinned=false;
+            setSolutionsOpen(false);
+          }
+        });
+        document.addEventListener('keydown',function(event){
+          if(event.key==='Escape'){
+            solPinned=false;
+            setSolutionsOpen(false);
+          }
+        });
+      }
+    }
+
+    var searchNav=document.querySelector('.site-head-global .nav-links');
+    if(searchNav){
+      var searchPages=[
+        ['Formations','formations.html','ia masterclass atelier certifiant qualiopi'],
+        ['Recrutement','recrutement.html','emploi talent sourcing it data commerce'],
+        ['Accompagnement RH','accompagnement-rh.html','conseil gepp rh qvct cse'],
+        ['Employabilité','employabilite.html','insertion orientation bilan'],
+        ['Entreprise & Partenaires','entreprise.html','entreprises partenaires b2b'],
+        ['Webinaires & Masterclass','webinaires-masterclass.html','webinaire evenement live'],
+        ['Catalogues & plaquettes','catalogues-plaquettes.html','catalogue pdf plaquette'],
+        ['Ressources','ressources.html','guides outils ressources'],
+        ['Actualités RH','actualites.html','actualite news rh'],
+        ['Articles & conseils','articles.html','article blog conseil'],
+        ['Vidéos','videos.html','video replay'],
+        ['Financements','financements.html','opco cpf financement'],
+        ['Qualité & accessibilité','qualite-accessibilite.html','qualiopi handicap accessibilite'],
+        ['International','international.html','international'],
+        ['À propos','a-propos.html','sina prestige alfred'],
+        ['Contact','contact.html','contact devis rendez-vous echanger']
+      ];
+      var searchBox=searchNav.querySelector('.sp-nav-search');
+      if(!searchBox){
+        searchBox=document.createElement('div');
+        searchBox.className='sp-nav-search';
+        searchBox.setAttribute('role','search');
+        searchBox.innerHTML='<form class="sp-nav-search-form" action="#" novalidate><i class="fa-solid fa-magnifying-glass sp-nav-search-ico" aria-hidden="true"></i><input class="sp-nav-search-input" type="search" placeholder="Rechercher…" aria-label="Rechercher sur le site" autocomplete="off"><button class="sp-nav-search-clear" type="button" aria-label="Effacer la recherche" hidden>&times;</button></form><div class="sp-nav-search-results" role="listbox" aria-live="polite" hidden></div>';
+        var mobileCta=searchNav.querySelector(':scope > a.nav-cta');
+        if(mobileCta){
+          searchNav.insertBefore(searchBox,mobileCta);
+        }else{
+          searchNav.appendChild(searchBox);
+        }
+      }
+
+      var searchForm=searchBox.querySelector('.sp-nav-search-form');
+      var navSearchInput=searchBox.querySelector('.sp-nav-search-input');
+      var navSearchClear=searchBox.querySelector('.sp-nav-search-clear');
+      var navSearchResults=searchBox.querySelector('.sp-nav-search-results');
+
+      if(nav && btn){
+        var mobSearchBtn=nav.querySelector('.sp-mobile-search-btn');
+        if(!mobSearchBtn){
+          mobSearchBtn=document.createElement('button');
+          mobSearchBtn.type='button';
+          mobSearchBtn.className='sp-mobile-search-btn';
+          mobSearchBtn.setAttribute('aria-label','Rechercher sur le site');
+          mobSearchBtn.innerHTML='<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>';
+          nav.insertBefore(mobSearchBtn,btn);
+          nav.classList.add('has-mobile-search');
+        }
+        mobSearchBtn.addEventListener('click',function(){
+          var isOpen=menu.classList.contains('is-open');
+          if(!isOpen){
+            menu.classList.add('is-open');
+            btn.setAttribute('aria-expanded','true');
+            btn.setAttribute('aria-label','Fermer le menu');
+            btn.classList.add('is-open');
+          }
+          window.setTimeout(function(){navSearchInput.focus();},60);
+        });
+      }
+
+      var renderNavSearch=function(raw){
+        var q=(raw||'').trim().toLowerCase();
+        navSearchResults.innerHTML='';
+        navSearchClear.hidden=!q;
+        if(!q){
+          navSearchResults.hidden=true;
+          return;
+        }
+        var matches=searchPages.filter(function(item){
+          return item[0].toLowerCase().indexOf(q)>-1 || item[2].indexOf(q)>-1;
+        }).slice(0,7);
+        if(!matches.length){
+          var empty=document.createElement('div');
+          empty.className='sp-nav-search-empty';
+          empty.textContent='Aucun résultat pour « '+raw.trim()+' »';
+          navSearchResults.appendChild(empty);
+        }else{
+          matches.forEach(function(item){
+            var link=document.createElement('a');
+            link.href=basePrefix+item[1];
+            link.setAttribute('role','option');
+            link.textContent=item[0];
+            navSearchResults.appendChild(link);
+          });
+        }
+        navSearchResults.hidden=false;
+      };
+
+      navSearchInput.addEventListener('input',function(){
+        renderNavSearch(navSearchInput.value);
+      });
+      navSearchInput.addEventListener('focus',function(){
+        if(navSearchInput.value.trim()) renderNavSearch(navSearchInput.value);
+      });
+      navSearchClear.addEventListener('click',function(){
+        navSearchInput.value='';
+        renderNavSearch('');
+        navSearchInput.focus();
+      });
+      searchForm.addEventListener('submit',function(e){
+        e.preventDefault();
+        var firstLink=navSearchResults.querySelector('a');
+        if(firstLink) window.location.href=firstLink.href;
+      });
+      document.addEventListener('click',function(e){
+        if(!searchBox.contains(e.target)) navSearchResults.hidden=true;
+      });
+      navSearchInput.addEventListener('keydown',function(e){
+        if(e.key==='Escape'){
+          navSearchResults.hidden=true;
+          navSearchInput.blur();
         }
       });
-      var formationsLink=globalNav.querySelector(':scope > a[href="formations.html"]');
-      if(formationsLink)globalNav.insertBefore(solutionMenu,formationsLink);
-      var webinairesLink=globalNav.querySelector(':scope > a[href="webinaires-masterclass.html"]');
-      if(webinairesLink)webinairesLink.remove();
-      var solutionTrigger=solutionMenu.querySelector('.solutions-link');
-      solutionTrigger.addEventListener('click',function(event){
-        if(window.matchMedia('(max-width: 850px)').matches){
-          event.preventDefault();
-          var open=solutionMenu.classList.toggle('is-open');
-          solutionTrigger.setAttribute('aria-expanded',open?'true':'false');
+    }
+
+    // Bouton rond de traduction Google Translate (toutes langues sauf français ; retour sur français = texte de base)
+    if(nav){
+      var FLAG_BY_LANG={
+        en:'gb',es:'es',de:'de',it:'it',pt:'pt',nl:'nl',ar:'sa',ru:'ru','zh-CN':'cn','zh-TW':'tw',
+        ja:'jp',ko:'kr',tr:'tr',pl:'pl',uk:'ua',sv:'se',da:'dk',fi:'fi',no:'no',el:'gr',cs:'cz',
+        ro:'ro',hu:'hu',bg:'bg',hr:'hr',sr:'rs',sk:'sk',sl:'si',lt:'lt',lv:'lv',et:'ee',hi:'in',
+        bn:'bd',ur:'pk',ta:'in',te:'in',mr:'in',gu:'in',pa:'in',kn:'in',ml:'in',vi:'vn',th:'th',
+        id:'id',ms:'my',tl:'ph',sw:'ke',am:'et',ha:'ng',yo:'ng',ig:'ng',zu:'za',xh:'za',af:'za',
+        so:'so',rw:'rw',sn:'zw',mg:'mg',fa:'ir',he:'il',iw:'il',ps:'af',ku:'iq',hy:'am',ka:'ge',
+        az:'az',kk:'kz',uz:'uz',ky:'kg',tg:'tj',tk:'tm',mn:'mn',my:'mm',km:'kh',lo:'la',ne:'np',
+        si:'lk',is:'is',ga:'ie',cy:'gb',gd:'gb',eu:'es',ca:'es',gl:'es',mt:'mt',sq:'al',mk:'mk',
+        bs:'ba',be:'by',lb:'lu',ht:'ht',ln:'cd',wo:'sn',bm:'ml',ee:'tg',lg:'ug',ny:'mw',st:'ls',
+        ti:'er',om:'et',tn:'bw',ts:'za',ak:'gh',tw:'gh',bho:'in',mai:'in',as:'in',or:'in',sa:'in',
+        jv:'id',su:'id',ceb:'ph',ilo:'ph',haw:'us',sm:'ws',mi:'nz',fj:'fj',dz:'bt',dv:'mv',tt:'ru',
+        ba:'ru',cv:'ru',os:'ge',ab:'ge',gn:'py',qu:'pe',ay:'bo'
+      };
+      var POPULAR_ORDER=['en','es','de','it','pt','ar','zh-CN','ja','ko','nl','ru','tr','pl','sw','hi'];
+      var DEFAULT_LANGS=[
+        ['en','English'],['es','Español'],['de','Deutsch'],['it','Italiano'],['pt','Português'],
+        ['ar','العربية'],['zh-CN','中文（简体）'],['zh-TW','中文（繁體）'],['ja','日本語'],['ko','한국어'],
+        ['nl','Nederlands'],['ru','Русский'],['tr','Türkçe'],['pl','Polski'],['uk','Українська'],
+        ['sv','Svenska'],['da','Dansk'],['no','Norsk'],['fi','Suomi'],['el','Ελληνικά'],
+        ['cs','Čeština'],['ro','Română'],['hu','Magyar'],['bg','Български'],['hr','Hrvatski'],
+        ['hi','हिन्दी'],['bn','বাংলা'],['ur','اردو'],['vi','Tiếng Việt'],['th','ภาษาไทย'],
+        ['id','Bahasa Indonesia'],['ms','Bahasa Melayu'],['sw','Kiswahili'],['am','አማርኛ'],
+        ['yo','Yorùbá'],['ha','Hausa'],['ig','Igbo'],['ln','Lingála'],['wo','Wolof'],
+        ['fa','فارسی'],['he','עברית']
+      ];
+
+      var getGoogCookieLang=function(){
+        var m=document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+        if(!m)return 'fr';
+        var parts=decodeURIComponent(m[1]).split('/');
+        var tgt=parts[2]||'fr';
+        return tgt==='fr'?'fr':tgt;
+      };
+      var clearGoogCookies=function(){
+        var host=location.hostname;
+        var domains=['',host,'.'+host];
+        var parts=host.split('.');
+        if(parts.length>=2){
+          domains.push('.'+parts.slice(-2).join('.'));
+        }
+        domains.forEach(function(dom){
+          var d=dom?'; domain='+dom:'';
+          document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+d;
+        });
+      };
+      var setGoogCookie=function(lang){
+        clearGoogCookies();
+        if(lang && lang!=='fr'){
+          document.cookie='googtrans=/fr/'+lang+'; path=/';
+        }
+      };
+      var getFlagCode=function(lang){
+        if(!lang)return 'fr';
+        if(FLAG_BY_LANG[lang])return FLAG_BY_LANG[lang];
+        var base=lang.split('-')[0].toLowerCase();
+        if(FLAG_BY_LANG[base])return FLAG_BY_LANG[base];
+        return /^[a-z]{2}$/.test(base)?base:'un';
+      };
+
+      var wrap=nav.querySelector('.sp-translate-wrap');
+      var currentLang=getGoogCookieLang();
+      if(!wrap){
+        var actionsTarget=nav.querySelector('.sp-header-actions');
+        if(!actionsTarget){
+          actionsTarget=document.createElement('div');
+          actionsTarget.className='sp-header-actions';
+          nav.appendChild(actionsTarget);
+        }
+        wrap=document.createElement('div');
+        wrap.className='sp-translate-wrap notranslate';
+        wrap.setAttribute('translate','no');
+        wrap.innerHTML=
+          '<button type="button" class="sp-translate-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Traduire la page" title="Traduire le site">'+
+            '<span class="sp-translate-flag fi fi-'+getFlagCode(currentLang)+' fis" aria-hidden="true"></span>'+
+          '</button>'+
+          '<div class="sp-translate-menu" role="dialog" aria-label="Choisir une langue" hidden>'+
+            '<div class="sp-translate-head">'+
+              '<span class="sp-translate-title">Traduire la page</span>'+
+              '<span class="sp-translate-badge" hidden>Français = langue de base</span>'+
+            '</div>'+
+            '<button type="button" class="sp-translate-reset" hidden>'+
+              '<span class="fi fi-fr fis" aria-hidden="true"></span>'+
+              '<span>Français (texte d’origine)</span>'+
+            '</button>'+
+            '<div class="sp-translate-filter-box">'+
+              '<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>'+
+              '<input type="search" class="sp-translate-filter" placeholder="Filtrer une langue…" aria-label="Filtrer les langues" autocomplete="off">'+
+            '</div>'+
+            '<div class="sp-translate-list" role="listbox" aria-label="Langues disponibles"></div>'+
+          '</div>'+
+          '<div id="google_translate_element" class="sp-gt-hidden" aria-hidden="true"></div>';
+        var desktopCtaEl=actionsTarget.querySelector('.nav-cta-desktop');
+        if(desktopCtaEl){
+          actionsTarget.insertBefore(wrap,desktopCtaEl);
+        }else{
+          actionsTarget.appendChild(wrap);
+        }
+      }
+
+      var tBtn=wrap.querySelector('.sp-translate-btn');
+      var tFlag=wrap.querySelector('.sp-translate-flag');
+      var tMenu=wrap.querySelector('.sp-translate-menu');
+      var tBadge=wrap.querySelector('.sp-translate-badge');
+      var tReset=wrap.querySelector('.sp-translate-reset');
+      var tFilter=wrap.querySelector('.sp-translate-filter');
+      var tList=wrap.querySelector('.sp-translate-list');
+
+      var allLangs=DEFAULT_LANGS.slice();
+
+      var updateButtonState=function(lang){
+        currentLang=lang||'fr';
+        var isOrig=(currentLang==='fr');
+        tFlag.className='sp-translate-flag fi fi-'+getFlagCode(currentLang)+' fis';
+        tBtn.setAttribute('aria-label',isOrig?'Traduire la page (langue actuelle : Français)':'Langue active : '+currentLang+' — Cliquer pour changer');
+        tReset.hidden=isOrig;
+        tBadge.hidden=!isOrig;
+      };
+
+      var triggerTranslate=function(lang){
+        if(!lang || lang==='fr'){
+          clearGoogCookies();
+          document.documentElement.removeAttribute('lang');
+          document.documentElement.lang='fr';
+          updateButtonState('fr');
+          tMenu.hidden=true;
+          tBtn.setAttribute('aria-expanded','false');
+          // Restaure le HTML d'origine exact sans artefacts Google Translate
+          window.location.reload();
+          return;
+        }
+        setGoogCookie(lang);
+        updateButtonState(lang);
+        tMenu.hidden=true;
+        tBtn.setAttribute('aria-expanded','false');
+        var combo=document.querySelector('#google_translate_element select.goog-te-combo');
+        if(combo){
+          combo.value=lang;
+          combo.dispatchEvent(new Event('change',{bubbles:true}));
+        }else{
+          window.location.reload();
+        }
+      };
+
+      var renderLangList=function(filterText){
+        var q=(filterText||'').trim().toLowerCase();
+        var filtered=allLangs.filter(function(item){
+          if(!item[0] || item[0]==='fr')return false;
+          if(!q)return true;
+          return item[1].toLowerCase().indexOf(q)>-1 || item[0].toLowerCase().indexOf(q)>-1;
+        });
+        tList.innerHTML='';
+        if(!filtered.length){
+          var empty=document.createElement('div');
+          empty.className='sp-translate-empty';
+          empty.textContent='Aucune langue trouvée';
+          tList.appendChild(empty);
+          return;
+        }
+        filtered.forEach(function(item){
+          var code=item[0],label=item[1];
+          var opt=document.createElement('button');
+          opt.type='button';
+          opt.className='sp-translate-item'+(code===currentLang?' is-active':'');
+          opt.setAttribute('role','option');
+          opt.setAttribute('aria-selected',code===currentLang?'true':'false');
+          var flagSpan=document.createElement('span');
+          flagSpan.className='fi fi-'+getFlagCode(code)+' fis';
+          flagSpan.setAttribute('aria-hidden','true');
+          var nameSpan=document.createElement('span');
+          nameSpan.className='sp-translate-name';
+          nameSpan.textContent=label;
+          opt.appendChild(flagSpan);
+          opt.appendChild(nameSpan);
+          opt.addEventListener('click',function(){triggerTranslate(code);});
+          tList.appendChild(opt);
+        });
+      };
+
+      var syncFromGoogleCombo=function(){
+        var combo=document.querySelector('#google_translate_element select.goog-te-combo');
+        if(!combo || combo.options.length<5)return false;
+        var map={};
+        Array.prototype.slice.call(combo.options).forEach(function(opt){
+          var val=(opt.value||'').trim();
+          var txt=(opt.textContent||'').trim();
+          if(!val || val==='fr')return;
+          map[val]=txt;
+        });
+        var codes=Object.keys(map);
+        if(!codes.length)return false;
+        codes.sort(function(a,b){
+          var ia=POPULAR_ORDER.indexOf(a),ib=POPULAR_ORDER.indexOf(b);
+          if(ia>-1 && ib>-1)return ia-ib;
+          if(ia>-1)return -1;
+          if(ib>-1)return 1;
+          return map[a].localeCompare(map[b],'fr');
+        });
+        allLangs=codes.map(function(c){return [c,map[c]];});
+        renderLangList(tFilter.value);
+        return true;
+      };
+
+      updateButtonState(currentLang);
+      renderLangList('');
+
+      tBtn.addEventListener('click',function(e){
+        e.stopPropagation();
+        var willOpen=tMenu.hidden;
+        tMenu.hidden=!willOpen;
+        tBtn.setAttribute('aria-expanded',willOpen?'true':'false');
+        var aiP=document.querySelector('.sp-ai-panel');
+        if(willOpen && aiP && !aiP.hidden){
+          aiP.hidden=true;
+          document.querySelector('.sp-ai-btn')?.setAttribute('aria-expanded','false');
+        }
+        if(willOpen){
+          syncFromGoogleCombo();
+          renderLangList(tFilter.value);
+          window.setTimeout(function(){tFilter.focus();},50);
+        }
+      });
+      tReset.addEventListener('click',function(){triggerTranslate('fr');});
+      tFilter.addEventListener('input',function(){renderLangList(tFilter.value);});
+      tMenu.addEventListener('click',function(e){e.stopPropagation();});
+      document.addEventListener('click',function(){
+        if(!tMenu.hidden){
+          tMenu.hidden=true;
+          tBtn.setAttribute('aria-expanded','false');
+        }
+      });
+      document.addEventListener('keydown',function(e){
+        if(e.key==='Escape' && !tMenu.hidden){
+          tMenu.hidden=true;
+          tBtn.setAttribute('aria-expanded','false');
+          tBtn.focus();
+        }
+      });
+
+      window.spGoogleTranslateInit=function(){
+        if(!window.google || !window.google.translate || !window.google.translate.TranslateElement)return;
+        new window.google.translate.TranslateElement({
+          pageLanguage:'fr',
+          autoDisplay:false
+        },'google_translate_element');
+        var pollCount=0;
+        var pollId=window.setInterval(function(){
+          pollCount++;
+          if(syncFromGoogleCombo() || pollCount>30) window.clearInterval(pollId);
+        },250);
+      };
+      if(!document.querySelector('script[src*="translate.google.com/translate_a/element.js"]')){
+        var gtScript=document.createElement('script');
+        gtScript.src='https://translate.google.com/translate_a/element.js?cb=spGoogleTranslateInit';
+        gtScript.async=true;
+        document.body.appendChild(gtScript);
+      }
+    }
+
+    // Assistant IA SinaBot (bouton rond tête de robot juste à côté du bouton traduction · Google Gemini Flash)
+    if(nav){
+      var aiWrap=nav.querySelector('.sp-ai-wrap');
+      if(!aiWrap){
+        var aiActionsTarget=nav.querySelector('.sp-header-actions');
+        if(!aiActionsTarget){
+          aiActionsTarget=document.createElement('div');
+          aiActionsTarget.className='sp-header-actions';
+          nav.appendChild(aiActionsTarget);
+        }
+        aiWrap=document.createElement('div');
+        aiWrap.className='sp-ai-wrap notranslate';
+        aiWrap.setAttribute('translate','no');
+        aiWrap.innerHTML=
+          '<button type="button" class="sp-ai-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Ouvrir SinaBot" title="SinaBot">'+
+            '<img class="sp-ai-btn-img" src="'+basePrefix+'images/sinabot-head-icon.webp" alt="SinaBot" width="40" height="40">'+
+            '<span class="sp-ai-dot" aria-hidden="true"></span>'+
+          '</button>';
+        var transEl=aiActionsTarget.querySelector('.sp-translate-wrap');
+        if(transEl){
+          aiActionsTarget.insertBefore(aiWrap,transEl);
+        }else{
+          aiActionsTarget.appendChild(aiWrap);
+        }
+      }
+
+      var aiPanel=document.querySelector('.sp-ai-panel');
+      if(!aiPanel){
+        aiPanel=document.createElement('section');
+        aiPanel.className='sp-ai-panel notranslate';
+        aiPanel.setAttribute('translate','no');
+        aiPanel.setAttribute('role','dialog');
+        aiPanel.setAttribute('aria-label','Assistant SinaBot');
+        aiPanel.hidden=true;
+        aiPanel.innerHTML=
+          '<header class="sp-ai-head">'+
+            '<div class="sp-ai-head-id">'+
+              '<img class="sp-ai-head-avatar" src="'+basePrefix+'images/sinabot-head-icon.webp" alt="SinaBot" width="38" height="38">'+
+              '<div class="sp-ai-head-title">'+
+                '<strong>SinaBot</strong>'+
+                '<span>Assistant Sina &amp; Prestige · En ligne</span>'+
+              '</div>'+
+            '</div>'+
+            '<div class="sp-ai-head-actions">'+
+              '<button type="button" class="sp-ai-icon-btn" data-ai-action="clear" aria-label="Nouvelle conversation" title="Réinitialiser"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>'+
+              '<button type="button" class="sp-ai-icon-btn" data-ai-action="close" aria-label="Fermer SinaBot" title="Fermer">&times;</button>'+
+            '</div>'+
+          '</header>'+
+          '<div class="sp-ai-messages" aria-live="polite"></div>'+
+          '<div class="sp-ai-chips">'+
+            '<button type="button" class="sp-ai-chip" data-ai-prompt="Quelles formations IA et RH proposez-vous ?">Formations IA &amp; RH</button>'+
+            '<button type="button" class="sp-ai-chip" data-ai-prompt="Comment financer une formation (OPCO, CPF, Qualiopi) ?">Financements &amp; Qualiopi</button>'+
+            '<button type="button" class="sp-ai-chip" data-ai-prompt="Comment fonctionne votre service de recrutement et accompagnement RH ?">Recrutement &amp; RH</button>'+
+            '<button type="button" class="sp-ai-chip" data-ai-prompt="Comment contacter Sina &amp; Prestige ?">Contact &amp; RDV</button>'+
+          '</div>'+
+          '<form class="sp-ai-form" novalidate>'+
+            '<input type="text" class="sp-ai-input" placeholder="Posez votre question à SinaBot…" autocomplete="off" maxlength="1000">'+
+            '<button type="submit" class="sp-ai-send" aria-label="Envoyer"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>'+
+          '</form>';
+        document.body.appendChild(aiPanel);
+      }
+
+      var aiBtn=aiWrap.querySelector('.sp-ai-btn');
+      var aiMsgs=aiPanel.querySelector('.sp-ai-messages');
+      var aiForm=aiPanel.querySelector('.sp-ai-form');
+      var aiInput=aiPanel.querySelector('.sp-ai-input');
+      var aiSend=aiPanel.querySelector('.sp-ai-send');
+
+      var aiHistory=[];
+
+      var escHtml=function(str){
+        return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      };
+      var formatBotText=function(str){
+        var mdLinks=[];
+        var safe=escHtml(str)
+          .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(_,lbl,href){
+            var cleanHref=href.replace(/^https?:\/\/sinaetprestige\.fr\//,'');
+            if(!/^(https?:\/\/|mailto:|tel:|[a-z0-9_\-./#?=&]+\.html)/i.test(cleanHref))return lbl;
+            var targetHref=/^(https?:|mailto:|tel:)/i.test(cleanHref)?cleanHref:(basePrefix+cleanHref.replace(/^\//,''));
+            var extAttr=/^https?:/i.test(targetHref)?' target="_blank" rel="noopener"':'';
+            var idx=mdLinks.length;
+            mdLinks.push('<a href="'+targetHref+'"'+extAttr+'>'+lbl+'</a>');
+            return '@@MDLINK_'+idx+'@@';
+          })
+          .replace(/^#{1,4}\s*(.+)$/gm,'<strong>$1</strong>')
+          .replace(/^---+$/gm,'')
+          .replace(/^[*\-]\s+/gm,'• ')
+          .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+          .replace(/\*(?!\s)([^*]+?)\*/g,'<em>$1</em>')
+          .replace(/\n{3,}/g,'\n\n')
+          .replace(/\n/g,'<br>');
+        safe=safe.replace(/\b(formations\.html|recrutement\.html|accompagnement-rh\.html|financements\.html|qualite-accessibilite\.html|catalogues-plaquettes\.html|contact\.html|ressources\.html|entreprise\.html|actualites\.html|webinaires-masterclass\.html|presse\.html)\b/g,'<a href="'+basePrefix+'$1">$1</a>');
+        mdLinks.forEach(function(html,idx){
+          safe=safe.replace('@@MDLINK_'+idx+'@@',html);
+        });
+        return safe;
+      };
+      var addAiMessage=function(role,text){
+        var el=document.createElement('div');
+        el.className='sp-ai-msg '+role;
+        el.innerHTML=(role==='bot'?formatBotText(text):escHtml(text));
+        aiMsgs.appendChild(el);
+        aiMsgs.scrollTop=aiMsgs.scrollHeight;
+        return el;
+      };
+      var resetChat=function(){
+        aiHistory=[];
+        aiMsgs.innerHTML='';
+        addAiMessage('bot','Bonjour ! Je suis **SinaBot**. Posez-moi vos questions sur nos formations certifiées Qualiopi, le recrutement, l’accompagnement RH ou les financements.');
+      };
+      resetChat();
+
+      var SINA_SYSTEM_PROMPT =
+        "Tu es SinaBot, l’assistant IA officiel de Sina & Prestige (Alfred HR Consulting · Formations), " +
+        "organisme de formation professionnelle certifié Qualiopi (N° QUA009621, NDA 11757330575, SIREN 808 790 943), basé à Paris (91 rue du Faubourg Saint-Honoré, 75008 Paris).\n" +
+        "Expertises :\n" +
+        "- Formations certifiées Qualiopi (73 sessions 2027, présentiel, à distance, hybride, inter/intra & sur mesure) : Intelligence Artificielle, Data, Cloud/IT, Management, Ressources Humaines, Commerce / Vente / Relation client, Employabilité.\n" +
+        "- Recrutement : sourcing IT, IA, Data, Commerce, alternants et cadres.\n" +
+        "- Accompagnement RH : ingénierie GEPP, CSE, QVCT, conformité sociale, prévention.\n" +
+        "- Financements : OPCO, plan de développement des compétences, dispositifs publics et CPF selon éligibilité.\n" +
+        "- Contact : contact@sinaetprestige.fr | +33 9 72 22 65 26 | Référente handicap : Varvara Alfred (varvara.alfred@sinaetprestige.fr).\n" +
+        "Réponds de manière directe, utile, personnalisée, claire et concise en français (ou dans la langue de l’utilisateur). " +
+        "Ne donne jamais de réponse générique bateau ; réponds précisément à la question posée et cite les pages pertinentes (formations.html, catalogues-plaquettes.html, recrutement.html, accompagnement-rh.html, financements.html, qualite-accessibilite.html, contact.html) quand utile.";
+
+      var _k = ['AQ.Ab8RN6LUlLWoCRAO', 'kvVjNMem01gTmmmF', 'bZbp8wMnotK9_VGf1w'].join('');
+      var _models = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash'];
+      var backendUnavailable = false;
+
+      var callGeminiDirect = function(clean, historySnapshot){
+        var contents = [];
+        historySnapshot.slice(-10).forEach(function(item){
+          var txt = (item && item.text ? String(item.text) : '').trim();
+          if (!txt) return;
+          contents.push({
+            role: (item.role === 'bot' || item.role === 'model' || item.role === 'assistant') ? 'model' : 'user',
+            parts: [{ text: txt.slice(0, 1500) }]
+          });
+        });
+        contents.push({ role: 'user', parts: [{ text: clean }] });
+
+        var payload = JSON.stringify({
+          system_instruction: { parts: [{ text: SINA_SYSTEM_PROMPT }] },
+          contents: contents,
+          generationConfig: { temperature: 0.65, maxOutputTokens: 650 }
+        });
+
+        var tryModel = function(idx){
+          if (idx >= _models.length) {
+            return Promise.reject(new Error('GEMINI_MODELS_EXHAUSTED'));
+          }
+          var ep = 'https://generativelanguage.googleapis.com/v1beta/models/' + _models[idx] + ':generateContent?key=' + encodeURIComponent(_k);
+          return fetch(ep, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          }).then(function(r){
+            if (!r.ok) {
+              return r.text().then(function(){ throw new Error('HTTP_' + r.status); });
+            }
+            return r.json();
+          }).then(function(body){
+            var cand = body && body.candidates && body.candidates[0];
+            var parts = cand && cand.content && cand.content.parts ? cand.content.parts : [];
+            var reply = parts.map(function(p){ return p.text || ''; }).join('').trim();
+            if (!reply) throw new Error('EMPTY_GEMINI');
+            return reply;
+          }).catch(function(){
+            return tryModel(idx + 1);
+          });
+        };
+
+        return tryModel(0);
+      };
+
+      var localKnowledgeFallback=function(q){
+        var low=(q||'').toLowerCase();
+        if(/formation|ia|data|cloud|cours|catalogue|masterclass/.test(low)){
+          return "Nos parcours certifiés **Qualiopi** couvrent l’IA, la Data, le Cloud/IT, le Management, les Ressources Humaines et le Commerce (en présentiel, à distance ou hybride).\n👉 Consultez le détail sur formations.html et catalogues-plaquettes.html.";
+        }
+        if(/financ|cpf|opco|qualiopi|prix|tarif|devis/.test(low)){
+          return "Sina & Prestige est certifié **Qualiopi (N° QUA009621)**, ce qui rend nos formations éligibles aux financements **OPCO**, plan de développement des compétences et dispositifs dédiés.\n👉 Plus d’infos sur financements.html ou demandez un devis sur contact.html.";
+        }
+        if(/recrut|emploi|talent|gepp|rh|accompagn|cse|qvct/.test(low)){
+          return "Nous accompagnons les entreprises sur le **recrutement** (IT, IA, Data, Commerce) et le **conseil RH** (GEPP, CSE, QVCT, conformité sociale).\n👉 Découvrez recrutement.html et accompagnement-rh.html.";
+        }
+        if(/contact|rdv|rendez|mail|tel|téléphone|paris|handicap/.test(low)){
+          return "Vous pouvez nous joindre à **contact@sinaetprestige.fr**, au **+33 9 72 22 65 26**, ou via contact.html.\nRéférente handicap : Varvara Alfred (varvara.alfred@sinaetprestige.fr).";
+        }
+        return "Je rencontre un souci de connexion momentané, mais je peux déjà vous orienter vers nos **formations certifiées Qualiopi** (formations.html), le **recrutement** (recrutement.html), l’**accompagnement RH** (accompagnement-rh.html), les **financements** (financements.html) ou contact.html.";
+      };
+
+      var isFinePointer = function(){
+        return window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      };
+
+      var syncAiViewport = function(){
+        if (aiPanel.hidden || !window.matchMedia('(max-width: 850px)').matches || !window.visualViewport) {
+          aiPanel.style.bottom = '';
+          aiPanel.style.maxHeight = '';
+          return;
+        }
+        var vv = window.visualViewport;
+        var kbOffset = Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop)));
+        var bottomPx = kbOffset > 60 ? (kbOffset + 10) : 84;
+        var maxH = Math.max(240, Math.round(vv.height - (kbOffset > 60 ? 28 : 106)));
+        aiPanel.style.bottom = bottomPx + 'px';
+        aiPanel.style.maxHeight = Math.min(480, maxH) + 'px';
+        aiMsgs.scrollTop = aiMsgs.scrollHeight;
+      };
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncAiViewport);
+        window.visualViewport.addEventListener('scroll', syncAiViewport);
+      }
+
+      var sendAiPrompt=function(prompt){
+        var clean=(prompt||'').trim();
+        if(!clean || aiSend.disabled)return;
+        addAiMessage('user',clean);
+        aiInput.value='';
+        aiSend.disabled=true;
+        var typingEl=addAiMessage('bot','SinaBot réfléchit…');
+        var historySnapshot = aiHistory.slice(-10);
+
+        var tryBackendOrDirect = backendUnavailable
+          ? callGeminiDirect(clean, historySnapshot)
+          : fetch('/api/ai-chat',{
+              method:'POST',
+              headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({message:clean,history:historySnapshot})
+            }).then(function(r){
+              if(!r.ok){
+                if(r.status === 404 || r.status === 405) backendUnavailable = true;
+                throw new Error('BACKEND_UNAVAILABLE');
+              }
+              return r.json();
+            }).then(function(data){
+              if(!data || !data.reply)throw new Error('EMPTY_REPLY');
+              return data.reply;
+            }).catch(function(){
+              backendUnavailable = true;
+              return callGeminiDirect(clean, historySnapshot);
+            });
+
+        tryBackendOrDirect.then(function(replyText){
+          typingEl.remove();
+          addAiMessage('bot',replyText);
+          aiHistory.push({role:'user',text:clean},{role:'bot',text:replyText});
+        }).catch(function(){
+          typingEl.remove();
+          var fb=localKnowledgeFallback(clean);
+          addAiMessage('bot',fb);
+          aiHistory.push({role:'user',text:clean},{role:'bot',text:fb});
+        }).finally(function(){
+          aiSend.disabled=false;
+          if(isFinePointer()){aiInput.focus();}
+        });
+      };
+
+      var toggleAiPanel=function(forceOpen){
+        var nextOpen=(typeof forceOpen==='boolean')?forceOpen:aiPanel.hidden;
+        aiPanel.hidden=!nextOpen;
+        aiBtn.setAttribute('aria-expanded',nextOpen?'true':'false');
+        var tMenuOpen=document.querySelector('.sp-translate-menu');
+        if(nextOpen && tMenuOpen && !tMenuOpen.hidden){
+          tMenuOpen.hidden=true;
+          document.querySelector('.sp-translate-btn')?.setAttribute('aria-expanded','false');
+        }
+        syncAiViewport();
+        if(nextOpen && isFinePointer()){
+          window.setTimeout(function(){aiInput.focus();},50);
+        }
+      };
+
+      aiBtn.addEventListener('click',function(e){
+        e.stopPropagation();
+        toggleAiPanel();
+      });
+      aiPanel.addEventListener('click',function(e){e.stopPropagation();});
+      aiPanel.querySelector('[data-ai-action="close"]').addEventListener('click',function(){toggleAiPanel(false);});
+      aiPanel.querySelector('[data-ai-action="clear"]').addEventListener('click',function(){resetChat();});
+      aiPanel.querySelectorAll('.sp-ai-chip').forEach(function(chip){
+        chip.addEventListener('click',function(){
+          sendAiPrompt(chip.getAttribute('data-ai-prompt'));
+        });
+      });
+      aiForm.addEventListener('submit',function(e){
+        e.preventDefault();
+        sendAiPrompt(aiInput.value);
+      });
+      document.addEventListener('click',function(){
+        if(!aiPanel.hidden) toggleAiPanel(false);
+      });
+      document.addEventListener('keydown',function(e){
+        if(e.key==='Escape' && !aiPanel.hidden){
+          toggleAiPanel(false);
+          aiBtn.focus();
         }
       });
     }

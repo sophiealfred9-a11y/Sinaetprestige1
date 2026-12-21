@@ -3,6 +3,8 @@
   color: #061a45;
 }
 
+.veille-rh-page main section,
+.veille-rh-page main section *,
 .veille-rh-page main > .sp-section,
 .veille-rh-page main > .sp-section * {
   opacity: 1 !important;

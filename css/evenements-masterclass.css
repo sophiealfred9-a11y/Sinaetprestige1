@@ -178,3 +178,35 @@ body.mc-modal-open{overflow:hidden}
 .masterclass-btn.primary{background:#f5b51b;border-color:#f5b51b;color:#07183d}
 @media(max-width:850px){.masterclass-hero{min-height:560px;background-position:65% center}.masterclass-hero-inner{min-height:560px;width:calc(100% - 28px);padding:30px 0 34px}.masterclass-title,.masterclass-lead{width:100%}.masterclass-title{font-size:34px}.masterclass-actions{display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding-bottom:4px}.masterclass-btn{flex:0 0 auto;width:auto;min-height:42px;padding:9px 12px;font-size:12px;white-space:nowrap}}
 @media(max-width:520px){.masterclass-title{font-size:30px}.masterclass-actions{overflow-x:auto;padding-bottom:4px}.masterclass-btn{flex:0 0 auto}}
+
+/* Masterclass 2027 agenda & retour en images (Drive integration) */
+.mc-agenda-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.mc-event-card{border:1px solid var(--mc-line);border-top:3px solid var(--mc-gold);border-radius:12px;background:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(8,35,85,.04)}
+.mc-event-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mc-date-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--mc-blue);color:#fff;font-size:12px;font-weight:800}
+.mc-level-tag{font-size:12px;font-weight:700;color:#4d5e7e}
+.mc-event-card h3{font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.22;color:var(--mc-blue);margin:0}
+.mc-event-card p{font-size:14px;line-height:1.55;color:#405673;margin:0}
+.mc-event-meta{font-size:12.5px;color:#405673;font-weight:600}
+.mc-event-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.mc-year-details{border:1px solid var(--mc-line);border-radius:12px;background:#fff;padding:16px 20px}
+.mc-year-details>summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--mc-blue);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mc-year-details>summary::-webkit-details-marker{display:none}
+.mc-year-details>summary::after{content:"⌄";font-size:16px;transition:transform .2s ease}
+.mc-year-details[open]>summary::after{transform:rotate(180deg)}
+.mc-months-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.mc-month-card{border:1px solid var(--mc-line);border-radius:10px;background:#f8fafd;padding:12px 14px}
+.mc-month-card h4{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--mc-blue);text-transform:uppercase;letter-spacing:.04em}
+.mc-month-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mc-month-list li{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:start;padding-top:8px;border-top:1px solid #e2e8f0;font-size:13px;line-height:1.4}
+.mc-month-list li time{font-weight:800;color:var(--mc-blue);font-size:12px}
+.mc-month-list li small{display:block;color:#526a79;font-size:11.5px;margin-top:2px}
+.mc-month-list li a{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--mc-blue);text-decoration:underline}
+.mc-cat-banner{margin-top:18px;padding:16px 20px;border-radius:12px;background:#fcf8ed;border:1px solid #e5cf94;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mc-cat-banner strong{display:block;color:var(--mc-blue);font-size:15px}
+.mc-cat-banner span{display:block;color:#405673;font-size:13px}
+.mc-retour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mc-retour-fig{margin:0;border:1px solid var(--mc-line);border-radius:12px;overflow:hidden;background:#fff}
+.mc-retour-fig img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.mc-retour-fig figcaption{padding:11px 14px;font-size:13px;color:#405673;line-height:1.45}
+@media(max-width:780px){.mc-agenda-grid,.mc-months-grid,.mc-retour-grid{grid-template-columns:1fr}}

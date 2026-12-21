@@ -237,9 +237,9 @@
 .cat-fan-body .cat-btn {
   margin-top: auto;
   width: 100%;
-  padding: 11px 16px !important;
+  padding: 11px 20px !important;
   font-size: 13px !important;
-  border-radius: 10px !important;
+  border-radius: 9999px !important;
   justify-content: center !important;
   gap: 8px;
 }

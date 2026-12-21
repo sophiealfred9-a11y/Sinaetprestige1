@@ -4,10 +4,12 @@ body.policy-page {
   color: #061a45;
 }
 
+body.policy-page main section,
+body.policy-page main section *,
 body.policy-page main > .content,
 body.policy-page main > .content > * {
   opacity: 1 !important;
-  visibility: visible;
+  visibility: visible !important;
   animation: none !important;
 }
 

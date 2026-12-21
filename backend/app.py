@@ -15,7 +15,10 @@ import secrets
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 import os
+import json
 import logging
+import urllib.request
+import urllib.error
 from datetime import datetime
 import re
 from dotenv import load_dotenv
@@ -50,6 +53,8 @@ SMTP_PASSWORD = os.getenv('SMTP_PASSWORD', '')
 # Environment
 ENVIRONMENT = os.getenv('ENVIRONMENT', 'development')
 DEBUG_MODE = ENVIRONMENT == 'development'
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', '').strip()
+GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite').strip() or 'gemini-3.5-flash-lite'
 
 # Initialize extensions
 CORS(app)
@@ -336,6 +341,96 @@ def contact():
     except Exception as e:
         logger.error(f"Error processing contact form: {str(e)}", exc_info=True)
         return jsonify({'error': 'An error occurred. Please try again later.'}), 500
+
+SINA_SYSTEM_PROMPT = (
+    "Tu es SinaBot, l'assistant IA officiel de Sina & Prestige (Alfred HR Consulting · Formations), "
+    "organisme de formation certifié Qualiopi (N° QUA009621, NDA 11757330575, SIREN 808 790 943), situé à Paris.\n"
+    "Domaines d'expertise :\n"
+    "- Formations certifiées Qualiopi (présentiel, à distance, hybride, inter/intra) : Intelligence Artificielle, Data, Cloud, IT, Management, Ressources Humaines, Commerce / Vente / Relation client, Employabilité.\n"
+    "- Recrutement : sourcing IT, IA, Data, Commerce, alternants et cadres.\n"
+    "- Accompagnement RH : ingénierie GEPP, CSE, QVCT, conformité sociale, prévention.\n"
+    "- Financements : OPCO, plan de développement des compétences, dispositifs publics et CPF selon éligibilité.\n"
+    "- Contact : contact@sinaetprestige.fr | +33 9 72 22 65 26 | Référente handicap : Varvara Alfred (varvara.alfred@sinaetprestige.fr).\n"
+    "Réponds de façon claire, concise, professionnelle et chaleureuse en français (ou dans la langue de l'utilisateur). "
+    "Ne promets jamais de prix non vérifié et oriente vers contact.html ou formations.html quand un échange personnalisé est utile."
+)
+
+
+def _call_gemini_flash(messages, system_prompt):
+    models_to_try = [GEMINI_MODEL]
+    for fallback in ('gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-flash-latest'):
+        if fallback not in models_to_try:
+            models_to_try.append(fallback)
+
+    last_error = None
+    for model_name in models_to_try:
+        endpoint = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model_name}:generateContent?key={GEMINI_API_KEY}"
+        )
+        payload = {
+            "system_instruction": {"parts": [{"text": system_prompt}]},
+            "contents": messages,
+            "generationConfig": {"temperature": 0.6, "maxOutputTokens": 600}
+        }
+        req = urllib.request.Request(
+            endpoint,
+            data=json.dumps(payload).encode('utf-8'),
+            headers={'Content-Type': 'application/json'},
+            method='POST'
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                body = json.loads(resp.read().decode('utf-8'))
+            cands = body.get('candidates') or []
+            parts = ((cands[0].get('content') or {}).get('parts') or []) if cands else []
+            text = "".join(p.get('text', '') for p in parts).strip()
+            if text:
+                return text, model_name
+        except urllib.error.HTTPError as he:
+            err_body = he.read().decode('utf-8', errors='ignore')
+            last_error = f"HTTP {he.code}: {err_body[:200]}"
+            logger.warning(f"Gemini model {model_name} HTTP error: {last_error}")
+            if he.code in (400, 401, 403):
+                break
+        except Exception as exc:
+            last_error = str(exc)
+            logger.warning(f"Gemini model {model_name} error: {last_error}")
+    raise RuntimeError(last_error or "Gemini response empty")
+
+
+@app.route('/api/ai-chat', methods=['POST'])
+@app.route('/ai-chat', methods=['POST'])
+@csrf.exempt
+@limiter.limit("30 per hour")
+def ai_chat():
+    """SinaBot IA chat proxy backed by Google Gemini Flash (free tier)."""
+    if not GEMINI_API_KEY:
+        return jsonify({'error': 'GEMINI_API_KEY_NOT_CONFIGURED'}), 503
+
+    data = request.get_json(silent=True) or {}
+    user_message = (data.get('message') or '').strip()
+    if not user_message:
+        return jsonify({'error': 'Message requis'}), 400
+    if len(user_message) > 2000:
+        return jsonify({'error': 'Message trop long (2000 caractères max)'}), 400
+
+    history = data.get('history') or []
+    contents = []
+    for item in history[-8:]:
+        role = 'model' if item.get('role') in ('model', 'assistant', 'bot') else 'user'
+        txt = (item.get('text') or '').strip()
+        if txt:
+            contents.append({'role': role, 'parts': [{'text': txt[:1500]}]})
+    contents.append({'role': 'user', 'parts': [{'text': user_message}]})
+
+    try:
+        reply, used_model = _call_gemini_flash(contents, SINA_SYSTEM_PROMPT)
+        return jsonify({'success': True, 'reply': reply, 'model': used_model}), 200
+    except Exception as exc:
+        logger.error(f"AI chat error: {str(exc)}")
+        return jsonify({'error': 'Impossible de joindre Gemini Flash pour le moment.'}), 502
+
 
 @app.route('/api/submissions', methods=['GET'])
 def get_submissions():
