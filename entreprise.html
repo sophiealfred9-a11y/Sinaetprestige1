@@ -112,9 +112,6 @@
 <p class="engagement"><strong>Relier les expertises. Révéler les talents. Accélérer les projets.</strong></p>
 <p class="ecosysteme">Sina &amp; Prestige mobilise un écosystème d’écoles, d’entreprises, d’acteurs de l’emploi et de médias autour d’une ambition : rendre les compétences et l’intelligence artificielle accessibles, utiles et concrètes.</p>
 </header>
-<div class="controls" id="controls" hidden aria-label="Commandes du carrousel">
-<button id="prev" type="button" aria-controls="partners-list">Précédent</button><button id="pause" type="button" aria-controls="partners-list">Mettre en pause</button><button id="next" type="button" aria-controls="partners-list">Suivant</button>
-</div>
 <div class="viewport" id="viewport" tabindex="0" aria-label="Partenaires et références, défilement horizontal">
 <ul class="track" id="partners-list">
 <li class="tile"><span class="logo"><img alt="" src="images/partenaires/logo-01.png"></span><h3>Uniformation</h3><p>Référencement OPCO</p></li>
@@ -255,33 +252,19 @@
   </div>
 </footer><script src="js/site-data.js?v=20261221-v19"></script><script src="js/refonte-master.js?v=20261221-v19"></script><script src="js/global-rh-nav.js?v=20261221-v19"></script><script>
 (function(){
-  var controls=document.getElementById('controls');
   var viewport=document.getElementById('viewport');
   var track=document.getElementById('partners-list');
-  var prev=document.getElementById('prev');
-  var pause=document.getElementById('pause');
-  var next=document.getElementById('next');
-  if(!controls||!viewport||!track) return;
-  controls.hidden=false;
+  if(!viewport||!track) return;
   var paused=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var updatePauseBtn=function(){
-    if(!pause) return;
-    pause.textContent=paused?'Reprendre':'Mettre en pause';
-    pause.setAttribute('aria-pressed',String(paused));
-  };
-  updatePauseBtn();
-  if(prev) prev.addEventListener('click',function(){ viewport.scrollBy({left:-280,behavior:'smooth'}); });
-  if(next) next.addEventListener('click',function(){ viewport.scrollBy({left:280,behavior:'smooth'}); });
-  if(pause) pause.addEventListener('click',function(){ paused=!paused; updatePauseBtn(); });
-  var timer=setInterval(function(){
+  setInterval(function(){
     if(paused || document.hidden) return;
     if(viewport.scrollLeft + viewport.clientWidth >= track.scrollWidth - 4){
       viewport.scrollTo({left:0,behavior:'smooth'});
     }else{
       viewport.scrollBy({left:220,behavior:'smooth'});
     }
-  },3600);
-  viewport.addEventListener('mouseenter',function(){ paused=true; updatePauseBtn(); });
-  viewport.addEventListener('mouseleave',function(){ paused=false; updatePauseBtn(); });
+  },4200);
+  viewport.addEventListener('mouseenter',function(){ paused=true; });
+  viewport.addEventListener('mouseleave',function(){ paused=false; });
 })();
 </script></body></html>
