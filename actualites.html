@@ -108,20 +108,31 @@
     .ed-tribune-card.is-featured {
       grid-column: span 3;
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 260px minmax(0, 1fr);
       border-top-color: #f5b51b;
       background: linear-gradient(135deg, #fffdf5 0%, #ffffff 100%);
       border-color: #dfc587;
     }
     .ed-tribune-card.is-featured .ed-tribune-thumb {
+      width: 100%;
       height: 100%;
-      min-height: 240px;
+      min-height: 290px;
+      aspect-ratio: auto;
+    }
+    .ed-tribune-card.is-featured .ed-tribune-thumb img {
+      object-position: center 14%;
     }
     .ed-tribune-thumb {
       position: relative;
+      width: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
       background: #09235d;
+    }
+    .ed-tribune-thumb-link {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
     .ed-tribune-thumb img {
       width: 100%;
@@ -129,6 +140,14 @@
       object-fit: cover;
       object-position: center 22%;
       display: block;
+    }
+    .ed-tribune-body h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .ed-tribune-body h3 a:hover {
+      text-decoration: underline;
+      color: #0b3e9b;
     }
     .ed-tribune-pill {
       position: absolute;
@@ -291,12 +310,12 @@
     }
     @media (max-width: 960px) {
       .ed-tribunes-grid, .ed-session-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ed-tribune-card.is-featured { grid-column: span 2; grid-template-columns: 260px 1fr; }
+      .ed-tribune-card.is-featured { grid-column: span 2; grid-template-columns: 230px minmax(0, 1fr); }
     }
     @media (max-width: 640px) {
       .ed-tribunes-grid, .ed-session-grid { grid-template-columns: 1fr; }
       .ed-tribune-card.is-featured { grid-column: span 1; grid-template-columns: 1fr; }
-      .ed-tribune-card.is-featured .ed-tribune-thumb { min-height: 180px; }
+      .ed-tribune-card.is-featured .ed-tribune-thumb { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
     }
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css?v=20261221-v24">
@@ -666,12 +685,14 @@
           <!-- LIVRE D'ELOUAN AZRIA (FEATURED) -->
           <article class="ed-tribune-card is-featured" id="livre-elouan-azria">
             <div class="ed-tribune-thumb">
-              <img src="images/editorial/varvara-alfred.webp" width="416" height="900" alt="Varvara Alfred, contributrice de l’ouvrage d’Elouan Azria" loading="lazy" decoding="async">
+              <a class="ed-tribune-thumb-link" href="https://entreprisma.fr/livres/entreprendre-en-france-2026" target="_blank" rel="noopener">
+                <img src="images/editorial/varvara-alfred.webp" width="416" height="900" alt="Varvara Alfred, contributrice de l’ouvrage d’Elouan Azria" loading="lazy" decoding="async">
+              </a>
               <span class="ed-tribune-pill">Livre · Page 25</span>
             </div>
             <div class="ed-tribune-body">
               <span class="ed-meta">Ouvrage collectif · Entreprisma · <time datetime="2026-12-20">20 décembre 2026</time> · Page 25</span>
-              <h3>Entreprendre en France : Les leçons de 2026 pour décider en 2027 (d’Elouan Azria)</h3>
+              <h3><a href="https://entreprisma.fr/livres/entreprendre-en-france-2026" target="_blank" rel="noopener">Entreprendre en France : Les leçons de 2026 pour décider en 2027 (d’Elouan Azria)</a></h3>
               <p>Varvara Alfred, fondatrice de Sina &amp; Prestige, témoigne dans l’ouvrage d’Elouan Azria sur le coût réel d’une journée de travail indépendant et les effets du filtrage algorithmique dans le recrutement.</p>
               <a class="ed-tribune-cta" href="https://entreprisma.fr/livres/entreprendre-en-france-2026" target="_blank" rel="noopener">Voir la fiche du livre chez Entreprisma <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             </div>
@@ -679,12 +700,14 @@
 
           <article class="ed-tribune-card" id="rhmag-talents">
             <div class="ed-tribune-thumb">
-              <img src="images/editorial/rhmag-talents.webp" width="640" height="360" alt="Illustration tribune RH Magazine" loading="lazy" decoding="async">
+              <a class="ed-tribune-thumb-link" href="https://rhmag.fr/2026/11/03/recruteurs-entreprises-et-si-nous-reapprenions-a-reconnaitre-les-talents-a-lere-de-lia/" target="_blank" rel="noopener">
+                <img src="images/editorial/rhmag-talents.webp" width="640" height="360" alt="Illustration tribune RH Magazine" loading="lazy" decoding="async">
+              </a>
               <span class="ed-tribune-pill">RH Magazine</span>
             </div>
             <div class="ed-tribune-body">
               <span class="ed-meta">Tribune · <time datetime="2026-11-03">3 novembre 2026</time></span>
-              <h3>Recruteurs, entreprises : et si nous réapprenions à reconnaître les talents à l’ère de l’IA ?</h3>
+              <h3><a href="https://rhmag.fr/2026/11/03/recruteurs-entreprises-et-si-nous-reapprenions-a-reconnaitre-les-talents-a-lere-de-lia/" target="_blank" rel="noopener">Recruteurs, entreprises : et si nous réapprenions à reconnaître les talents à l’ère de l’IA ?</a></h3>
               <p>Une réflexion sur ce que les outils de tri voient dans une candidature et sur la responsabilité du recruteur dans la décision finale.</p>
               <a class="ed-tribune-cta" href="https://rhmag.fr/2026/11/03/recruteurs-entreprises-et-si-nous-reapprenions-a-reconnaitre-les-talents-a-lere-de-lia/" target="_blank" rel="noopener">Lire sur RH Magazine →</a>
             </div>
@@ -692,12 +715,14 @@
 
           <article class="ed-tribune-card" id="entreprisma-ats">
             <div class="ed-tribune-thumb">
-              <img src="images/editorial/entreprisma-ats.webp" width="640" height="360" alt="Illustration tribune Entreprisma ATS" loading="lazy" decoding="async">
+              <a class="ed-tribune-thumb-link" href="https://entreprisma.fr/interviews-et-tribunes/article/ia-automatisation/ats-a-force-de-vouloir-optimiser-le-recrutement-ne-risquons-nous-pas-de-passer-a" target="_blank" rel="noopener">
+                <img src="images/editorial/entreprisma-ats.webp" width="640" height="360" alt="Illustration tribune Entreprisma ATS" loading="lazy" decoding="async">
+              </a>
               <span class="ed-tribune-pill">Entreprisma</span>
             </div>
             <div class="ed-tribune-body">
               <span class="ed-meta">Tribune · <time datetime="2026-10-26">26 octobre 2026</time></span>
-              <h3>ATS : à force de vouloir optimiser le recrutement, ne risquons-nous pas de passer à côté des talents ?</h3>
+              <h3><a href="https://entreprisma.fr/interviews-et-tribunes/article/ia-automatisation/ats-a-force-de-vouloir-optimiser-le-recrutement-ne-risquons-nous-pas-de-passer-a" target="_blank" rel="noopener">ATS : à force de vouloir optimiser le recrutement, ne risquons-nous pas de passer à côté des talents ?</a></h3>
               <p>Quand les critères automatisés de filtrage deviennent trop rigides, des profils pertinents passent sous le radar.</p>
               <a class="ed-tribune-cta" href="https://entreprisma.fr/interviews-et-tribunes/article/ia-automatisation/ats-a-force-de-vouloir-optimiser-le-recrutement-ne-risquons-nous-pas-de-passer-a" target="_blank" rel="noopener">Lire sur Entreprisma →</a>
             </div>
@@ -705,12 +730,14 @@
 
           <article class="ed-tribune-card" id="entreprisma-gen-z">
             <div class="ed-tribune-thumb">
-              <img src="images/editorial/entreprisma-gen-z.webp" width="640" height="360" alt="Portrait de Varvara Alfred - Entreprisma" loading="lazy" decoding="async">
+              <a class="ed-tribune-thumb-link" href="https://entreprisma.fr/actualites/varvara-alfred/article/dirigeants-trajectoires/tribune-gen-z-cette-jeunesse-faussement-doree" target="_blank" rel="noopener">
+                <img src="images/editorial/entreprisma-gen-z.webp" width="640" height="360" alt="Portrait de Varvara Alfred - Entreprisma" loading="lazy" decoding="async">
+              </a>
               <span class="ed-tribune-pill">Tribune · Entreprisma</span>
             </div>
             <div class="ed-tribune-body">
               <span class="ed-meta">Tribune · <time datetime="2026-10-21">21 octobre 2026</time></span>
-              <h3>Gen Z, cette jeunesse faussement dorée</h3>
+              <h3><a href="https://entreprisma.fr/actualites/varvara-alfred/article/dirigeants-trajectoires/tribune-gen-z-cette-jeunesse-faussement-doree" target="_blank" rel="noopener">Gen Z, cette jeunesse faussement dorée</a></h3>
               <p>À partir de son expérience de formatrice, Varvara Alfred analyse les attentes et le rapport au travail des jeunes générations.</p>
               <a class="ed-tribune-cta" href="https://entreprisma.fr/actualites/varvara-alfred/article/dirigeants-trajectoires/tribune-gen-z-cette-jeunesse-faussement-doree" target="_blank" rel="noopener">Lire la tribune →</a>
             </div>
@@ -718,12 +745,14 @@
 
           <article class="ed-tribune-card" id="entreprisma-entretien">
             <div class="ed-tribune-thumb">
-              <img src="images/editorial/entreprisma-entretien.webp" width="640" height="360" alt="Entretien Varvara Alfred - Entreprisma" loading="lazy" decoding="async">
+              <a class="ed-tribune-thumb-link" href="https://entreprisma.fr/actualites/interviews-et-tribunes/article/parcours-portraits/manager-la-generation-z-ce-que-varvara-alfred-demande-aux-entreprises" target="_blank" rel="noopener">
+                <img src="images/editorial/entreprisma-entretien.webp" width="640" height="360" alt="Entretien Varvara Alfred - Entreprisma" loading="lazy" decoding="async">
+              </a>
               <span class="ed-tribune-pill">Entretien</span>
             </div>
             <div class="ed-tribune-body">
               <span class="ed-meta">Entretien · <time datetime="2026-10-21">21 octobre 2026</time></span>
-              <h3>Manager la génération Z : ce que Varvara Alfred demande aux entreprises</h3>
+              <h3><a href="https://entreprisma.fr/actualites/interviews-et-tribunes/article/parcours-portraits/manager-la-generation-z-ce-que-varvara-alfred-demande-aux-entreprises" target="_blank" rel="noopener">Manager la génération Z : ce que Varvara Alfred demande aux entreprises</a></h3>
               <p>Dans cet entretien réalisé par Elouan Azria, elle partage ses observations sur l’autonomie, le dialogue et la transmission.</p>
               <a class="ed-tribune-cta" href="https://entreprisma.fr/actualites/interviews-et-tribunes/article/parcours-portraits/manager-la-generation-z-ce-que-varvara-alfred-demande-aux-entreprises" target="_blank" rel="noopener">Lire l’entretien →</a>
             </div>
@@ -731,12 +760,14 @@
 
           <article class="ed-tribune-card" id="entreprisma-entreprendre">
             <div class="ed-tribune-thumb">
-              <img src="images/editorial/entreprisma-entreprendre.webp" width="640" height="360" alt="Portrait Varvara Alfred Entrepreneuriat" loading="lazy" decoding="async">
+              <a class="ed-tribune-thumb-link" href="https://entreprisma.fr/varvara-alfred/article/parcours-portraits/tribune-de-varvara-alfred-entreprendre-ne-m-a-pas-rendue-libre-ce-que-l-on-ne-montre-pas-de-l-entrepreneur" target="_blank" rel="noopener">
+                <img src="images/editorial/entreprisma-entreprendre.webp" width="640" height="360" alt="Portrait Varvara Alfred Entrepreneuriat" loading="lazy" decoding="async">
+              </a>
               <span class="ed-tribune-pill">Entreprisma</span>
             </div>
             <div class="ed-tribune-body">
               <span class="ed-meta">Tribune · <time datetime="2026-09-07">7 septembre 2026</time></span>
-              <h3>« Entreprendre ne m’a pas rendue libre » : la réalité invisible de l’entrepreneuriat</h3>
+              <h3><a href="https://entreprisma.fr/varvara-alfred/article/parcours-portraits/tribune-de-varvara-alfred-entreprendre-ne-m-a-pas-rendue-libre-ce-que-l-on-ne-montre-pas-de-l-entrepreneur" target="_blank" rel="noopener">« Entreprendre ne m’a pas rendue libre » : la réalité invisible de l’entrepreneuriat</a></h3>
               <p>Prospection, appels d’offres, financement et charge mentale : la part invisible du quotidien dirigeant.</p>
               <a class="ed-tribune-cta" href="https://entreprisma.fr/varvara-alfred/article/parcours-portraits/tribune-de-varvara-alfred-entreprendre-ne-m-a-pas-rendue-libre-ce-que-l-on-ne-montre-pas-de-l-entrepreneur" target="_blank" rel="noopener">Lire la tribune →</a>
             </div>
@@ -744,12 +775,14 @@
 
           <article class="ed-tribune-card" id="jdes-iceberg">
             <div class="ed-tribune-thumb">
-              <img src="images/editorial/jdes-iceberg.webp" width="640" height="360" alt="Illustration Le Journal des Entreprises" loading="lazy" decoding="async">
+              <a class="ed-tribune-thumb-link" href="https://www.lejournaldesentreprises.com/article/lentrepreneuriat-la-face-cachee-de-liceberg-2147293" target="_blank" rel="noopener">
+                <img src="images/editorial/jdes-iceberg.webp" width="640" height="360" alt="Illustration Le Journal des Entreprises" loading="lazy" decoding="async">
+              </a>
               <span class="ed-tribune-pill">Le Journal des Entreprises</span>
             </div>
             <div class="ed-tribune-body">
               <span class="ed-meta">Tribune · <time datetime="2026-08-31">31 août 2026</time></span>
-              <h3>L’entrepreneuriat : la face cachée de l’iceberg</h3>
+              <h3><a href="https://www.lejournaldesentreprises.com/article/lentrepreneuriat-la-face-cachee-de-liceberg-2147293" target="_blank" rel="noopener">L’entrepreneuriat : la face cachée de l’iceberg</a></h3>
               <p>Tribune signée par Varvara Alfred sur la réalité financière, commerciale et opérationnelle des dirigeants de TPE/PME.</p>
               <a class="ed-tribune-cta" href="https://www.lejournaldesentreprises.com/article/lentrepreneuriat-la-face-cachee-de-liceberg-2147293" target="_blank" rel="noopener">Lire l’article →</a>
             </div>
